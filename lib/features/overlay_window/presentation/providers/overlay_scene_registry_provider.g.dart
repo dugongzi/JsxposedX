@@ -10,7 +10,7 @@ part of 'overlay_scene_registry_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(overlaySceneRegistry)
-const overlaySceneRegistryProvider = OverlaySceneRegistryProvider._();
+final overlaySceneRegistryProvider = OverlaySceneRegistryProvider._();
 
 final class OverlaySceneRegistryProvider
     extends
@@ -20,7 +20,7 @@ final class OverlaySceneRegistryProvider
           Map<int, OverlaySceneDefinition>
         >
     with $Provider<Map<int, OverlaySceneDefinition>> {
-  const OverlaySceneRegistryProvider._()
+  OverlaySceneRegistryProvider._()
     : super(
         from: null,
         argument: null,

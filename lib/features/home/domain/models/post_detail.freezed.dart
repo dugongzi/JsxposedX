@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_detail.dart';
@@ -9,6 +9,7 @@ part of 'post_detail.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $PostDetailCopyWith<PostDetail> get copyWith => _$PostDetailCopyWithImpl<PostDet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&(identical(other.postRights, postRights) || other.postRights == postRights)&&(identical(other.postStatus, postStatus) || other.postStatus == postStatus)&&const DeepCollectionEquality().equals(other.badges, badges)&&(identical(other.content, content) || other.content == content));
+  final _this = this as PostDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.postCategory, _this.postCategory) || other.postCategory == _this.postCategory)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&(identical(other.publishTime, _this.publishTime) || other.publishTime == _this.publishTime)&&(identical(other.uploader, _this.uploader) || other.uploader == _this.uploader)&&(identical(other.postStats, _this.postStats) || other.postStats == _this.postStats)&&(identical(other.postRights, _this.postRights) || other.postRights == _this.postRights)&&(identical(other.postStatus, _this.postStatus) || other.postStatus == _this.postStatus)&&const DeepCollectionEquality().equals(other.badges, _this.badges)&&(identical(other.content, _this.content) || other.content == _this.content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,const DeepCollectionEquality().hash(tags),postCategory,cover,publishTime,uploader,postStats,postRights,postStatus,const DeepCollectionEquality().hash(badges),content);
+int get hashCode {
+  final _this = this as PostDetail;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,const DeepCollectionEquality().hash(_this.tags),_this.postCategory,_this.cover,_this.publishTime,_this.uploader,_this.postStats,_this.postRights,_this.postStatus,const DeepCollectionEquality().hash(_this.badges),_this.content);
+}
 
 @override
 String toString() {
-  return 'PostDetail(id: $id, title: $title, description: $description, tags: $tags, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, postRights: $postRights, postStatus: $postStatus, badges: $badges, content: $content)';
+  final _this = this as PostDetail;
+  return 'PostDetail(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, tags: ${_this.tags}, postCategory: ${_this.postCategory}, cover: ${_this.cover}, publishTime: ${_this.publishTime}, uploader: ${_this.uploader}, postStats: ${_this.postStats}, postRights: ${_this.postRights}, postStatus: ${_this.postStatus}, badges: ${_this.badges}, content: ${_this.content})';
 }
 
 
@@ -63,7 +69,7 @@ class _$PostDetailCopyWithImpl<$Res>
 /// Create a copy of PostDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? tags = null,Object? postCategory = null,Object? cover = null,Object? publishTime = null,Object? uploader = null,Object? postStats = null,Object? postRights = null,Object? postStatus = null,Object? badges = null,Object? content = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -263,7 +269,7 @@ return $default(_that.id,_that.title,_that.description,_that.tags,_that.postCate
 
 
 class _PostDetail extends PostDetail {
-  const _PostDetail({required this.id, required this.title, required this.description, required final  List<Tag> tags, required this.postCategory, required this.cover, required this.publishTime, required this.uploader, required this.postStats, required this.postRights, required this.postStatus, required final  List<int> badges, required this.content}): _tags = tags,_badges = badges,super._();
+  const _PostDetail({required this.id, required this.title, required this.description, required  List<Tag> tags, required this.postCategory, required this.cover, required this.publishTime, required this.uploader, required this.postStats, required this.postRights, required this.postStatus, required  List<int> badges, required this.content}): _tags = tags,_badges = badges,super._();
   
 
 @override final  int id;
@@ -302,16 +308,18 @@ _$PostDetailCopyWith<_PostDetail> get copyWith => __$PostDetailCopyWithImpl<_Pos
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&(identical(other.postRights, postRights) || other.postRights == postRights)&&(identical(other.postStatus, postStatus) || other.postStatus == postStatus)&&const DeepCollectionEquality().equals(other._badges, _badges)&&(identical(other.content, content) || other.content == content));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&(identical(other.postRights, postRights) || other.postRights == postRights)&&(identical(other.postStatus, postStatus) || other.postStatus == postStatus)&&const DeepCollectionEquality().equals(other.badges, _badges)&&(identical(other.content, content) || other.content == content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,const DeepCollectionEquality().hash(_tags),postCategory,cover,publishTime,uploader,postStats,postRights,postStatus,const DeepCollectionEquality().hash(_badges),content);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,const DeepCollectionEquality().hash(_tags),postCategory,cover,publishTime,uploader,postStats,postRights,postStatus,const DeepCollectionEquality().hash(_badges),content);
+}
 
 @override
 String toString() {
-  return 'PostDetail(id: $id, title: $title, description: $description, tags: $tags, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, postRights: $postRights, postStatus: $postStatus, badges: $badges, content: $content)';
+    return 'PostDetail(id: $id, title: $title, description: $description, tags: $tags, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, postRights: $postRights, postStatus: $postStatus, badges: $badges, content: $content)';
 }
 
 
@@ -409,8 +417,7 @@ $PostStatusCopyWith<$Res> get postStatus {
 /// @nodoc
 mixin _$Tag {
 
- int get id; String get tagName; int get hotValue;// 热度值
- int get clicks;
+ int get id; String get tagName; int get hotValue; int get clicks;
 /// Create a copy of Tag
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -421,16 +428,21 @@ $TagCopyWith<Tag> get copyWith => _$TagCopyWithImpl<Tag>(this as Tag, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tag&&(identical(other.id, id) || other.id == id)&&(identical(other.tagName, tagName) || other.tagName == tagName)&&(identical(other.hotValue, hotValue) || other.hotValue == hotValue)&&(identical(other.clicks, clicks) || other.clicks == clicks));
+  final _this = this as Tag;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Tag&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tagName, _this.tagName) || other.tagName == _this.tagName)&&(identical(other.hotValue, _this.hotValue) || other.hotValue == _this.hotValue)&&(identical(other.clicks, _this.clicks) || other.clicks == _this.clicks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,tagName,hotValue,clicks);
+int get hashCode {
+  final _this = this as Tag;
+  return Object.hash(runtimeType,_this.id,_this.tagName,_this.hotValue,_this.clicks);
+}
 
 @override
 String toString() {
-  return 'Tag(id: $id, tagName: $tagName, hotValue: $hotValue, clicks: $clicks)';
+  final _this = this as Tag;
+  return 'Tag(id: ${_this.id}, tagName: ${_this.tagName}, hotValue: ${_this.hotValue}, clicks: ${_this.clicks})';
 }
 
 
@@ -459,7 +471,7 @@ class _$TagCopyWithImpl<$Res>
 /// Create a copy of Tag
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tagName = null,Object? hotValue = null,Object? clicks = null,}) {
-  return _then(_self.copyWith(
+  return _then(Tag(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tagName: null == tagName ? _self.tagName : tagName // ignore: cast_nullable_to_non_nullable
 as String,hotValue: null == hotValue ? _self.hotValue : hotValue // ignore: cast_nullable_to_non_nullable
@@ -611,7 +623,6 @@ class _Tag implements Tag {
 @override final  int id;
 @override final  String tagName;
 @override final  int hotValue;
-// 热度值
 @override final  int clicks;
 
 /// Create a copy of Tag
@@ -624,16 +635,18 @@ _$TagCopyWith<_Tag> get copyWith => __$TagCopyWithImpl<_Tag>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tag&&(identical(other.id, id) || other.id == id)&&(identical(other.tagName, tagName) || other.tagName == tagName)&&(identical(other.hotValue, hotValue) || other.hotValue == hotValue)&&(identical(other.clicks, clicks) || other.clicks == clicks));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Tag&&(identical(other.id, id) || other.id == id)&&(identical(other.tagName, tagName) || other.tagName == tagName)&&(identical(other.hotValue, hotValue) || other.hotValue == hotValue)&&(identical(other.clicks, clicks) || other.clicks == clicks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,tagName,hotValue,clicks);
+int get hashCode {
+    return Object.hash(runtimeType,id,tagName,hotValue,clicks);
+}
 
 @override
 String toString() {
-  return 'Tag(id: $id, tagName: $tagName, hotValue: $hotValue, clicks: $clicks)';
+    return 'Tag(id: $id, tagName: $tagName, hotValue: $hotValue, clicks: $clicks)';
 }
 
 
@@ -688,16 +701,21 @@ $PostRightsCopyWith<PostRights> get copyWith => _$PostRightsCopyWithImpl<PostRig
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostRights&&(identical(other.canEdit, canEdit) || other.canEdit == canEdit)&&(identical(other.canDelete, canDelete) || other.canDelete == canDelete)&&(identical(other.canComment, canComment) || other.canComment == canComment)&&(identical(other.canLike, canLike) || other.canLike == canLike)&&(identical(other.canFavorite, canFavorite) || other.canFavorite == canFavorite)&&(identical(other.canShare, canShare) || other.canShare == canShare)&&(identical(other.canReward, canReward) || other.canReward == canReward)&&(identical(other.needLike, needLike) || other.needLike == needLike)&&(identical(other.needComment, needComment) || other.needComment == needComment)&&(identical(other.needReward, needReward) || other.needReward == needReward));
+  final _this = this as PostRights;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostRights&&(identical(other.canEdit, _this.canEdit) || other.canEdit == _this.canEdit)&&(identical(other.canDelete, _this.canDelete) || other.canDelete == _this.canDelete)&&(identical(other.canComment, _this.canComment) || other.canComment == _this.canComment)&&(identical(other.canLike, _this.canLike) || other.canLike == _this.canLike)&&(identical(other.canFavorite, _this.canFavorite) || other.canFavorite == _this.canFavorite)&&(identical(other.canShare, _this.canShare) || other.canShare == _this.canShare)&&(identical(other.canReward, _this.canReward) || other.canReward == _this.canReward)&&(identical(other.needLike, _this.needLike) || other.needLike == _this.needLike)&&(identical(other.needComment, _this.needComment) || other.needComment == _this.needComment)&&(identical(other.needReward, _this.needReward) || other.needReward == _this.needReward));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,canEdit,canDelete,canComment,canLike,canFavorite,canShare,canReward,needLike,needComment,needReward);
+int get hashCode {
+  final _this = this as PostRights;
+  return Object.hash(runtimeType,_this.canEdit,_this.canDelete,_this.canComment,_this.canLike,_this.canFavorite,_this.canShare,_this.canReward,_this.needLike,_this.needComment,_this.needReward);
+}
 
 @override
 String toString() {
-  return 'PostRights(canEdit: $canEdit, canDelete: $canDelete, canComment: $canComment, canLike: $canLike, canFavorite: $canFavorite, canShare: $canShare, canReward: $canReward, needLike: $needLike, needComment: $needComment, needReward: $needReward)';
+  final _this = this as PostRights;
+  return 'PostRights(canEdit: ${_this.canEdit}, canDelete: ${_this.canDelete}, canComment: ${_this.canComment}, canLike: ${_this.canLike}, canFavorite: ${_this.canFavorite}, canShare: ${_this.canShare}, canReward: ${_this.canReward}, needLike: ${_this.needLike}, needComment: ${_this.needComment}, needReward: ${_this.needReward})';
 }
 
 
@@ -726,7 +744,7 @@ class _$PostRightsCopyWithImpl<$Res>
 /// Create a copy of PostRights
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? canEdit = null,Object? canDelete = null,Object? canComment = null,Object? canLike = null,Object? canFavorite = null,Object? canShare = null,Object? canReward = null,Object? needLike = null,Object? needComment = null,Object? needReward = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostRights(
 canEdit: null == canEdit ? _self.canEdit : canEdit // ignore: cast_nullable_to_non_nullable
 as bool,canDelete: null == canDelete ? _self.canDelete : canDelete // ignore: cast_nullable_to_non_nullable
 as bool,canComment: null == canComment ? _self.canComment : canComment // ignore: cast_nullable_to_non_nullable
@@ -902,16 +920,18 @@ _$PostRightsCopyWith<_PostRights> get copyWith => __$PostRightsCopyWithImpl<_Pos
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostRights&&(identical(other.canEdit, canEdit) || other.canEdit == canEdit)&&(identical(other.canDelete, canDelete) || other.canDelete == canDelete)&&(identical(other.canComment, canComment) || other.canComment == canComment)&&(identical(other.canLike, canLike) || other.canLike == canLike)&&(identical(other.canFavorite, canFavorite) || other.canFavorite == canFavorite)&&(identical(other.canShare, canShare) || other.canShare == canShare)&&(identical(other.canReward, canReward) || other.canReward == canReward)&&(identical(other.needLike, needLike) || other.needLike == needLike)&&(identical(other.needComment, needComment) || other.needComment == needComment)&&(identical(other.needReward, needReward) || other.needReward == needReward));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostRights&&(identical(other.canEdit, canEdit) || other.canEdit == canEdit)&&(identical(other.canDelete, canDelete) || other.canDelete == canDelete)&&(identical(other.canComment, canComment) || other.canComment == canComment)&&(identical(other.canLike, canLike) || other.canLike == canLike)&&(identical(other.canFavorite, canFavorite) || other.canFavorite == canFavorite)&&(identical(other.canShare, canShare) || other.canShare == canShare)&&(identical(other.canReward, canReward) || other.canReward == canReward)&&(identical(other.needLike, needLike) || other.needLike == needLike)&&(identical(other.needComment, needComment) || other.needComment == needComment)&&(identical(other.needReward, needReward) || other.needReward == needReward));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,canEdit,canDelete,canComment,canLike,canFavorite,canShare,canReward,needLike,needComment,needReward);
+int get hashCode {
+    return Object.hash(runtimeType,canEdit,canDelete,canComment,canLike,canFavorite,canShare,canReward,needLike,needComment,needReward);
+}
 
 @override
 String toString() {
-  return 'PostRights(canEdit: $canEdit, canDelete: $canDelete, canComment: $canComment, canLike: $canLike, canFavorite: $canFavorite, canShare: $canShare, canReward: $canReward, needLike: $needLike, needComment: $needComment, needReward: $needReward)';
+    return 'PostRights(canEdit: $canEdit, canDelete: $canDelete, canComment: $canComment, canLike: $canLike, canFavorite: $canFavorite, canShare: $canShare, canReward: $canReward, needLike: $needLike, needComment: $needComment, needReward: $needReward)';
 }
 
 
@@ -976,16 +996,21 @@ $PostStatusCopyWith<PostStatus> get copyWith => _$PostStatusCopyWithImpl<PostSta
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostStatus&&(identical(other.isTop, isTop) || other.isTop == isTop)&&(identical(other.isLocked, isLocked) || other.isLocked == isLocked)&&(identical(other.isLike, isLike) || other.isLike == isLike)&&(identical(other.isFavorited, isFavorited) || other.isFavorited == isFavorited));
+  final _this = this as PostStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostStatus&&(identical(other.isTop, _this.isTop) || other.isTop == _this.isTop)&&(identical(other.isLocked, _this.isLocked) || other.isLocked == _this.isLocked)&&(identical(other.isLike, _this.isLike) || other.isLike == _this.isLike)&&(identical(other.isFavorited, _this.isFavorited) || other.isFavorited == _this.isFavorited));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isTop,isLocked,isLike,isFavorited);
+int get hashCode {
+  final _this = this as PostStatus;
+  return Object.hash(runtimeType,_this.isTop,_this.isLocked,_this.isLike,_this.isFavorited);
+}
 
 @override
 String toString() {
-  return 'PostStatus(isTop: $isTop, isLocked: $isLocked, isLike: $isLike, isFavorited: $isFavorited)';
+  final _this = this as PostStatus;
+  return 'PostStatus(isTop: ${_this.isTop}, isLocked: ${_this.isLocked}, isLike: ${_this.isLike}, isFavorited: ${_this.isFavorited})';
 }
 
 
@@ -1014,7 +1039,7 @@ class _$PostStatusCopyWithImpl<$Res>
 /// Create a copy of PostStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? isTop = null,Object? isLocked = null,Object? isLike = null,Object? isFavorited = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostStatus(
 isTop: null == isTop ? _self.isTop : isTop // ignore: cast_nullable_to_non_nullable
 as bool,isLocked: null == isLocked ? _self.isLocked : isLocked // ignore: cast_nullable_to_non_nullable
 as bool,isLike: null == isLike ? _self.isLike : isLike // ignore: cast_nullable_to_non_nullable
@@ -1182,16 +1207,18 @@ _$PostStatusCopyWith<_PostStatus> get copyWith => __$PostStatusCopyWithImpl<_Pos
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostStatus&&(identical(other.isTop, isTop) || other.isTop == isTop)&&(identical(other.isLocked, isLocked) || other.isLocked == isLocked)&&(identical(other.isLike, isLike) || other.isLike == isLike)&&(identical(other.isFavorited, isFavorited) || other.isFavorited == isFavorited));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostStatus&&(identical(other.isTop, isTop) || other.isTop == isTop)&&(identical(other.isLocked, isLocked) || other.isLocked == isLocked)&&(identical(other.isLike, isLike) || other.isLike == isLike)&&(identical(other.isFavorited, isFavorited) || other.isFavorited == isFavorited));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isTop,isLocked,isLike,isFavorited);
+int get hashCode {
+    return Object.hash(runtimeType,isTop,isLocked,isLike,isFavorited);
+}
 
 @override
 String toString() {
-  return 'PostStatus(isTop: $isTop, isLocked: $isLocked, isLike: $isLike, isFavorited: $isFavorited)';
+    return 'PostStatus(isTop: $isTop, isLocked: $isLocked, isLike: $isLike, isFavorited: $isFavorited)';
 }
 
 

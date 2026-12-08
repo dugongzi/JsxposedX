@@ -10,7 +10,7 @@ part of 'repository_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(repositoryQueryRepository)
-const repositoryQueryRepositoryProvider = RepositoryQueryRepositoryProvider._();
+final repositoryQueryRepositoryProvider = RepositoryQueryRepositoryProvider._();
 
 final class RepositoryQueryRepositoryProvider
     extends
@@ -20,7 +20,7 @@ final class RepositoryQueryRepositoryProvider
           RepositoryQueryRepository
         >
     with $Provider<RepositoryQueryRepository> {
-  const RepositoryQueryRepositoryProvider._()
+  RepositoryQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$repositoryQueryRepositoryHash() =>
     r'808e24d929c7402fe77b5d176846afce832fb088';
 
 @ProviderFor(getScriptDetail)
-const getScriptDetailProvider = GetScriptDetailFamily._();
+final getScriptDetailProvider = GetScriptDetailFamily._();
 
 final class GetScriptDetailProvider
     extends
@@ -68,7 +68,7 @@ final class GetScriptDetailProvider
           FutureOr<PostDetail>
         >
     with $FutureModifier<PostDetail>, $FutureProvider<PostDetail> {
-  const GetScriptDetailProvider._({
+  GetScriptDetailProvider._({
     required GetScriptDetailFamily super.from,
     required int super.argument,
   }) : super(
@@ -115,7 +115,7 @@ String _$getScriptDetailHash() => r'c88b47abb45a2a166eb4ff84d5115d31b834ab71';
 
 final class GetScriptDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<PostDetail>, int> {
-  const GetScriptDetailFamily._()
+  GetScriptDetailFamily._()
     : super(
         retry: null,
         name: r'getScriptDetailProvider',
@@ -132,7 +132,7 @@ final class GetScriptDetailFamily extends $Family
 }
 
 @ProviderFor(getScriptPosts)
-const getScriptPostsProvider = GetScriptPostsFamily._();
+final getScriptPostsProvider = GetScriptPostsFamily._();
 
 final class GetScriptPostsProvider
     extends
@@ -142,7 +142,7 @@ final class GetScriptPostsProvider
           FutureOr<PageResult<Post>>
         >
     with $FutureModifier<PageResult<Post>>, $FutureProvider<PageResult<Post>> {
-  const GetScriptPostsProvider._({
+  GetScriptPostsProvider._({
     required GetScriptPostsFamily super.from,
     required ({int limit, int offset}) super.argument,
   }) : super(
@@ -194,7 +194,7 @@ final class GetScriptPostsFamily extends $Family
           FutureOr<PageResult<Post>>,
           ({int limit, int offset})
         > {
-  const GetScriptPostsFamily._()
+  GetScriptPostsFamily._()
     : super(
         retry: null,
         name: r'getScriptPostsProvider',
@@ -214,7 +214,7 @@ final class GetScriptPostsFamily extends $Family
 }
 
 @ProviderFor(getScriptFavoritePosts)
-const getScriptFavoritePostsProvider = GetScriptFavoritePostsFamily._();
+final getScriptFavoritePostsProvider = GetScriptFavoritePostsFamily._();
 
 final class GetScriptFavoritePostsProvider
     extends
@@ -224,7 +224,7 @@ final class GetScriptFavoritePostsProvider
           FutureOr<PageResult<Post>>
         >
     with $FutureModifier<PageResult<Post>>, $FutureProvider<PageResult<Post>> {
-  const GetScriptFavoritePostsProvider._({
+  GetScriptFavoritePostsProvider._({
     required GetScriptFavoritePostsFamily super.from,
     required ({int limit, int offset}) super.argument,
   }) : super(
@@ -282,7 +282,7 @@ final class GetScriptFavoritePostsFamily extends $Family
           FutureOr<PageResult<Post>>,
           ({int limit, int offset})
         > {
-  const GetScriptFavoritePostsFamily._()
+  GetScriptFavoritePostsFamily._()
     : super(
         retry: null,
         name: r'getScriptFavoritePostsProvider',
@@ -304,7 +304,7 @@ final class GetScriptFavoritePostsFamily extends $Family
 }
 
 @ProviderFor(getMyUserDetail)
-const getMyUserDetailProvider = GetMyUserDetailFamily._();
+final getMyUserDetailProvider = GetMyUserDetailFamily._();
 
 final class GetMyUserDetailProvider
     extends
@@ -314,7 +314,7 @@ final class GetMyUserDetailProvider
           FutureOr<UserDetail>
         >
     with $FutureModifier<UserDetail>, $FutureProvider<UserDetail> {
-  const GetMyUserDetailProvider._({
+  GetMyUserDetailProvider._({
     required GetMyUserDetailFamily super.from,
     required String super.argument,
   }) : super(
@@ -361,7 +361,7 @@ String _$getMyUserDetailHash() => r'24885bb314922a450bcea9e7ca8fc97adb1da837';
 
 final class GetMyUserDetailFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<UserDetail>, String> {
-  const GetMyUserDetailFamily._()
+  GetMyUserDetailFamily._()
     : super(
         retry: null,
         name: r'getMyUserDetailProvider',

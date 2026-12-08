@@ -10,7 +10,7 @@ part of 'xposed_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(xposedActionDatasource)
-const xposedActionDatasourceProvider = XposedActionDatasourceProvider._();
+final xposedActionDatasourceProvider = XposedActionDatasourceProvider._();
 
 final class XposedActionDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class XposedActionDatasourceProvider
           XposedActionDatasource
         >
     with $Provider<XposedActionDatasource> {
-  const XposedActionDatasourceProvider._()
+  XposedActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$xposedActionDatasourceHash() =>
     r'a36ac5d8c26a8bcb4c8c3e3b481d739cfbdb1544';
 
 @ProviderFor(xposedActionRepository)
-const xposedActionRepositoryProvider = XposedActionRepositoryProvider._();
+final xposedActionRepositoryProvider = XposedActionRepositoryProvider._();
 
 final class XposedActionRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class XposedActionRepositoryProvider
           XposedActionRepository
         >
     with $Provider<XposedActionRepository> {
-  const XposedActionRepositoryProvider._()
+  XposedActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,12 +106,12 @@ String _$xposedActionRepositoryHash() =>
     r'5faf877e4c35a8a0a04cf663d04d5963e5658c95';
 
 @ProviderFor(createJsScript)
-const createJsScriptProvider = CreateJsScriptFamily._();
+final createJsScriptProvider = CreateJsScriptFamily._();
 
 final class CreateJsScriptProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const CreateJsScriptProvider._({
+  CreateJsScriptProvider._({
     required CreateJsScriptFamily super.from,
     required ({
       String packageName,
@@ -181,7 +181,7 @@ final class CreateJsScriptFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath, String content, bool append})
         > {
-  const CreateJsScriptFamily._()
+  CreateJsScriptFamily._()
     : super(
         retry: null,
         name: r'createJsScriptProvider',
@@ -210,12 +210,12 @@ final class CreateJsScriptFamily extends $Family
 }
 
 @ProviderFor(deleteJsScript)
-const deleteJsScriptProvider = DeleteJsScriptFamily._();
+final deleteJsScriptProvider = DeleteJsScriptFamily._();
 
 final class DeleteJsScriptProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const DeleteJsScriptProvider._({
+  DeleteJsScriptProvider._({
     required DeleteJsScriptFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -270,7 +270,7 @@ final class DeleteJsScriptFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath})
         > {
-  const DeleteJsScriptFamily._()
+  DeleteJsScriptFamily._()
     : super(
         retry: null,
         name: r'deleteJsScriptProvider',
@@ -292,12 +292,12 @@ final class DeleteJsScriptFamily extends $Family
 }
 
 @ProviderFor(importJsScripts)
-const importJsScriptsProvider = ImportJsScriptsFamily._();
+final importJsScriptsProvider = ImportJsScriptsFamily._();
 
 final class ImportJsScriptsProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const ImportJsScriptsProvider._({
+  ImportJsScriptsProvider._({
     required ImportJsScriptsFamily super.from,
     required ({String packageName, List<String> localPaths}) super.argument,
   }) : super(
@@ -353,7 +353,7 @@ final class ImportJsScriptsFamily extends $Family
           FutureOr<void>,
           ({String packageName, List<String> localPaths})
         > {
-  const ImportJsScriptsFamily._()
+  ImportJsScriptsFamily._()
     : super(
         retry: null,
         name: r'importJsScriptsProvider',
@@ -375,12 +375,12 @@ final class ImportJsScriptsFamily extends $Family
 }
 
 @ProviderFor(setJsScriptStatus)
-const setJsScriptStatusProvider = SetJsScriptStatusFamily._();
+final setJsScriptStatusProvider = SetJsScriptStatusFamily._();
 
 final class SetJsScriptStatusProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const SetJsScriptStatusProvider._({
+  SetJsScriptStatusProvider._({
     required SetJsScriptStatusFamily super.from,
     required ({String packageName, String localPath, bool status})
     super.argument,
@@ -438,7 +438,7 @@ final class SetJsScriptStatusFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath, bool status})
         > {
-  const SetJsScriptStatusFamily._()
+  SetJsScriptStatusFamily._()
     : super(
         retry: null,
         name: r'setJsScriptStatusProvider',

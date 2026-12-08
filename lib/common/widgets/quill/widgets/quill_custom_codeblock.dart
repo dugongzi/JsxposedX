@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
@@ -122,9 +122,9 @@ class _CodeBlockWidgetState extends State<_CodeBlockWidget> {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: langColor.withOpacity(0.2),
+                    color: langColor.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: langColor.withOpacity(0.5)),
+                    border: Border.all(color: langColor.withValues(alpha: 0.5)),
                   ),
                   child: Text(
                     widget.language.toUpperCase(),

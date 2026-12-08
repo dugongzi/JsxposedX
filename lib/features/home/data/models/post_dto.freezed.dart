@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_dto.dart';
@@ -9,6 +9,7 @@ part of 'post_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PostDtoCopyWith<PostDto> get copyWith => _$PostDtoCopyWithImpl<PostDto>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&const DeepCollectionEquality().equals(other.badges, badges));
+  final _this = this as PostDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.postCategory, _this.postCategory) || other.postCategory == _this.postCategory)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&(identical(other.publishTime, _this.publishTime) || other.publishTime == _this.publishTime)&&(identical(other.uploader, _this.uploader) || other.uploader == _this.uploader)&&(identical(other.postStats, _this.postStats) || other.postStats == _this.postStats)&&const DeepCollectionEquality().equals(other.badges, _this.badges));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,postCategory,cover,publishTime,uploader,postStats,const DeepCollectionEquality().hash(badges));
+int get hashCode {
+  final _this = this as PostDto;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.postCategory,_this.cover,_this.publishTime,_this.uploader,_this.postStats,const DeepCollectionEquality().hash(_this.badges));
+}
 
 @override
 String toString() {
-  return 'PostDto(id: $id, title: $title, description: $description, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, badges: $badges)';
+  final _this = this as PostDto;
+  return 'PostDto(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, postCategory: ${_this.postCategory}, cover: ${_this.cover}, publishTime: ${_this.publishTime}, uploader: ${_this.uploader}, postStats: ${_this.postStats}, badges: ${_this.badges})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PostDtoCopyWithImpl<$Res>
 /// Create a copy of PostDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? postCategory = null,Object? cover = null,Object? publishTime = null,Object? uploader = null,Object? postStats = null,Object? badges = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -244,7 +250,7 @@ return $default(_that.id,_that.title,_that.description,_that.postCategory,_that.
 @JsonSerializable()
 
 class _PostDto extends PostDto {
-  const _PostDto({this.id = 0, this.title = "", this.description = "", this.postCategory = const PostCategoryDto(), this.cover = "", this.publishTime = 0, this.uploader = const CommonUserDto(), this.postStats = const PostStatsDto(), final  List<int> badges = const []}): _badges = badges,super._();
+  const _PostDto({this.id = 0, this.title = "", this.description = "", this.postCategory = const PostCategoryDto(), this.cover = "", this.publishTime = 0, this.uploader = const CommonUserDto(), this.postStats = const PostStatsDto(),  List<int> badges = const []}): _badges = badges,super._();
   factory _PostDto.fromJson(Map<String, dynamic> json) => _$PostDtoFromJson(json);
 
 @override@JsonKey() final  int id;
@@ -276,16 +282,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&const DeepCollectionEquality().equals(other._badges, _badges));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.postCategory, postCategory) || other.postCategory == postCategory)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishTime, publishTime) || other.publishTime == publishTime)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.postStats, postStats) || other.postStats == postStats)&&const DeepCollectionEquality().equals(other.badges, _badges));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,postCategory,cover,publishTime,uploader,postStats,const DeepCollectionEquality().hash(_badges));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,postCategory,cover,publishTime,uploader,postStats,const DeepCollectionEquality().hash(_badges));
+}
 
 @override
 String toString() {
-  return 'PostDto(id: $id, title: $title, description: $description, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, badges: $badges)';
+    return 'PostDto(id: $id, title: $title, description: $description, postCategory: $postCategory, cover: $cover, publishTime: $publishTime, uploader: $uploader, postStats: $postStats, badges: $badges)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_provider_connection_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_provider_connection_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiProviderConnectionDtoCopyWith<AiProviderConnectionDto> get copyWith => _$AiPr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderConnectionDto&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
+  final _this = this as AiProviderConnectionDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderConnectionDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.providerId, _this.providerId) || other.providerId == _this.providerId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.baseUri, _this.baseUri) || other.baseUri == _this.baseUri)&&(identical(other.credentialRef, _this.credentialRef) || other.credentialRef == _this.credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, _this.endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, _this.customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, _this.adapterOptions)&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(endpointOverrides),const DeepCollectionEquality().hash(customHeaders),const DeepCollectionEquality().hash(adapterOptions),enabled);
+int get hashCode {
+  final _this = this as AiProviderConnectionDto;
+  return Object.hash(runtimeType,_this.id,_this.providerId,_this.displayName,_this.baseUri,_this.credentialRef,const DeepCollectionEquality().hash(_this.endpointOverrides),const DeepCollectionEquality().hash(_this.customHeaders),const DeepCollectionEquality().hash(_this.adapterOptions),_this.enabled);
+}
 
 @override
 String toString() {
-  return 'AiProviderConnectionDto(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
+  final _this = this as AiProviderConnectionDto;
+  return 'AiProviderConnectionDto(id: ${_this.id}, providerId: ${_this.providerId}, displayName: ${_this.displayName}, baseUri: ${_this.baseUri}, credentialRef: ${_this.credentialRef}, endpointOverrides: ${_this.endpointOverrides}, customHeaders: ${_this.customHeaders}, adapterOptions: ${_this.adapterOptions}, enabled: ${_this.enabled})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiProviderConnectionDtoCopyWithImpl<$Res>
 /// Create a copy of AiProviderConnectionDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? providerId = null,Object? displayName = null,Object? baseUri = null,Object? credentialRef = freezed,Object? endpointOverrides = null,Object? customHeaders = null,Object? adapterOptions = null,Object? enabled = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiProviderConnectionDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,providerId: null == providerId ? _self.providerId : providerId // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -217,7 +223,7 @@ return $default(_that.id,_that.providerId,_that.displayName,_that.baseUri,_that.
 @JsonSerializable()
 
 class _AiProviderConnectionDto extends AiProviderConnectionDto {
-  const _AiProviderConnectionDto({required this.id, required this.providerId, required this.displayName, required this.baseUri, this.credentialRef, final  Map<String, String> endpointOverrides = const <String, String>{}, final  Map<String, String> customHeaders = const <String, String>{}, final  Map<String, Object?> adapterOptions = const <String, Object?>{}, this.enabled = true}): _endpointOverrides = endpointOverrides,_customHeaders = customHeaders,_adapterOptions = adapterOptions,super._();
+  const _AiProviderConnectionDto({required this.id, required this.providerId, required this.displayName, required this.baseUri, this.credentialRef,  Map<String, String> endpointOverrides = const <String, String>{},  Map<String, String> customHeaders = const <String, String>{},  Map<String, Object?> adapterOptions = const <String, Object?>{}, this.enabled = true}): _endpointOverrides = endpointOverrides,_customHeaders = customHeaders,_adapterOptions = adapterOptions,super._();
   factory _AiProviderConnectionDto.fromJson(Map<String, dynamic> json) => _$AiProviderConnectionDtoFromJson(json);
 
 @override final  String id;
@@ -261,16 +267,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderConnectionDto&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other._endpointOverrides, _endpointOverrides)&&const DeepCollectionEquality().equals(other._customHeaders, _customHeaders)&&const DeepCollectionEquality().equals(other._adapterOptions, _adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderConnectionDto&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, _endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, _customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, _adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(_endpointOverrides),const DeepCollectionEquality().hash(_customHeaders),const DeepCollectionEquality().hash(_adapterOptions),enabled);
+int get hashCode {
+    return Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(_endpointOverrides),const DeepCollectionEquality().hash(_customHeaders),const DeepCollectionEquality().hash(_adapterOptions),enabled);
+}
 
 @override
 String toString() {
-  return 'AiProviderConnectionDto(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
+    return 'AiProviderConnectionDto(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
 }
 
 

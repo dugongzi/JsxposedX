@@ -1,6 +1,6 @@
 import 'package:JsxposedX/common/pages/toast.dart';
 import 'package:JsxposedX/common/widgets/cache_image.dart';
-import 'package:JsxposedX/common/widgets/custom_dIalog.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/core/constants/assets_constants.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/providers/locale_provider.dart';
@@ -13,7 +13,7 @@ import 'package:JsxposedX/features/home/presentation/widgets/settings_community_
 import 'package:JsxposedX/features/home/presentation/widgets/settings_section.dart';
 import 'package:JsxposedX/features/home/presentation/widgets/settings_tile.dart';
 import 'package:JsxposedX/features/home/presentation/widgets/theme_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

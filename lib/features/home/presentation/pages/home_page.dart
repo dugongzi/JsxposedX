@@ -20,7 +20,7 @@ import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_query_provider.dart';
 import 'package:JsxposedX/features/project/presentation/providers/project_action_provider.dart';
 import 'package:JsxposedX/features/project/presentation/providers/project_query_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -134,6 +134,7 @@ class HomePage extends HookConsumerWidget {
           final overlay = const MemoryToolOverlay();
           ref.invalidate(overlayWindowStatusProvider);
           final status = await ref.read(overlayWindowStatusProvider.future);
+          if (!context.mounted) return;
           final actions = ref.read(overlayWindowActionProvider.notifier);
 
           if (status.isActive) {

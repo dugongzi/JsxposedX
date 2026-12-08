@@ -11,14 +11,14 @@ part of 'http_service.dart';
 /// Dio 实例 Provider
 
 @ProviderFor(dio)
-const dioProvider = DioProvider._();
+final dioProvider = DioProvider._();
 
 /// Dio 实例 Provider
 
 final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
   /// Dio 实例 Provider
-  const DioProvider._()
+  DioProvider._()
     : super(
         from: null,
         argument: null,
@@ -56,7 +56,7 @@ String _$dioHash() => r'5f9941b159630d10760abec9f36ab8fd75bc9a96';
 /// HttpService Provider
 
 @ProviderFor(httpService)
-const httpServiceProvider = HttpServiceProvider._();
+final httpServiceProvider = HttpServiceProvider._();
 
 /// HttpService Provider
 
@@ -64,7 +64,7 @@ final class HttpServiceProvider
     extends $FunctionalProvider<HttpService, HttpService, HttpService>
     with $Provider<HttpService> {
   /// HttpService Provider
-  const HttpServiceProvider._()
+  HttpServiceProvider._()
     : super(
         from: null,
         argument: null,

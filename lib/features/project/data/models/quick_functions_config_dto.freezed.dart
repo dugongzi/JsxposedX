@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quick_functions_config_dto.dart';
@@ -9,6 +9,7 @@ part of 'quick_functions_config_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $QuickFunctionsConfigDtoCopyWith<QuickFunctionsConfigDto> get copyWith => _$Quic
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigDto&&const DeepCollectionEquality().equals(other.items, items));
+  final _this = this as QuickFunctionsConfigDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigDto&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items));
+int get hashCode {
+  final _this = this as QuickFunctionsConfigDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items));
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigDto(items: $items)';
+  final _this = this as QuickFunctionsConfigDto;
+  return 'QuickFunctionsConfigDto(items: ${_this.items})';
 }
 
 
@@ -66,7 +72,7 @@ class _$QuickFunctionsConfigDtoCopyWithImpl<$Res>
 /// Create a copy of QuickFunctionsConfigDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuickFunctionsConfigDto(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<QuickFunctionsConfigItemDto>,
   ));
@@ -209,7 +215,7 @@ return $default(_that.items);case _:
 @JsonSerializable()
 
 class _QuickFunctionsConfigDto extends QuickFunctionsConfigDto {
-  const _QuickFunctionsConfigDto({required final  List<QuickFunctionsConfigItemDto> items}): _items = items,super._();
+  const _QuickFunctionsConfigDto({required  List<QuickFunctionsConfigItemDto> items}): _items = items,super._();
   factory _QuickFunctionsConfigDto.fromJson(Map<String, dynamic> json) => _$QuickFunctionsConfigDtoFromJson(json);
 
  final  List<QuickFunctionsConfigItemDto> _items;
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigDto&&const DeepCollectionEquality().equals(other._items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigDto&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items));
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigDto(items: $items)';
+    return 'QuickFunctionsConfigDto(items: $items)';
 }
 
 
@@ -297,16 +305,21 @@ $QuickFunctionsConfigItemDtoCopyWith<QuickFunctionsConfigItemDto> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
+  final _this = this as QuickFunctionsConfigItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigItemDto&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,status);
+int get hashCode {
+  final _this = this as QuickFunctionsConfigItemDto;
+  return Object.hash(runtimeType,_this.name,_this.status);
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigItemDto(name: $name, status: $status)';
+  final _this = this as QuickFunctionsConfigItemDto;
+  return 'QuickFunctionsConfigItemDto(name: ${_this.name}, status: ${_this.status})';
 }
 
 
@@ -335,7 +348,7 @@ class _$QuickFunctionsConfigItemDtoCopyWithImpl<$Res>
 /// Create a copy of QuickFunctionsConfigItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuickFunctionsConfigItemDto(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -498,16 +511,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigItemDto&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,status);
+int get hashCode {
+    return Object.hash(runtimeType,name,status);
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigItemDto(name: $name, status: $status)';
+    return 'QuickFunctionsConfigItemDto(name: $name, status: $status)';
 }
 
 

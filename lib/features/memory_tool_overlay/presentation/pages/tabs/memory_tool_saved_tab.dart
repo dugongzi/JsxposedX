@@ -34,7 +34,7 @@ import 'package:JsxposedX/generated/memory_tool.g.dart'
         MemoryInstructionPreview,
         MemoryValuePreview,
         MemoryInstructionPatchRequest;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -183,6 +183,9 @@ class MemoryToolSavedTab extends HookConsumerWidget {
 
     Future<void> copyText(String value) async {
       final copied = await FlutterOverlayWindow.setClipboardData(value);
+      if (!context.mounted) {
+        return;
+      }
       ref
           .read(overlayWindowHostRuntimeProvider.notifier)
           .showToast(copied ? context.l10n.codeCopied : context.l10n.error);
@@ -402,6 +405,9 @@ class MemoryToolSavedTab extends HookConsumerWidget {
               previousBytes: result.beforeBytes,
               previousDisplayValue: item.effectiveInstructionText,
             );
+        if (!context.mounted) {
+          return null;
+        }
         activeInstructionEditor.value = null;
         unawaited(
           ToastOverlayMessage.show(
@@ -500,6 +506,9 @@ class MemoryToolSavedTab extends HookConsumerWidget {
         }
       }
 
+      if (!context.mounted) {
+        return null;
+      }
       if (patchedCount == 0) {
         return context.isZh ? '修改失败' : 'Patch failed';
       }

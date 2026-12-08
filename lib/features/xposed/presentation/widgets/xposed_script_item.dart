@@ -1,6 +1,6 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/utils/path_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class XposedScriptItem extends StatelessWidget {
@@ -68,7 +68,7 @@ class XposedScriptItem extends StatelessWidget {
         child: Switch(
           value: enabled,
           onChanged: onToggle,
-          activeColor: themeColor,
+          activeThumbColor: themeColor,
           activeTrackColor: themeColor.withValues(alpha: 0.2),
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),

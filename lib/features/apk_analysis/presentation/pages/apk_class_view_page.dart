@@ -6,7 +6,7 @@ import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_run
 import 'package:JsxposedX/features/apk_analysis/presentation/providers/apk_analysis_query_provider.dart';
 import 'package:JsxposedX/features/apk_analysis/presentation/widgets/apk_class_map_tab.dart';
 import 'package:JsxposedX/features/apk_analysis/presentation/widgets/dex_code_viewer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

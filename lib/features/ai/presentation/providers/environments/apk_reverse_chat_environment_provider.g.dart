@@ -10,7 +10,7 @@ part of 'apk_reverse_chat_environment_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(apkReverseChatEnvironment)
-const apkReverseChatEnvironmentProvider = ApkReverseChatEnvironmentFamily._();
+final apkReverseChatEnvironmentProvider = ApkReverseChatEnvironmentFamily._();
 
 final class ApkReverseChatEnvironmentProvider
     extends
@@ -20,7 +20,7 @@ final class ApkReverseChatEnvironmentProvider
           ApkReverseChatEnvironmentAdapter
         >
     with $Provider<ApkReverseChatEnvironmentAdapter> {
-  const ApkReverseChatEnvironmentProvider._({
+  ApkReverseChatEnvironmentProvider._({
     required ApkReverseChatEnvironmentFamily super.from,
     required ApkReverseChatEnvironmentArgs super.argument,
   }) : super(
@@ -84,7 +84,7 @@ final class ApkReverseChatEnvironmentFamily extends $Family
           ApkReverseChatEnvironmentAdapter,
           ApkReverseChatEnvironmentArgs
         > {
-  const ApkReverseChatEnvironmentFamily._()
+  ApkReverseChatEnvironmentFamily._()
     : super(
         retry: null,
         name: r'apkReverseChatEnvironmentProvider',

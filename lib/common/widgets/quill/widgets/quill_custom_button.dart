@@ -1,7 +1,7 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 
 import 'package:JsxposedX/core/utils/url_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 class QuillCustomButton extends quill.EmbedBuilder {

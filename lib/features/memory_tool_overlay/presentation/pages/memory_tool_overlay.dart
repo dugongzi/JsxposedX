@@ -27,7 +27,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/pages/tabs/m
 import 'package:JsxposedX/features/overlay_window/domain/models/overlay_window_presentation.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_host_runtime_provider.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -48,7 +48,12 @@ class MemoryToolOverlay extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     useAutomaticKeepAlive();
-    final tabController = useTabController(initialLength: 5);
+    final vsync = useSingleTickerProvider();
+    final tabController = useMemoized(
+      () => TabController(length: 5, vsync: vsync),
+      [vsync],
+    );
+    useEffect(() => tabController.dispose, [tabController]);
     final isPickerVisible = useState(false);
     final isProcessTerminatedDialogVisible = useState(false);
     final hasPendingProcessTerminatedDialog = useState(false);

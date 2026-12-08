@@ -5,7 +5,7 @@ import 'package:JsxposedX/features/apk_analysis/presentation/pages/apk_manifest_
 import 'package:JsxposedX/features/apk_analysis/presentation/providers/apk_analysis_query_provider.dart';
 import 'package:JsxposedX/features/apk_analysis/presentation/widgets/apk_asset_item.dart';
 import 'package:JsxposedX/core/routes/routes/home_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

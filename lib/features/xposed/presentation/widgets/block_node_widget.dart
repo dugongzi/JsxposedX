@@ -9,7 +9,7 @@ import 'package:JsxposedX/features/xposed/domain/models/block_registry.dart';
 import 'package:JsxposedX/features/xposed/presentation/constants/jsxposed_prompts.dart';
 import 'package:JsxposedX/features/xposed/presentation/widgets/block_palette_sheet.dart';
 import 'package:JsxposedX/features/xposed/presentation/widgets/variable_picker_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -437,7 +437,7 @@ class BlockNodeWidget extends HookConsumerWidget {
             child: Switch(
               value: val.toLowerCase() == 'true',
               onChanged: (v) => up(key, v.toString()),
-              activeColor: Colors.white,
+              activeThumbColor: Colors.white,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
           ),
@@ -511,7 +511,7 @@ class BlockNodeWidget extends HookConsumerWidget {
                 child: Switch(
                   value: node.enabled,
                   onChanged: (v) => onUpdate(node.copyWith(enabled: v)),
-                  activeColor: Colors.white,
+                  activeThumbColor: Colors.white,
                   activeTrackColor: dc,
                   inactiveTrackColor: dc.withValues(alpha: 0.5),
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

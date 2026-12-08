@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_system_models.dart';
@@ -9,6 +9,7 @@ part of 'ai_system_models.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$AiContentPart {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContentPart);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContentPart);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AiContentPart()';
+    return 'AiContentPart()';
 }
 
 
@@ -208,16 +209,18 @@ $AiTextPartCopyWith<AiTextPart> get copyWith => _$AiTextPartCopyWithImpl<AiTextP
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTextPart&&(identical(other.text, text) || other.text == text));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTextPart&&(identical(other.text, text) || other.text == text));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,text);
+int get hashCode {
+    return Object.hash(runtimeType,text);
+}
 
 @override
 String toString() {
-  return 'AiContentPart.text(text: $text)';
+    return 'AiContentPart.text(text: $text)';
 }
 
 
@@ -274,16 +277,18 @@ $AiReasoningPartCopyWith<AiReasoningPart> get copyWith => _$AiReasoningPartCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiReasoningPart&&(identical(other.text, text) || other.text == text));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiReasoningPart&&(identical(other.text, text) || other.text == text));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,text);
+int get hashCode {
+    return Object.hash(runtimeType,text);
+}
 
 @override
 String toString() {
-  return 'AiContentPart.reasoning(text: $text)';
+    return 'AiContentPart.reasoning(text: $text)';
 }
 
 
@@ -340,16 +345,18 @@ $AiImagePartCopyWith<AiImagePart> get copyWith => _$AiImagePartCopyWithImpl<AiIm
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiImagePart&&(identical(other.attachmentId, attachmentId) || other.attachmentId == attachmentId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiImagePart&&(identical(other.attachmentId, attachmentId) || other.attachmentId == attachmentId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,attachmentId);
+int get hashCode {
+    return Object.hash(runtimeType,attachmentId);
+}
 
 @override
 String toString() {
-  return 'AiContentPart.image(attachmentId: $attachmentId)';
+    return 'AiContentPart.image(attachmentId: $attachmentId)';
 }
 
 
@@ -406,16 +413,18 @@ $AiToolCallPartCopyWith<AiToolCallPart> get copyWith => _$AiToolCallPartCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallPart&&(identical(other.toolCall, toolCall) || other.toolCall == toolCall));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallPart&&(identical(other.toolCall, toolCall) || other.toolCall == toolCall));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,toolCall);
+int get hashCode {
+    return Object.hash(runtimeType,toolCall);
+}
 
 @override
 String toString() {
-  return 'AiContentPart.toolCall(toolCall: $toolCall)';
+    return 'AiContentPart.toolCall(toolCall: $toolCall)';
 }
 
 
@@ -481,16 +490,18 @@ $AiToolResultPartCopyWith<AiToolResultPart> get copyWith => _$AiToolResultPartCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolResultPart&&(identical(other.toolResult, toolResult) || other.toolResult == toolResult));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolResultPart&&(identical(other.toolResult, toolResult) || other.toolResult == toolResult));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,toolResult);
+int get hashCode {
+    return Object.hash(runtimeType,toolResult);
+}
 
 @override
 String toString() {
-  return 'AiContentPart.toolResult(toolResult: $toolResult)';
+    return 'AiContentPart.toolResult(toolResult: $toolResult)';
 }
 
 
@@ -551,16 +562,21 @@ $AiToolCallCopyWith<AiToolCall> get copyWith => _$AiToolCallCopyWithImpl<AiToolC
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCall&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.arguments, arguments));
+  final _this = this as AiToolCall;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCall&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.arguments, _this.arguments));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(arguments));
+int get hashCode {
+  final _this = this as AiToolCall;
+  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.arguments));
+}
 
 @override
 String toString() {
-  return 'AiToolCall(id: $id, name: $name, arguments: $arguments)';
+  final _this = this as AiToolCall;
+  return 'AiToolCall(id: ${_this.id}, name: ${_this.name}, arguments: ${_this.arguments})';
 }
 
 
@@ -589,7 +605,7 @@ class _$AiToolCallCopyWithImpl<$Res>
 /// Create a copy of AiToolCall
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? arguments = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolCall(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,arguments: null == arguments ? _self.arguments : arguments // ignore: cast_nullable_to_non_nullable
@@ -734,7 +750,7 @@ return $default(_that.id,_that.name,_that.arguments);case _:
 
 
 class _AiToolCall implements AiToolCall {
-  const _AiToolCall({required this.id, required this.name, required final  Map<String, Object?> arguments}): _arguments = arguments;
+  const _AiToolCall({required this.id, required this.name, required  Map<String, Object?> arguments}): _arguments = arguments;
   
 
 @override final  String id;
@@ -757,16 +773,18 @@ _$AiToolCallCopyWith<_AiToolCall> get copyWith => __$AiToolCallCopyWithImpl<_AiT
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolCall&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other._arguments, _arguments));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolCall&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.arguments, _arguments));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_arguments));
+int get hashCode {
+    return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_arguments));
+}
 
 @override
 String toString() {
-  return 'AiToolCall(id: $id, name: $name, arguments: $arguments)';
+    return 'AiToolCall(id: $id, name: $name, arguments: $arguments)';
 }
 
 
@@ -820,16 +838,21 @@ $AiToolResultCopyWith<AiToolResult> get copyWith => _$AiToolResultCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolResult&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.name, name) || other.name == name)&&(identical(other.success, success) || other.success == success)&&(identical(other.content, content) || other.content == content));
+  final _this = this as AiToolResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolResult&&(identical(other.toolCallId, _this.toolCallId) || other.toolCallId == _this.toolCallId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.success, _this.success) || other.success == _this.success)&&(identical(other.content, _this.content) || other.content == _this.content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,toolCallId,name,success,content);
+int get hashCode {
+  final _this = this as AiToolResult;
+  return Object.hash(runtimeType,_this.toolCallId,_this.name,_this.success,_this.content);
+}
 
 @override
 String toString() {
-  return 'AiToolResult(toolCallId: $toolCallId, name: $name, success: $success, content: $content)';
+  final _this = this as AiToolResult;
+  return 'AiToolResult(toolCallId: ${_this.toolCallId}, name: ${_this.name}, success: ${_this.success}, content: ${_this.content})';
 }
 
 
@@ -858,7 +881,7 @@ class _$AiToolResultCopyWithImpl<$Res>
 /// Create a copy of AiToolResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? toolCallId = null,Object? name = null,Object? success = null,Object? content = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolResult(
 toolCallId: null == toolCallId ? _self.toolCallId : toolCallId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,success: null == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
@@ -1022,16 +1045,18 @@ _$AiToolResultCopyWith<_AiToolResult> get copyWith => __$AiToolResultCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolResult&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.name, name) || other.name == name)&&(identical(other.success, success) || other.success == success)&&(identical(other.content, content) || other.content == content));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolResult&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.name, name) || other.name == name)&&(identical(other.success, success) || other.success == success)&&(identical(other.content, content) || other.content == content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,toolCallId,name,success,content);
+int get hashCode {
+    return Object.hash(runtimeType,toolCallId,name,success,content);
+}
 
 @override
 String toString() {
-  return 'AiToolResult(toolCallId: $toolCallId, name: $name, success: $success, content: $content)';
+    return 'AiToolResult(toolCallId: $toolCallId, name: $name, success: $success, content: $content)';
 }
 
 
@@ -1086,16 +1111,21 @@ $AiToolSpecCopyWith<AiToolSpec> get copyWith => _$AiToolSpecCopyWithImpl<AiToolS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolSpec&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.inputSchema, inputSchema));
+  final _this = this as AiToolSpec;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolSpec&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.inputSchema, _this.inputSchema));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(inputSchema));
+int get hashCode {
+  final _this = this as AiToolSpec;
+  return Object.hash(runtimeType,_this.name,_this.description,const DeepCollectionEquality().hash(_this.inputSchema));
+}
 
 @override
 String toString() {
-  return 'AiToolSpec(name: $name, description: $description, inputSchema: $inputSchema)';
+  final _this = this as AiToolSpec;
+  return 'AiToolSpec(name: ${_this.name}, description: ${_this.description}, inputSchema: ${_this.inputSchema})';
 }
 
 
@@ -1124,7 +1154,7 @@ class _$AiToolSpecCopyWithImpl<$Res>
 /// Create a copy of AiToolSpec
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? description = null,Object? inputSchema = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolSpec(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,inputSchema: null == inputSchema ? _self.inputSchema : inputSchema // ignore: cast_nullable_to_non_nullable
@@ -1269,7 +1299,7 @@ return $default(_that.name,_that.description,_that.inputSchema);case _:
 
 
 class _AiToolSpec implements AiToolSpec {
-  const _AiToolSpec({required this.name, required this.description, required final  Map<String, Object?> inputSchema}): _inputSchema = inputSchema;
+  const _AiToolSpec({required this.name, required this.description, required  Map<String, Object?> inputSchema}): _inputSchema = inputSchema;
   
 
 @override final  String name;
@@ -1292,16 +1322,18 @@ _$AiToolSpecCopyWith<_AiToolSpec> get copyWith => __$AiToolSpecCopyWithImpl<_AiT
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolSpec&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._inputSchema, _inputSchema));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolSpec&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.inputSchema, _inputSchema));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(_inputSchema));
+int get hashCode {
+    return Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(_inputSchema));
+}
 
 @override
 String toString() {
-  return 'AiToolSpec(name: $name, description: $description, inputSchema: $inputSchema)';
+    return 'AiToolSpec(name: $name, description: $description, inputSchema: $inputSchema)';
 }
 
 
@@ -1355,16 +1387,21 @@ $AiMessageCopyWith<AiMessage> get copyWith => _$AiMessageCopyWithImpl<AiMessage>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+  final _this = this as AiMessage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.parts, _this.parts)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.usage, _this.usage) || other.usage == _this.usage)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.transportTrace, _this.transportTrace) || other.transportTrace == _this.transportTrace)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(parts),status,usage,failure,transportTrace,parentId,createdAt,completedAt);
+int get hashCode {
+  final _this = this as AiMessage;
+  return Object.hash(runtimeType,_this.id,_this.conversationId,_this.role,const DeepCollectionEquality().hash(_this.parts),_this.status,_this.usage,_this.failure,_this.transportTrace,_this.parentId,_this.createdAt,_this.completedAt);
+}
 
 @override
 String toString() {
-  return 'AiMessage(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, usage: $usage, failure: $failure, transportTrace: $transportTrace, parentId: $parentId, createdAt: $createdAt, completedAt: $completedAt)';
+  final _this = this as AiMessage;
+  return 'AiMessage(id: ${_this.id}, conversationId: ${_this.conversationId}, role: ${_this.role}, parts: ${_this.parts}, status: ${_this.status}, usage: ${_this.usage}, failure: ${_this.failure}, transportTrace: ${_this.transportTrace}, parentId: ${_this.parentId}, createdAt: ${_this.createdAt}, completedAt: ${_this.completedAt})';
 }
 
 
@@ -1393,7 +1430,7 @@ class _$AiMessageCopyWithImpl<$Res>
 /// Create a copy of AiMessage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? status = null,Object? usage = freezed,Object? failure = freezed,Object? transportTrace = freezed,Object? parentId = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
@@ -1582,7 +1619,7 @@ return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.statu
 
 
 class _AiMessage implements AiMessage {
-  const _AiMessage({required this.id, required this.conversationId, required this.role, required final  List<AiContentPart> parts, this.status = AiMessageStatus.completed, this.usage, this.failure, this.transportTrace, this.parentId, required this.createdAt, this.completedAt}): _parts = parts;
+  const _AiMessage({required this.id, required this.conversationId, required this.role, required  List<AiContentPart> parts, this.status = AiMessageStatus.completed, this.usage, this.failure, this.transportTrace, this.parentId, required this.createdAt, this.completedAt}): _parts = parts;
   
 
 @override final  String id;
@@ -1613,16 +1650,18 @@ _$AiMessageCopyWith<_AiMessage> get copyWith => __$AiMessageCopyWithImpl<_AiMess
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other._parts, _parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, _parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),status,usage,failure,transportTrace,parentId,createdAt,completedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),status,usage,failure,transportTrace,parentId,createdAt,completedAt);
+}
 
 @override
 String toString() {
-  return 'AiMessage(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, usage: $usage, failure: $failure, transportTrace: $transportTrace, parentId: $parentId, createdAt: $createdAt, completedAt: $completedAt)';
+    return 'AiMessage(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, usage: $usage, failure: $failure, transportTrace: $transportTrace, parentId: $parentId, createdAt: $createdAt, completedAt: $completedAt)';
 }
 
 
@@ -1720,16 +1759,21 @@ $AiGenerationOptionsCopyWith<AiGenerationOptions> get copyWith => _$AiGeneration
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiGenerationOptions&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
+  final _this = this as AiGenerationOptions;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiGenerationOptions&&(identical(other.maxOutputTokens, _this.maxOutputTokens) || other.maxOutputTokens == _this.maxOutputTokens)&&(identical(other.temperature, _this.temperature) || other.temperature == _this.temperature)&&(identical(other.topP, _this.topP) || other.topP == _this.topP)&&(identical(other.presencePenalty, _this.presencePenalty) || other.presencePenalty == _this.presencePenalty)&&(identical(other.frequencyPenalty, _this.frequencyPenalty) || other.frequencyPenalty == _this.frequencyPenalty)&&(identical(other.reasoningEffort, _this.reasoningEffort) || other.reasoningEffort == _this.reasoningEffort)&&(identical(other.stream, _this.stream) || other.stream == _this.stream));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+int get hashCode {
+  final _this = this as AiGenerationOptions;
+  return Object.hash(runtimeType,_this.maxOutputTokens,_this.temperature,_this.topP,_this.presencePenalty,_this.frequencyPenalty,_this.reasoningEffort,_this.stream);
+}
 
 @override
 String toString() {
-  return 'AiGenerationOptions(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
+  final _this = this as AiGenerationOptions;
+  return 'AiGenerationOptions(maxOutputTokens: ${_this.maxOutputTokens}, temperature: ${_this.temperature}, topP: ${_this.topP}, presencePenalty: ${_this.presencePenalty}, frequencyPenalty: ${_this.frequencyPenalty}, reasoningEffort: ${_this.reasoningEffort}, stream: ${_this.stream})';
 }
 
 
@@ -1758,7 +1802,7 @@ class _$AiGenerationOptionsCopyWithImpl<$Res>
 /// Create a copy of AiGenerationOptions
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? maxOutputTokens = freezed,Object? temperature = freezed,Object? topP = freezed,Object? presencePenalty = freezed,Object? frequencyPenalty = freezed,Object? reasoningEffort = freezed,Object? stream = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiGenerationOptions(
 maxOutputTokens: freezed == maxOutputTokens ? _self.maxOutputTokens : maxOutputTokens // ignore: cast_nullable_to_non_nullable
 as int?,temperature: freezed == temperature ? _self.temperature : temperature // ignore: cast_nullable_to_non_nullable
 as double?,topP: freezed == topP ? _self.topP : topP // ignore: cast_nullable_to_non_nullable
@@ -1928,16 +1972,18 @@ _$AiGenerationOptionsCopyWith<_AiGenerationOptions> get copyWith => __$AiGenerat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiGenerationOptions&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiGenerationOptions&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+int get hashCode {
+    return Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+}
 
 @override
 String toString() {
-  return 'AiGenerationOptions(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
+    return 'AiGenerationOptions(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
 }
 
 
@@ -1995,16 +2041,21 @@ $AiModelCapabilitiesCopyWith<AiModelCapabilities> get copyWith => _$AiModelCapab
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelCapabilities&&(identical(other.streaming, streaming) || other.streaming == streaming)&&(identical(other.visionInput, visionInput) || other.visionInput == visionInput)&&(identical(other.fileInput, fileInput) || other.fileInput == fileInput)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.toolCalling, toolCalling) || other.toolCalling == toolCalling)&&(identical(other.parallelToolCalling, parallelToolCalling) || other.parallelToolCalling == parallelToolCalling)&&(identical(other.structuredOutput, structuredOutput) || other.structuredOutput == structuredOutput)&&(identical(other.systemRole, systemRole) || other.systemRole == systemRole));
+  final _this = this as AiModelCapabilities;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelCapabilities&&(identical(other.streaming, _this.streaming) || other.streaming == _this.streaming)&&(identical(other.visionInput, _this.visionInput) || other.visionInput == _this.visionInput)&&(identical(other.fileInput, _this.fileInput) || other.fileInput == _this.fileInput)&&(identical(other.reasoning, _this.reasoning) || other.reasoning == _this.reasoning)&&(identical(other.toolCalling, _this.toolCalling) || other.toolCalling == _this.toolCalling)&&(identical(other.parallelToolCalling, _this.parallelToolCalling) || other.parallelToolCalling == _this.parallelToolCalling)&&(identical(other.structuredOutput, _this.structuredOutput) || other.structuredOutput == _this.structuredOutput)&&(identical(other.systemRole, _this.systemRole) || other.systemRole == _this.systemRole));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,streaming,visionInput,fileInput,reasoning,toolCalling,parallelToolCalling,structuredOutput,systemRole);
+int get hashCode {
+  final _this = this as AiModelCapabilities;
+  return Object.hash(runtimeType,_this.streaming,_this.visionInput,_this.fileInput,_this.reasoning,_this.toolCalling,_this.parallelToolCalling,_this.structuredOutput,_this.systemRole);
+}
 
 @override
 String toString() {
-  return 'AiModelCapabilities(streaming: $streaming, visionInput: $visionInput, fileInput: $fileInput, reasoning: $reasoning, toolCalling: $toolCalling, parallelToolCalling: $parallelToolCalling, structuredOutput: $structuredOutput, systemRole: $systemRole)';
+  final _this = this as AiModelCapabilities;
+  return 'AiModelCapabilities(streaming: ${_this.streaming}, visionInput: ${_this.visionInput}, fileInput: ${_this.fileInput}, reasoning: ${_this.reasoning}, toolCalling: ${_this.toolCalling}, parallelToolCalling: ${_this.parallelToolCalling}, structuredOutput: ${_this.structuredOutput}, systemRole: ${_this.systemRole})';
 }
 
 
@@ -2033,7 +2084,7 @@ class _$AiModelCapabilitiesCopyWithImpl<$Res>
 /// Create a copy of AiModelCapabilities
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? streaming = null,Object? visionInput = null,Object? fileInput = null,Object? reasoning = null,Object? toolCalling = null,Object? parallelToolCalling = null,Object? structuredOutput = null,Object? systemRole = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiModelCapabilities(
 streaming: null == streaming ? _self.streaming : streaming // ignore: cast_nullable_to_non_nullable
 as bool,visionInput: null == visionInput ? _self.visionInput : visionInput // ignore: cast_nullable_to_non_nullable
 as bool,fileInput: null == fileInput ? _self.fileInput : fileInput // ignore: cast_nullable_to_non_nullable
@@ -2205,16 +2256,18 @@ _$AiModelCapabilitiesCopyWith<_AiModelCapabilities> get copyWith => __$AiModelCa
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelCapabilities&&(identical(other.streaming, streaming) || other.streaming == streaming)&&(identical(other.visionInput, visionInput) || other.visionInput == visionInput)&&(identical(other.fileInput, fileInput) || other.fileInput == fileInput)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.toolCalling, toolCalling) || other.toolCalling == toolCalling)&&(identical(other.parallelToolCalling, parallelToolCalling) || other.parallelToolCalling == parallelToolCalling)&&(identical(other.structuredOutput, structuredOutput) || other.structuredOutput == structuredOutput)&&(identical(other.systemRole, systemRole) || other.systemRole == systemRole));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelCapabilities&&(identical(other.streaming, streaming) || other.streaming == streaming)&&(identical(other.visionInput, visionInput) || other.visionInput == visionInput)&&(identical(other.fileInput, fileInput) || other.fileInput == fileInput)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.toolCalling, toolCalling) || other.toolCalling == toolCalling)&&(identical(other.parallelToolCalling, parallelToolCalling) || other.parallelToolCalling == parallelToolCalling)&&(identical(other.structuredOutput, structuredOutput) || other.structuredOutput == structuredOutput)&&(identical(other.systemRole, systemRole) || other.systemRole == systemRole));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,streaming,visionInput,fileInput,reasoning,toolCalling,parallelToolCalling,structuredOutput,systemRole);
+int get hashCode {
+    return Object.hash(runtimeType,streaming,visionInput,fileInput,reasoning,toolCalling,parallelToolCalling,structuredOutput,systemRole);
+}
 
 @override
 String toString() {
-  return 'AiModelCapabilities(streaming: $streaming, visionInput: $visionInput, fileInput: $fileInput, reasoning: $reasoning, toolCalling: $toolCalling, parallelToolCalling: $parallelToolCalling, structuredOutput: $structuredOutput, systemRole: $systemRole)';
+    return 'AiModelCapabilities(streaming: $streaming, visionInput: $visionInput, fileInput: $fileInput, reasoning: $reasoning, toolCalling: $toolCalling, parallelToolCalling: $parallelToolCalling, structuredOutput: $structuredOutput, systemRole: $systemRole)';
 }
 
 
@@ -2273,16 +2326,21 @@ $AiModelLimitsCopyWith<AiModelLimits> get copyWith => _$AiModelLimitsCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelLimits&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.maxImages, maxImages) || other.maxImages == maxImages)&&(identical(other.maxTools, maxTools) || other.maxTools == maxTools)&&(identical(other.maxToolResultBytes, maxToolResultBytes) || other.maxToolResultBytes == maxToolResultBytes));
+  final _this = this as AiModelLimits;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelLimits&&(identical(other.contextTokens, _this.contextTokens) || other.contextTokens == _this.contextTokens)&&(identical(other.maxOutputTokens, _this.maxOutputTokens) || other.maxOutputTokens == _this.maxOutputTokens)&&(identical(other.maxImages, _this.maxImages) || other.maxImages == _this.maxImages)&&(identical(other.maxTools, _this.maxTools) || other.maxTools == _this.maxTools)&&(identical(other.maxToolResultBytes, _this.maxToolResultBytes) || other.maxToolResultBytes == _this.maxToolResultBytes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,contextTokens,maxOutputTokens,maxImages,maxTools,maxToolResultBytes);
+int get hashCode {
+  final _this = this as AiModelLimits;
+  return Object.hash(runtimeType,_this.contextTokens,_this.maxOutputTokens,_this.maxImages,_this.maxTools,_this.maxToolResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiModelLimits(contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens, maxImages: $maxImages, maxTools: $maxTools, maxToolResultBytes: $maxToolResultBytes)';
+  final _this = this as AiModelLimits;
+  return 'AiModelLimits(contextTokens: ${_this.contextTokens}, maxOutputTokens: ${_this.maxOutputTokens}, maxImages: ${_this.maxImages}, maxTools: ${_this.maxTools}, maxToolResultBytes: ${_this.maxToolResultBytes})';
 }
 
 
@@ -2311,7 +2369,7 @@ class _$AiModelLimitsCopyWithImpl<$Res>
 /// Create a copy of AiModelLimits
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? contextTokens = freezed,Object? maxOutputTokens = freezed,Object? maxImages = freezed,Object? maxTools = freezed,Object? maxToolResultBytes = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiModelLimits(
 contextTokens: freezed == contextTokens ? _self.contextTokens : contextTokens // ignore: cast_nullable_to_non_nullable
 as int?,maxOutputTokens: freezed == maxOutputTokens ? _self.maxOutputTokens : maxOutputTokens // ignore: cast_nullable_to_non_nullable
 as int?,maxImages: freezed == maxImages ? _self.maxImages : maxImages // ignore: cast_nullable_to_non_nullable
@@ -2477,16 +2535,18 @@ _$AiModelLimitsCopyWith<_AiModelLimits> get copyWith => __$AiModelLimitsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelLimits&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.maxImages, maxImages) || other.maxImages == maxImages)&&(identical(other.maxTools, maxTools) || other.maxTools == maxTools)&&(identical(other.maxToolResultBytes, maxToolResultBytes) || other.maxToolResultBytes == maxToolResultBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelLimits&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.maxImages, maxImages) || other.maxImages == maxImages)&&(identical(other.maxTools, maxTools) || other.maxTools == maxTools)&&(identical(other.maxToolResultBytes, maxToolResultBytes) || other.maxToolResultBytes == maxToolResultBytes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,contextTokens,maxOutputTokens,maxImages,maxTools,maxToolResultBytes);
+int get hashCode {
+    return Object.hash(runtimeType,contextTokens,maxOutputTokens,maxImages,maxTools,maxToolResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiModelLimits(contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens, maxImages: $maxImages, maxTools: $maxTools, maxToolResultBytes: $maxToolResultBytes)';
+    return 'AiModelLimits(contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens, maxImages: $maxImages, maxTools: $maxTools, maxToolResultBytes: $maxToolResultBytes)';
 }
 
 
@@ -2542,16 +2602,21 @@ $AiModelDefinitionCopyWith<AiModelDefinition> get copyWith => _$AiModelDefinitio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.capabilities, capabilities) || other.capabilities == capabilities)&&(identical(other.limits, limits) || other.limits == limits)&&(identical(other.source, source) || other.source == source));
+  final _this = this as AiModelDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.connectionId, _this.connectionId) || other.connectionId == _this.connectionId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.capabilities, _this.capabilities) || other.capabilities == _this.capabilities)&&(identical(other.limits, _this.limits) || other.limits == _this.limits)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,connectionId,displayName,capabilities,limits,source);
+int get hashCode {
+  final _this = this as AiModelDefinition;
+  return Object.hash(runtimeType,_this.id,_this.connectionId,_this.displayName,_this.capabilities,_this.limits,_this.source);
+}
 
 @override
 String toString() {
-  return 'AiModelDefinition(id: $id, connectionId: $connectionId, displayName: $displayName, capabilities: $capabilities, limits: $limits, source: $source)';
+  final _this = this as AiModelDefinition;
+  return 'AiModelDefinition(id: ${_this.id}, connectionId: ${_this.connectionId}, displayName: ${_this.displayName}, capabilities: ${_this.capabilities}, limits: ${_this.limits}, source: ${_this.source})';
 }
 
 
@@ -2580,7 +2645,7 @@ class _$AiModelDefinitionCopyWithImpl<$Res>
 /// Create a copy of AiModelDefinition
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? connectionId = null,Object? displayName = null,Object? capabilities = null,Object? limits = null,Object? source = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiModelDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,connectionId: null == connectionId ? _self.connectionId : connectionId // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -2766,16 +2831,18 @@ _$AiModelDefinitionCopyWith<_AiModelDefinition> get copyWith => __$AiModelDefini
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.capabilities, capabilities) || other.capabilities == capabilities)&&(identical(other.limits, limits) || other.limits == limits)&&(identical(other.source, source) || other.source == source));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.capabilities, capabilities) || other.capabilities == capabilities)&&(identical(other.limits, limits) || other.limits == limits)&&(identical(other.source, source) || other.source == source));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,connectionId,displayName,capabilities,limits,source);
+int get hashCode {
+    return Object.hash(runtimeType,id,connectionId,displayName,capabilities,limits,source);
+}
 
 @override
 String toString() {
-  return 'AiModelDefinition(id: $id, connectionId: $connectionId, displayName: $displayName, capabilities: $capabilities, limits: $limits, source: $source)';
+    return 'AiModelDefinition(id: $id, connectionId: $connectionId, displayName: $displayName, capabilities: $capabilities, limits: $limits, source: $source)';
 }
 
 
@@ -2850,16 +2917,21 @@ $AiProviderDefinitionCopyWith<AiProviderDefinition> get copyWith => _$AiProvider
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.adapterId, adapterId) || other.adapterId == adapterId)&&(identical(other.authScheme, authScheme) || other.authScheme == authScheme)&&(identical(other.authParameterName, authParameterName) || other.authParameterName == authParameterName));
+  final _this = this as AiProviderDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.adapterId, _this.adapterId) || other.adapterId == _this.adapterId)&&(identical(other.authScheme, _this.authScheme) || other.authScheme == _this.authScheme)&&(identical(other.authParameterName, _this.authParameterName) || other.authParameterName == _this.authParameterName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,displayName,adapterId,authScheme,authParameterName);
+int get hashCode {
+  final _this = this as AiProviderDefinition;
+  return Object.hash(runtimeType,_this.id,_this.displayName,_this.adapterId,_this.authScheme,_this.authParameterName);
+}
 
 @override
 String toString() {
-  return 'AiProviderDefinition(id: $id, displayName: $displayName, adapterId: $adapterId, authScheme: $authScheme, authParameterName: $authParameterName)';
+  final _this = this as AiProviderDefinition;
+  return 'AiProviderDefinition(id: ${_this.id}, displayName: ${_this.displayName}, adapterId: ${_this.adapterId}, authScheme: ${_this.authScheme}, authParameterName: ${_this.authParameterName})';
 }
 
 
@@ -2888,7 +2960,7 @@ class _$AiProviderDefinitionCopyWithImpl<$Res>
 /// Create a copy of AiProviderDefinition
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? displayName = null,Object? adapterId = null,Object? authScheme = null,Object? authParameterName = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiProviderDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
 as String,adapterId: null == adapterId ? _self.adapterId : adapterId // ignore: cast_nullable_to_non_nullable
@@ -3054,16 +3126,18 @@ _$AiProviderDefinitionCopyWith<_AiProviderDefinition> get copyWith => __$AiProvi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.adapterId, adapterId) || other.adapterId == adapterId)&&(identical(other.authScheme, authScheme) || other.authScheme == authScheme)&&(identical(other.authParameterName, authParameterName) || other.authParameterName == authParameterName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.adapterId, adapterId) || other.adapterId == adapterId)&&(identical(other.authScheme, authScheme) || other.authScheme == authScheme)&&(identical(other.authParameterName, authParameterName) || other.authParameterName == authParameterName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,displayName,adapterId,authScheme,authParameterName);
+int get hashCode {
+    return Object.hash(runtimeType,id,displayName,adapterId,authScheme,authParameterName);
+}
 
 @override
 String toString() {
-  return 'AiProviderDefinition(id: $id, displayName: $displayName, adapterId: $adapterId, authScheme: $authScheme, authParameterName: $authParameterName)';
+    return 'AiProviderDefinition(id: $id, displayName: $displayName, adapterId: $adapterId, authScheme: $authScheme, authParameterName: $authParameterName)';
 }
 
 
@@ -3119,16 +3193,21 @@ $AiProviderConnectionCopyWith<AiProviderConnection> get copyWith => _$AiProvider
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderConnection&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
+  final _this = this as AiProviderConnection;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiProviderConnection&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.providerId, _this.providerId) || other.providerId == _this.providerId)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&(identical(other.baseUri, _this.baseUri) || other.baseUri == _this.baseUri)&&(identical(other.credentialRef, _this.credentialRef) || other.credentialRef == _this.credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, _this.endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, _this.customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, _this.adapterOptions)&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(endpointOverrides),const DeepCollectionEquality().hash(customHeaders),const DeepCollectionEquality().hash(adapterOptions),enabled);
+int get hashCode {
+  final _this = this as AiProviderConnection;
+  return Object.hash(runtimeType,_this.id,_this.providerId,_this.displayName,_this.baseUri,_this.credentialRef,const DeepCollectionEquality().hash(_this.endpointOverrides),const DeepCollectionEquality().hash(_this.customHeaders),const DeepCollectionEquality().hash(_this.adapterOptions),_this.enabled);
+}
 
 @override
 String toString() {
-  return 'AiProviderConnection(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
+  final _this = this as AiProviderConnection;
+  return 'AiProviderConnection(id: ${_this.id}, providerId: ${_this.providerId}, displayName: ${_this.displayName}, baseUri: ${_this.baseUri}, credentialRef: ${_this.credentialRef}, endpointOverrides: ${_this.endpointOverrides}, customHeaders: ${_this.customHeaders}, adapterOptions: ${_this.adapterOptions}, enabled: ${_this.enabled})';
 }
 
 
@@ -3157,7 +3236,7 @@ class _$AiProviderConnectionCopyWithImpl<$Res>
 /// Create a copy of AiProviderConnection
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? providerId = null,Object? displayName = null,Object? baseUri = null,Object? credentialRef = freezed,Object? endpointOverrides = null,Object? customHeaders = null,Object? adapterOptions = null,Object? enabled = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiProviderConnection(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,providerId: null == providerId ? _self.providerId : providerId // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -3308,7 +3387,7 @@ return $default(_that.id,_that.providerId,_that.displayName,_that.baseUri,_that.
 
 
 class _AiProviderConnection implements AiProviderConnection {
-  const _AiProviderConnection({required this.id, required this.providerId, required this.displayName, required this.baseUri, this.credentialRef, final  Map<AiEndpointKind, Uri> endpointOverrides = const <AiEndpointKind, Uri>{}, final  Map<String, String> customHeaders = const <String, String>{}, final  Map<String, Object?> adapterOptions = const <String, Object?>{}, this.enabled = true}): _endpointOverrides = endpointOverrides,_customHeaders = customHeaders,_adapterOptions = adapterOptions;
+  const _AiProviderConnection({required this.id, required this.providerId, required this.displayName, required this.baseUri, this.credentialRef,  Map<AiEndpointKind, Uri> endpointOverrides = const <AiEndpointKind, Uri>{},  Map<String, String> customHeaders = const <String, String>{},  Map<String, Object?> adapterOptions = const <String, Object?>{}, this.enabled = true}): _endpointOverrides = endpointOverrides,_customHeaders = customHeaders,_adapterOptions = adapterOptions;
   
 
 @override final  String id;
@@ -3349,16 +3428,18 @@ _$AiProviderConnectionCopyWith<_AiProviderConnection> get copyWith => __$AiProvi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderConnection&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other._endpointOverrides, _endpointOverrides)&&const DeepCollectionEquality().equals(other._customHeaders, _customHeaders)&&const DeepCollectionEquality().equals(other._adapterOptions, _adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiProviderConnection&&(identical(other.id, id) || other.id == id)&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.baseUri, baseUri) || other.baseUri == baseUri)&&(identical(other.credentialRef, credentialRef) || other.credentialRef == credentialRef)&&const DeepCollectionEquality().equals(other.endpointOverrides, _endpointOverrides)&&const DeepCollectionEquality().equals(other.customHeaders, _customHeaders)&&const DeepCollectionEquality().equals(other.adapterOptions, _adapterOptions)&&(identical(other.enabled, enabled) || other.enabled == enabled));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(_endpointOverrides),const DeepCollectionEquality().hash(_customHeaders),const DeepCollectionEquality().hash(_adapterOptions),enabled);
+int get hashCode {
+    return Object.hash(runtimeType,id,providerId,displayName,baseUri,credentialRef,const DeepCollectionEquality().hash(_endpointOverrides),const DeepCollectionEquality().hash(_customHeaders),const DeepCollectionEquality().hash(_adapterOptions),enabled);
+}
 
 @override
 String toString() {
-  return 'AiProviderConnection(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
+    return 'AiProviderConnection(id: $id, providerId: $providerId, displayName: $displayName, baseUri: $baseUri, credentialRef: $credentialRef, endpointOverrides: $endpointOverrides, customHeaders: $customHeaders, adapterOptions: $adapterOptions, enabled: $enabled)';
 }
 
 
@@ -3420,16 +3501,21 @@ $AiContextPolicyCopyWith<AiContextPolicy> get copyWith => _$AiContextPolicyCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContextPolicy&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
+  final _this = this as AiContextPolicy;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContextPolicy&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.reservedOutputTokens, _this.reservedOutputTokens) || other.reservedOutputTokens == _this.reservedOutputTokens)&&(identical(other.recentMessageMinimum, _this.recentMessageMinimum) || other.recentMessageMinimum == _this.recentMessageMinimum)&&(identical(other.recentMessageLimit, _this.recentMessageLimit) || other.recentMessageLimit == _this.recentMessageLimit)&&(identical(other.includeToolResults, _this.includeToolResults) || other.includeToolResults == _this.includeToolResults)&&(identical(other.enableSummarization, _this.enableSummarization) || other.enableSummarization == _this.enableSummarization)&&(identical(other.fallbackContextTokens, _this.fallbackContextTokens) || other.fallbackContextTokens == _this.fallbackContextTokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+int get hashCode {
+  final _this = this as AiContextPolicy;
+  return Object.hash(runtimeType,_this.mode,_this.reservedOutputTokens,_this.recentMessageMinimum,_this.recentMessageLimit,_this.includeToolResults,_this.enableSummarization,_this.fallbackContextTokens);
+}
 
 @override
 String toString() {
-  return 'AiContextPolicy(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
+  final _this = this as AiContextPolicy;
+  return 'AiContextPolicy(mode: ${_this.mode}, reservedOutputTokens: ${_this.reservedOutputTokens}, recentMessageMinimum: ${_this.recentMessageMinimum}, recentMessageLimit: ${_this.recentMessageLimit}, includeToolResults: ${_this.includeToolResults}, enableSummarization: ${_this.enableSummarization}, fallbackContextTokens: ${_this.fallbackContextTokens})';
 }
 
 
@@ -3458,7 +3544,7 @@ class _$AiContextPolicyCopyWithImpl<$Res>
 /// Create a copy of AiContextPolicy
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? reservedOutputTokens = null,Object? recentMessageMinimum = null,Object? recentMessageLimit = freezed,Object? includeToolResults = null,Object? enableSummarization = null,Object? fallbackContextTokens = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiContextPolicy(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as AiContextMode,reservedOutputTokens: null == reservedOutputTokens ? _self.reservedOutputTokens : reservedOutputTokens // ignore: cast_nullable_to_non_nullable
 as int,recentMessageMinimum: null == recentMessageMinimum ? _self.recentMessageMinimum : recentMessageMinimum // ignore: cast_nullable_to_non_nullable
@@ -3630,16 +3716,18 @@ _$AiContextPolicyCopyWith<_AiContextPolicy> get copyWith => __$AiContextPolicyCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContextPolicy&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContextPolicy&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+int get hashCode {
+    return Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+}
 
 @override
 String toString() {
-  return 'AiContextPolicy(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
+    return 'AiContextPolicy(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
 }
 
 
@@ -3697,16 +3785,21 @@ $AiToolPolicyCopyWith<AiToolPolicy> get copyWith => _$AiToolPolicyCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolPolicy&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
+  final _this = this as AiToolPolicy;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolPolicy&&(identical(other.approvalMode, _this.approvalMode) || other.approvalMode == _this.approvalMode)&&(identical(other.maxRounds, _this.maxRounds) || other.maxRounds == _this.maxRounds)&&(identical(other.maxResultBytes, _this.maxResultBytes) || other.maxResultBytes == _this.maxResultBytes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+int get hashCode {
+  final _this = this as AiToolPolicy;
+  return Object.hash(runtimeType,_this.approvalMode,_this.maxRounds,_this.maxResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiToolPolicy(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
+  final _this = this as AiToolPolicy;
+  return 'AiToolPolicy(approvalMode: ${_this.approvalMode}, maxRounds: ${_this.maxRounds}, maxResultBytes: ${_this.maxResultBytes})';
 }
 
 
@@ -3735,7 +3828,7 @@ class _$AiToolPolicyCopyWithImpl<$Res>
 /// Create a copy of AiToolPolicy
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? approvalMode = null,Object? maxRounds = null,Object? maxResultBytes = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolPolicy(
 approvalMode: null == approvalMode ? _self.approvalMode : approvalMode // ignore: cast_nullable_to_non_nullable
 as AiToolApprovalMode,maxRounds: null == maxRounds ? _self.maxRounds : maxRounds // ignore: cast_nullable_to_non_nullable
 as int,maxResultBytes: null == maxResultBytes ? _self.maxResultBytes : maxResultBytes // ignore: cast_nullable_to_non_nullable
@@ -3897,16 +3990,18 @@ _$AiToolPolicyCopyWith<_AiToolPolicy> get copyWith => __$AiToolPolicyCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolPolicy&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolPolicy&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+int get hashCode {
+    return Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiToolPolicy(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
+    return 'AiToolPolicy(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
 }
 
 
@@ -3960,16 +4055,21 @@ $AiAssistantProfileCopyWith<AiAssistantProfile> get copyWith => _$AiAssistantPro
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiAssistantProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as AiAssistantProfile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiAssistantProfile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.connectionId, _this.connectionId) || other.connectionId == _this.connectionId)&&(identical(other.modelId, _this.modelId) || other.modelId == _this.modelId)&&(identical(other.systemPrompt, _this.systemPrompt) || other.systemPrompt == _this.systemPrompt)&&(identical(other.generation, _this.generation) || other.generation == _this.generation)&&(identical(other.contextPolicy, _this.contextPolicy) || other.contextPolicy == _this.contextPolicy)&&(identical(other.toolPolicy, _this.toolPolicy) || other.toolPolicy == _this.toolPolicy)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as AiAssistantProfile;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.connectionId,_this.modelId,_this.systemPrompt,_this.generation,_this.contextPolicy,_this.toolPolicy,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'AiAssistantProfile(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as AiAssistantProfile;
+  return 'AiAssistantProfile(id: ${_this.id}, name: ${_this.name}, connectionId: ${_this.connectionId}, modelId: ${_this.modelId}, systemPrompt: ${_this.systemPrompt}, generation: ${_this.generation}, contextPolicy: ${_this.contextPolicy}, toolPolicy: ${_this.toolPolicy}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -3998,7 +4098,7 @@ class _$AiAssistantProfileCopyWithImpl<$Res>
 /// Create a copy of AiAssistantProfile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? connectionId = null,Object? modelId = null,Object? systemPrompt = freezed,Object? generation = null,Object? contextPolicy = null,Object? toolPolicy = null,Object? createdAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiAssistantProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,connectionId: null == connectionId ? _self.connectionId : connectionId // ignore: cast_nullable_to_non_nullable
@@ -4201,16 +4301,18 @@ _$AiAssistantProfileCopyWith<_AiAssistantProfile> get copyWith => __$AiAssistant
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiAssistantProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiAssistantProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'AiAssistantProfile(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'AiAssistantProfile(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -4298,16 +4400,21 @@ $AiConversationCopyWith<AiConversation> get copyWith => _$AiConversationCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConversation&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
+  final _this = this as AiConversation;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConversation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.assistantId, _this.assistantId) || other.assistantId == _this.assistantId)&&(identical(other.environmentId, _this.environmentId) || other.environmentId == _this.environmentId)&&(identical(other.scopeId, _this.scopeId) || other.scopeId == _this.scopeId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.archivedAt, _this.archivedAt) || other.archivedAt == _this.archivedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+int get hashCode {
+  final _this = this as AiConversation;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.assistantId,_this.environmentId,_this.scopeId,_this.createdAt,_this.updatedAt,_this.archivedAt);
+}
 
 @override
 String toString() {
-  return 'AiConversation(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
+  final _this = this as AiConversation;
+  return 'AiConversation(id: ${_this.id}, title: ${_this.title}, assistantId: ${_this.assistantId}, environmentId: ${_this.environmentId}, scopeId: ${_this.scopeId}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, archivedAt: ${_this.archivedAt})';
 }
 
 
@@ -4336,7 +4443,7 @@ class _$AiConversationCopyWithImpl<$Res>
 /// Create a copy of AiConversation
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? assistantId = null,Object? environmentId = null,Object? scopeId = freezed,Object? createdAt = null,Object? updatedAt = null,Object? archivedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiConversation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,assistantId: null == assistantId ? _self.assistantId : assistantId // ignore: cast_nullable_to_non_nullable
@@ -4508,16 +4615,18 @@ _$AiConversationCopyWith<_AiConversation> get copyWith => __$AiConversationCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConversation&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConversation&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+}
 
 @override
 String toString() {
-  return 'AiConversation(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
+    return 'AiConversation(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
 }
 
 
@@ -4576,16 +4685,21 @@ $AiRequestCopyWith<AiRequest> get copyWith => _$AiRequestCopyWithImpl<AiRequest>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiRequest&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.options, options) || other.options == options)&&const DeepCollectionEquality().equals(other.tools, tools));
+  final _this = this as AiRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiRequest&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.connection, _this.connection) || other.connection == _this.connection)&&(identical(other.model, _this.model) || other.model == _this.model)&&const DeepCollectionEquality().equals(other.messages, _this.messages)&&(identical(other.options, _this.options) || other.options == _this.options)&&const DeepCollectionEquality().equals(other.tools, _this.tools));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,connection,model,const DeepCollectionEquality().hash(messages),options,const DeepCollectionEquality().hash(tools));
+int get hashCode {
+  final _this = this as AiRequest;
+  return Object.hash(runtimeType,_this.requestId,_this.connection,_this.model,const DeepCollectionEquality().hash(_this.messages),_this.options,const DeepCollectionEquality().hash(_this.tools));
+}
 
 @override
 String toString() {
-  return 'AiRequest(requestId: $requestId, connection: $connection, model: $model, messages: $messages, options: $options, tools: $tools)';
+  final _this = this as AiRequest;
+  return 'AiRequest(requestId: ${_this.requestId}, connection: ${_this.connection}, model: ${_this.model}, messages: ${_this.messages}, options: ${_this.options}, tools: ${_this.tools})';
 }
 
 
@@ -4614,7 +4728,7 @@ class _$AiRequestCopyWithImpl<$Res>
 /// Create a copy of AiRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? requestId = null,Object? connection = null,Object? model = null,Object? messages = null,Object? options = null,Object? tools = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiRequest(
 requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
 as String,connection: null == connection ? _self.connection : connection // ignore: cast_nullable_to_non_nullable
 as AiProviderConnection,model: null == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
@@ -4789,7 +4903,7 @@ return $default(_that.requestId,_that.connection,_that.model,_that.messages,_tha
 
 
 class _AiRequest implements AiRequest {
-  const _AiRequest({required this.requestId, required this.connection, required this.model, required final  List<AiMessage> messages, this.options = const AiGenerationOptions(), final  List<AiToolSpec> tools = const <AiToolSpec>[]}): _messages = messages,_tools = tools;
+  const _AiRequest({required this.requestId, required this.connection, required this.model, required  List<AiMessage> messages, this.options = const AiGenerationOptions(),  List<AiToolSpec> tools = const <AiToolSpec>[]}): _messages = messages,_tools = tools;
   
 
 @override final  String requestId;
@@ -4821,16 +4935,18 @@ _$AiRequestCopyWith<_AiRequest> get copyWith => __$AiRequestCopyWithImpl<_AiRequ
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiRequest&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.options, options) || other.options == options)&&const DeepCollectionEquality().equals(other._tools, _tools));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiRequest&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other.messages, _messages)&&(identical(other.options, options) || other.options == options)&&const DeepCollectionEquality().equals(other.tools, _tools));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,connection,model,const DeepCollectionEquality().hash(_messages),options,const DeepCollectionEquality().hash(_tools));
+int get hashCode {
+    return Object.hash(runtimeType,requestId,connection,model,const DeepCollectionEquality().hash(_messages),options,const DeepCollectionEquality().hash(_tools));
+}
 
 @override
 String toString() {
-  return 'AiRequest(requestId: $requestId, connection: $connection, model: $model, messages: $messages, options: $options, tools: $tools)';
+    return 'AiRequest(requestId: $requestId, connection: $connection, model: $model, messages: $messages, options: $options, tools: $tools)';
 }
 
 
@@ -4914,16 +5030,21 @@ $AiUsageCopyWith<AiUsage> get copyWith => _$AiUsageCopyWithImpl<AiUsage>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsage&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
+  final _this = this as AiUsage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsage&&(identical(other.inputTokens, _this.inputTokens) || other.inputTokens == _this.inputTokens)&&(identical(other.outputTokens, _this.outputTokens) || other.outputTokens == _this.outputTokens)&&(identical(other.totalTokens, _this.totalTokens) || other.totalTokens == _this.totalTokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+int get hashCode {
+  final _this = this as AiUsage;
+  return Object.hash(runtimeType,_this.inputTokens,_this.outputTokens,_this.totalTokens);
+}
 
 @override
 String toString() {
-  return 'AiUsage(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
+  final _this = this as AiUsage;
+  return 'AiUsage(inputTokens: ${_this.inputTokens}, outputTokens: ${_this.outputTokens}, totalTokens: ${_this.totalTokens})';
 }
 
 
@@ -4952,7 +5073,7 @@ class _$AiUsageCopyWithImpl<$Res>
 /// Create a copy of AiUsage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? inputTokens = null,Object? outputTokens = null,Object? totalTokens = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiUsage(
 inputTokens: null == inputTokens ? _self.inputTokens : inputTokens // ignore: cast_nullable_to_non_nullable
 as int,outputTokens: null == outputTokens ? _self.outputTokens : outputTokens // ignore: cast_nullable_to_non_nullable
 as int,totalTokens: null == totalTokens ? _self.totalTokens : totalTokens // ignore: cast_nullable_to_non_nullable
@@ -5114,16 +5235,18 @@ _$AiUsageCopyWith<_AiUsage> get copyWith => __$AiUsageCopyWithImpl<_AiUsage>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiUsage&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiUsage&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+int get hashCode {
+    return Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+}
 
 @override
 String toString() {
-  return 'AiUsage(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
+    return 'AiUsage(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
 }
 
 
@@ -5177,16 +5300,21 @@ $AiFailureCopyWith<AiFailure> get copyWith => _$AiFailureCopyWithImpl<AiFailure>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiFailure&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&(identical(other.detail, detail) || other.detail == detail));
+  final _this = this as AiFailure;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiFailure&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.messageKey, _this.messageKey) || other.messageKey == _this.messageKey)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable)&&(identical(other.httpStatus, _this.httpStatus) || other.httpStatus == _this.httpStatus)&&(identical(other.providerRequestId, _this.providerRequestId) || other.providerRequestId == _this.providerRequestId)&&(identical(other.detail, _this.detail) || other.detail == _this.detail));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId,detail);
+int get hashCode {
+  final _this = this as AiFailure;
+  return Object.hash(runtimeType,_this.code,_this.messageKey,_this.retryable,_this.httpStatus,_this.providerRequestId,_this.detail);
+}
 
 @override
 String toString() {
-  return 'AiFailure(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId, detail: $detail)';
+  final _this = this as AiFailure;
+  return 'AiFailure(code: ${_this.code}, messageKey: ${_this.messageKey}, retryable: ${_this.retryable}, httpStatus: ${_this.httpStatus}, providerRequestId: ${_this.providerRequestId}, detail: ${_this.detail})';
 }
 
 
@@ -5215,7 +5343,7 @@ class _$AiFailureCopyWithImpl<$Res>
 /// Create a copy of AiFailure
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? messageKey = null,Object? retryable = null,Object? httpStatus = freezed,Object? providerRequestId = freezed,Object? detail = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiFailure(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as AiFailureCode,messageKey: null == messageKey ? _self.messageKey : messageKey // ignore: cast_nullable_to_non_nullable
 as String,retryable: null == retryable ? _self.retryable : retryable // ignore: cast_nullable_to_non_nullable
@@ -5383,16 +5511,18 @@ _$AiFailureCopyWith<_AiFailure> get copyWith => __$AiFailureCopyWithImpl<_AiFail
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiFailure&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiFailure&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&(identical(other.detail, detail) || other.detail == detail));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId,detail);
+int get hashCode {
+    return Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId,detail);
+}
 
 @override
 String toString() {
-  return 'AiFailure(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId, detail: $detail)';
+    return 'AiFailure(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId, detail: $detail)';
 }
 
 

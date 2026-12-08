@@ -10,7 +10,7 @@ part of 'memory_breakpoint_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(getMemoryBreakpoints)
-const getMemoryBreakpointsProvider = GetMemoryBreakpointsFamily._();
+final getMemoryBreakpointsProvider = GetMemoryBreakpointsFamily._();
 
 final class GetMemoryBreakpointsProvider
     extends
@@ -22,7 +22,7 @@ final class GetMemoryBreakpointsProvider
     with
         $FutureModifier<List<MemoryBreakpoint>>,
         $FutureProvider<List<MemoryBreakpoint>> {
-  const GetMemoryBreakpointsProvider._({
+  GetMemoryBreakpointsProvider._({
     required GetMemoryBreakpointsFamily super.from,
     required int super.argument,
   }) : super(
@@ -71,7 +71,7 @@ String _$getMemoryBreakpointsHash() =>
 
 final class GetMemoryBreakpointsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<MemoryBreakpoint>>, int> {
-  const GetMemoryBreakpointsFamily._()
+  GetMemoryBreakpointsFamily._()
     : super(
         retry: null,
         name: r'getMemoryBreakpointsProvider',
@@ -88,7 +88,7 @@ final class GetMemoryBreakpointsFamily extends $Family
 }
 
 @ProviderFor(getMemoryBreakpointState)
-const getMemoryBreakpointStateProvider = GetMemoryBreakpointStateFamily._();
+final getMemoryBreakpointStateProvider = GetMemoryBreakpointStateFamily._();
 
 final class GetMemoryBreakpointStateProvider
     extends
@@ -100,7 +100,7 @@ final class GetMemoryBreakpointStateProvider
     with
         $FutureModifier<MemoryBreakpointState>,
         $FutureProvider<MemoryBreakpointState> {
-  const GetMemoryBreakpointStateProvider._({
+  GetMemoryBreakpointStateProvider._({
     required GetMemoryBreakpointStateFamily super.from,
     required int super.argument,
   }) : super(
@@ -150,7 +150,7 @@ String _$getMemoryBreakpointStateHash() =>
 
 final class GetMemoryBreakpointStateFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<MemoryBreakpointState>, int> {
-  const GetMemoryBreakpointStateFamily._()
+  GetMemoryBreakpointStateFamily._()
     : super(
         retry: null,
         name: r'getMemoryBreakpointStateProvider',
@@ -167,7 +167,7 @@ final class GetMemoryBreakpointStateFamily extends $Family
 }
 
 @ProviderFor(getMemoryBreakpointHits)
-const getMemoryBreakpointHitsProvider = GetMemoryBreakpointHitsFamily._();
+final getMemoryBreakpointHitsProvider = GetMemoryBreakpointHitsFamily._();
 
 final class GetMemoryBreakpointHitsProvider
     extends
@@ -179,7 +179,7 @@ final class GetMemoryBreakpointHitsProvider
     with
         $FutureModifier<List<MemoryBreakpointHit>>,
         $FutureProvider<List<MemoryBreakpointHit>> {
-  const GetMemoryBreakpointHitsProvider._({
+  GetMemoryBreakpointHitsProvider._({
     required GetMemoryBreakpointHitsFamily super.from,
     required ({int pid, int offset, int limit}) super.argument,
   }) : super(
@@ -238,7 +238,7 @@ final class GetMemoryBreakpointHitsFamily extends $Family
           FutureOr<List<MemoryBreakpointHit>>,
           ({int pid, int offset, int limit})
         > {
-  const GetMemoryBreakpointHitsFamily._()
+  GetMemoryBreakpointHitsFamily._()
     : super(
         retry: null,
         name: r'getMemoryBreakpointHitsProvider',
@@ -261,12 +261,12 @@ final class GetMemoryBreakpointHitsFamily extends $Family
 }
 
 @ProviderFor(MemoryBreakpointSelectedId)
-const memoryBreakpointSelectedIdProvider =
+final memoryBreakpointSelectedIdProvider =
     MemoryBreakpointSelectedIdProvider._();
 
 final class MemoryBreakpointSelectedIdProvider
     extends $NotifierProvider<MemoryBreakpointSelectedId, String?> {
-  const MemoryBreakpointSelectedIdProvider._()
+  MemoryBreakpointSelectedIdProvider._()
     : super(
         from: null,
         argument: null,
@@ -300,8 +300,7 @@ abstract class _$MemoryBreakpointSelectedId extends $Notifier<String?> {
   String? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String?, String?>;
     final element =
         ref.element
@@ -311,16 +310,16 @@ abstract class _$MemoryBreakpointSelectedId extends $Notifier<String?> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryBreakpointAction)
-const memoryBreakpointActionProvider = MemoryBreakpointActionProvider._();
+final memoryBreakpointActionProvider = MemoryBreakpointActionProvider._();
 
 final class MemoryBreakpointActionProvider
     extends $NotifierProvider<MemoryBreakpointAction, AsyncValue<void>> {
-  const MemoryBreakpointActionProvider._()
+  MemoryBreakpointActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -354,8 +353,7 @@ abstract class _$MemoryBreakpointAction extends $Notifier<AsyncValue<void>> {
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -365,6 +363,6 @@ abstract class _$MemoryBreakpointAction extends $Notifier<AsyncValue<void>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

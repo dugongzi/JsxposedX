@@ -1,6 +1,6 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/project/domain/models/crypto_rule.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -110,7 +110,7 @@ class CryptoRuleCard extends HookWidget {
                 Expanded(
                   flex: 2,
                   child: DropdownButtonFormField<bool>(
-                    value: rule.isInput,
+                    initialValue: rule.isInput,
                     isExpanded: true, // 关键：解决文字过长导致的 RenderFlex overflow
                     decoration: InputDecoration(
                       labelText: l10n.interceptDirection,
@@ -142,7 +142,7 @@ class CryptoRuleCard extends HookWidget {
             
             // 算法选择
             DropdownButtonFormField<String>(
-              value: rule.algorithm,
+              initialValue: rule.algorithm,
               isExpanded: true,
               decoration: InputDecoration(
                 labelText: l10n.specifyAlgorithm,

@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 高亮文本渲染组件
@@ -70,8 +70,8 @@ class QuillCustomHighlight extends quill.EmbedBuilder {
           colors: [
             Colors.transparent,
             Colors.transparent,
-            color.withOpacity(0.5),
-            color.withOpacity(0.5),
+            color.withValues(alpha: 0.5),
+            color.withValues(alpha: 0.5),
           ],
         ),
       ),
@@ -110,7 +110,7 @@ class QuillCustomHighlight extends quill.EmbedBuilder {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         border: Border.all(color: color, width: 1.5),
         borderRadius: BorderRadius.circular(4),
       ),

@@ -10,7 +10,7 @@ part of 'memory_ai_overlay_environment_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryAiOverlayEnvironment)
-const memoryAiOverlayEnvironmentProvider = MemoryAiOverlayEnvironmentFamily._();
+final memoryAiOverlayEnvironmentProvider = MemoryAiOverlayEnvironmentFamily._();
 
 final class MemoryAiOverlayEnvironmentProvider
     extends
@@ -20,7 +20,7 @@ final class MemoryAiOverlayEnvironmentProvider
           MemoryAiOverlayEnvironmentAdapter
         >
     with $Provider<MemoryAiOverlayEnvironmentAdapter> {
-  const MemoryAiOverlayEnvironmentProvider._({
+  MemoryAiOverlayEnvironmentProvider._({
     required MemoryAiOverlayEnvironmentFamily super.from,
     required MemoryAiOverlayEnvironmentArgs super.argument,
   }) : super(
@@ -84,7 +84,7 @@ final class MemoryAiOverlayEnvironmentFamily extends $Family
           MemoryAiOverlayEnvironmentAdapter,
           MemoryAiOverlayEnvironmentArgs
         > {
-  const MemoryAiOverlayEnvironmentFamily._()
+  MemoryAiOverlayEnvironmentFamily._()
     : super(
         retry: null,
         name: r'memoryAiOverlayEnvironmentProvider',

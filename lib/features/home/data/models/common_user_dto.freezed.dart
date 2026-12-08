@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'common_user_dto.dart';
@@ -9,6 +9,7 @@ part of 'common_user_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CommonUserDtoCopyWith<CommonUserDto> get copyWith => _$CommonUserDtoCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommonUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&const DeepCollectionEquality().equals(other.group, group));
+  final _this = this as CommonUserDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommonUserDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.mxid, _this.mxid) || other.mxid == _this.mxid)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&(identical(other.exp, _this.exp) || other.exp == _this.exp)&&(identical(other.isVip, _this.isVip) || other.isVip == _this.isVip)&&(identical(other.isCert, _this.isCert) || other.isCert == _this.isCert)&&(identical(other.isOnline, _this.isOnline) || other.isOnline == _this.isOnline)&&const DeepCollectionEquality().equals(other.group, _this.group));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,gender,exp,isVip,isCert,isOnline,const DeepCollectionEquality().hash(group));
+int get hashCode {
+  final _this = this as CommonUserDto;
+  return Object.hash(runtimeType,_this.id,_this.mxid,_this.nickname,_this.avatarUrl,_this.description,_this.gender,_this.exp,_this.isVip,_this.isCert,_this.isOnline,const DeepCollectionEquality().hash(_this.group));
+}
 
 @override
 String toString() {
-  return 'CommonUserDto(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, gender: $gender, exp: $exp, isVip: $isVip, isCert: $isCert, isOnline: $isOnline, group: $group)';
+  final _this = this as CommonUserDto;
+  return 'CommonUserDto(id: ${_this.id}, mxid: ${_this.mxid}, nickname: ${_this.nickname}, avatarUrl: ${_this.avatarUrl}, description: ${_this.description}, gender: ${_this.gender}, exp: ${_this.exp}, isVip: ${_this.isVip}, isCert: ${_this.isCert}, isOnline: ${_this.isOnline}, group: ${_this.group})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CommonUserDtoCopyWithImpl<$Res>
 /// Create a copy of CommonUserDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? mxid = null,Object? nickname = null,Object? avatarUrl = null,Object? description = null,Object? gender = null,Object? exp = null,Object? isVip = null,Object? isCert = null,Object? isOnline = null,Object? group = null,}) {
-  return _then(_self.copyWith(
+  return _then(CommonUserDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,mxid: null == mxid ? _self.mxid : mxid // ignore: cast_nullable_to_non_nullable
 as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
@@ -219,7 +225,7 @@ return $default(_that.id,_that.mxid,_that.nickname,_that.avatarUrl,_that.descrip
 @JsonSerializable()
 
 class _CommonUserDto extends CommonUserDto {
-  const _CommonUserDto({this.id = 0, this.mxid = "", this.nickname = "", this.avatarUrl = "", this.description = "", this.gender = 0, this.exp = 0, this.isVip = false, this.isCert = false, this.isOnline = false, final  List<int> group = const []}): _group = group,super._();
+  const _CommonUserDto({this.id = 0, this.mxid = "", this.nickname = "", this.avatarUrl = "", this.description = "", this.gender = 0, this.exp = 0, this.isVip = false, this.isCert = false, this.isOnline = false,  List<int> group = const []}): _group = group,super._();
   factory _CommonUserDto.fromJson(Map<String, dynamic> json) => _$CommonUserDtoFromJson(json);
 
 @override@JsonKey() final  int id;
@@ -253,16 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommonUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&const DeepCollectionEquality().equals(other._group, _group));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommonUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&const DeepCollectionEquality().equals(other.group, _group));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,gender,exp,isVip,isCert,isOnline,const DeepCollectionEquality().hash(_group));
+int get hashCode {
+    return Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,gender,exp,isVip,isCert,isOnline,const DeepCollectionEquality().hash(_group));
+}
 
 @override
 String toString() {
-  return 'CommonUserDto(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, gender: $gender, exp: $exp, isVip: $isVip, isCert: $isCert, isOnline: $isOnline, group: $group)';
+    return 'CommonUserDto(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, gender: $gender, exp: $exp, isVip: $isVip, isCert: $isCert, isOnline: $isOnline, group: $group)';
 }
 
 

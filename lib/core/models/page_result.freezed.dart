@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'page_result.dart';
@@ -9,6 +9,7 @@ part of 'page_result.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $PageResultCopyWith<T, PageResult<T>> get copyWith => _$PageResultCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageResult<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.rows, rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
+  final _this = this as PageResult<T>;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageResult<T>&&(identical(other.total, _this.total) || other.total == _this.total)&&const DeepCollectionEquality().equals(other.rows, _this.rows)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.msg, _this.msg) || other.msg == _this.msg)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,total,const DeepCollectionEquality().hash(rows),code,msg,hasMore);
+int get hashCode {
+  final _this = this as PageResult<T>;
+  return Object.hash(runtimeType,_this.total,const DeepCollectionEquality().hash(_this.rows),_this.code,_this.msg,_this.hasMore);
+}
 
 @override
 String toString() {
-  return 'PageResult<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
+  final _this = this as PageResult<T>;
+  return 'PageResult<$T>(total: ${_this.total}, rows: ${_this.rows}, code: ${_this.code}, msg: ${_this.msg}, hasMore: ${_this.hasMore})';
 }
 
 
@@ -63,7 +69,7 @@ class _$PageResultCopyWithImpl<T,$Res>
 /// Create a copy of PageResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? total = null,Object? rows = null,Object? code = null,Object? msg = null,Object? hasMore = null,}) {
-  return _then(_self.copyWith(
+  return _then(PageResult(
 total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,rows: null == rows ? _self.rows : rows // ignore: cast_nullable_to_non_nullable
 as List<T>,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -210,7 +216,7 @@ return $default(_that.total,_that.rows,_that.code,_that.msg,_that.hasMore);case 
 
 
 class _PageResult<T> implements PageResult<T> {
-  const _PageResult({required this.total, required final  List<T> rows, required this.code, required this.msg, required this.hasMore}): _rows = rows;
+  const _PageResult({required this.total, required  List<T> rows, required this.code, required this.msg, required this.hasMore}): _rows = rows;
   
 
 @override final  int total;
@@ -235,16 +241,18 @@ _$PageResultCopyWith<T, _PageResult<T>> get copyWith => __$PageResultCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageResult<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other._rows, _rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageResult<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.rows, _rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,total,const DeepCollectionEquality().hash(_rows),code,msg,hasMore);
+int get hashCode {
+    return Object.hash(runtimeType,total,const DeepCollectionEquality().hash(_rows),code,msg,hasMore);
+}
 
 @override
 String toString() {
-  return 'PageResult<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
+    return 'PageResult<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
 }
 
 

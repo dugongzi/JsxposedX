@@ -11,13 +11,13 @@ part of 'post_infinite_provider.dart';
 /// 最新帖子无限滚动
 
 @ProviderFor(NewPostsInfinite)
-const newPostsInfiniteProvider = NewPostsInfiniteProvider._();
+final newPostsInfiniteProvider = NewPostsInfiniteProvider._();
 
 /// 最新帖子无限滚动
 final class NewPostsInfiniteProvider
     extends $NotifierProvider<NewPostsInfinite, PostState> {
   /// 最新帖子无限滚动
-  const NewPostsInfiniteProvider._()
+  NewPostsInfiniteProvider._()
     : super(
         from: null,
         argument: null,
@@ -52,8 +52,7 @@ abstract class _$NewPostsInfinite extends $Notifier<PostState> {
   PostState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PostState, PostState>;
     final element =
         ref.element
@@ -63,20 +62,20 @@ abstract class _$NewPostsInfinite extends $Notifier<PostState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 /// 收藏帖子无限滚动
 
 @ProviderFor(FavoritePostsInfinite)
-const favoritePostsInfiniteProvider = FavoritePostsInfiniteProvider._();
+final favoritePostsInfiniteProvider = FavoritePostsInfiniteProvider._();
 
 /// 收藏帖子无限滚动
 final class FavoritePostsInfiniteProvider
     extends $NotifierProvider<FavoritePostsInfinite, PostState> {
   /// 收藏帖子无限滚动
-  const FavoritePostsInfiniteProvider._()
+  FavoritePostsInfiniteProvider._()
     : super(
         from: null,
         argument: null,
@@ -112,8 +111,7 @@ abstract class _$FavoritePostsInfinite extends $Notifier<PostState> {
   PostState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PostState, PostState>;
     final element =
         ref.element
@@ -123,6 +121,6 @@ abstract class _$FavoritePostsInfinite extends $Notifier<PostState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

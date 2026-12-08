@@ -10,7 +10,7 @@ part of 'memory_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryQueryRepository)
-const memoryQueryRepositoryProvider = MemoryQueryRepositoryProvider._();
+final memoryQueryRepositoryProvider = MemoryQueryRepositoryProvider._();
 
 final class MemoryQueryRepositoryProvider
     extends
@@ -20,7 +20,7 @@ final class MemoryQueryRepositoryProvider
           MemoryQueryRepository
         >
     with $Provider<MemoryQueryRepository> {
-  const MemoryQueryRepositoryProvider._()
+  MemoryQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,12 +58,12 @@ String _$memoryQueryRepositoryHash() =>
     r'88ddefa708f22d96e30c431ad34a0dfeda794284';
 
 @ProviderFor(getPid)
-const getPidProvider = GetPidFamily._();
+final getPidProvider = GetPidFamily._();
 
 final class GetPidProvider
     extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
     with $FutureModifier<int>, $FutureProvider<int> {
-  const GetPidProvider._({
+  GetPidProvider._({
     required GetPidFamily super.from,
     required String super.argument,
   }) : super(
@@ -110,7 +110,7 @@ String _$getPidHash() => r'811869c5dbdf7467cecc16849ca657f1a68c880e';
 
 final class GetPidFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<int>, String> {
-  const GetPidFamily._()
+  GetPidFamily._()
     : super(
         retry: null,
         name: r'getPidProvider',
@@ -127,7 +127,7 @@ final class GetPidFamily extends $Family
 }
 
 @ProviderFor(getProcessInfo)
-const getProcessInfoProvider = GetProcessInfoFamily._();
+final getProcessInfoProvider = GetProcessInfoFamily._();
 
 final class GetProcessInfoProvider
     extends
@@ -139,7 +139,7 @@ final class GetProcessInfoProvider
     with
         $FutureModifier<List<ProcessInfo>>,
         $FutureProvider<List<ProcessInfo>> {
-  const GetProcessInfoProvider._({
+  GetProcessInfoProvider._({
     required GetProcessInfoFamily super.from,
     required ({int offset, int limit}) super.argument,
   }) : super(
@@ -191,7 +191,7 @@ final class GetProcessInfoFamily extends $Family
           FutureOr<List<ProcessInfo>>,
           ({int offset, int limit})
         > {
-  const GetProcessInfoFamily._()
+  GetProcessInfoFamily._()
     : super(
         retry: null,
         name: r'getProcessInfoProvider',
@@ -211,7 +211,7 @@ final class GetProcessInfoFamily extends $Family
 }
 
 @ProviderFor(getMemoryRegions)
-const getMemoryRegionsProvider = GetMemoryRegionsFamily._();
+final getMemoryRegionsProvider = GetMemoryRegionsFamily._();
 
 final class GetMemoryRegionsProvider
     extends
@@ -223,7 +223,7 @@ final class GetMemoryRegionsProvider
     with
         $FutureModifier<List<MemoryRegion>>,
         $FutureProvider<List<MemoryRegion>> {
-  const GetMemoryRegionsProvider._({
+  GetMemoryRegionsProvider._({
     required GetMemoryRegionsFamily super.from,
     required ({
       int pid,
@@ -307,7 +307,7 @@ final class GetMemoryRegionsFamily extends $Family
             bool includeFileBacked,
           })
         > {
-  const GetMemoryRegionsFamily._()
+  GetMemoryRegionsFamily._()
     : super(
         retry: null,
         name: r'getMemoryRegionsProvider',
@@ -340,7 +340,7 @@ final class GetMemoryRegionsFamily extends $Family
 }
 
 @ProviderFor(getSearchSessionState)
-const getSearchSessionStateProvider = GetSearchSessionStateProvider._();
+final getSearchSessionStateProvider = GetSearchSessionStateProvider._();
 
 final class GetSearchSessionStateProvider
     extends
@@ -352,7 +352,7 @@ final class GetSearchSessionStateProvider
     with
         $FutureModifier<SearchSessionState>,
         $FutureProvider<SearchSessionState> {
-  const GetSearchSessionStateProvider._()
+  GetSearchSessionStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -382,7 +382,7 @@ String _$getSearchSessionStateHash() =>
     r'36d80a242c90e296647922a54e58b9229c2af0bf';
 
 @ProviderFor(getSearchTaskState)
-const getSearchTaskStateProvider = GetSearchTaskStateProvider._();
+final getSearchTaskStateProvider = GetSearchTaskStateProvider._();
 
 final class GetSearchTaskStateProvider
     extends
@@ -392,7 +392,7 @@ final class GetSearchTaskStateProvider
           FutureOr<SearchTaskState>
         >
     with $FutureModifier<SearchTaskState>, $FutureProvider<SearchTaskState> {
-  const GetSearchTaskStateProvider._()
+  GetSearchTaskStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -422,7 +422,7 @@ String _$getSearchTaskStateHash() =>
     r'eb31d63a30a8dd9905354e22385e50af45b96f88';
 
 @ProviderFor(getSearchResults)
-const getSearchResultsProvider = GetSearchResultsFamily._();
+final getSearchResultsProvider = GetSearchResultsFamily._();
 
 final class GetSearchResultsProvider
     extends
@@ -434,7 +434,7 @@ final class GetSearchResultsProvider
     with
         $FutureModifier<List<SearchResult>>,
         $FutureProvider<List<SearchResult>> {
-  const GetSearchResultsProvider._({
+  GetSearchResultsProvider._({
     required GetSearchResultsFamily super.from,
     required ({int offset, int limit}) super.argument,
   }) : super(
@@ -490,7 +490,7 @@ final class GetSearchResultsFamily extends $Family
           FutureOr<List<SearchResult>>,
           ({int offset, int limit})
         > {
-  const GetSearchResultsFamily._()
+  GetSearchResultsFamily._()
     : super(
         retry: null,
         name: r'getSearchResultsProvider',
@@ -510,7 +510,7 @@ final class GetSearchResultsFamily extends $Family
 }
 
 @ProviderFor(readMemoryValues)
-const readMemoryValuesProvider = ReadMemoryValuesFamily._();
+final readMemoryValuesProvider = ReadMemoryValuesFamily._();
 
 final class ReadMemoryValuesProvider
     extends
@@ -522,7 +522,7 @@ final class ReadMemoryValuesProvider
     with
         $FutureModifier<List<MemoryValuePreview>>,
         $FutureProvider<List<MemoryValuePreview>> {
-  const ReadMemoryValuesProvider._({
+  ReadMemoryValuesProvider._({
     required ReadMemoryValuesFamily super.from,
     required List<MemoryReadRequest> super.argument,
   }) : super(
@@ -574,7 +574,7 @@ final class ReadMemoryValuesFamily extends $Family
           FutureOr<List<MemoryValuePreview>>,
           List<MemoryReadRequest>
         > {
-  const ReadMemoryValuesFamily._()
+  ReadMemoryValuesFamily._()
     : super(
         retry: null,
         name: r'readMemoryValuesProvider',
@@ -591,11 +591,11 @@ final class ReadMemoryValuesFamily extends $Family
 }
 
 @ProviderFor(MemoryToolSelectedProcess)
-const memoryToolSelectedProcessProvider = MemoryToolSelectedProcessProvider._();
+final memoryToolSelectedProcessProvider = MemoryToolSelectedProcessProvider._();
 
 final class MemoryToolSelectedProcessProvider
     extends $NotifierProvider<MemoryToolSelectedProcess, ProcessInfo?> {
-  const MemoryToolSelectedProcessProvider._()
+  MemoryToolSelectedProcessProvider._()
     : super(
         from: null,
         argument: null,
@@ -629,8 +629,7 @@ abstract class _$MemoryToolSelectedProcess extends $Notifier<ProcessInfo?> {
   ProcessInfo? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ProcessInfo?, ProcessInfo?>;
     final element =
         ref.element
@@ -640,6 +639,6 @@ abstract class _$MemoryToolSelectedProcess extends $Notifier<ProcessInfo?> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

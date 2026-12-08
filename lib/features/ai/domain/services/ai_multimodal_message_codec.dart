@@ -136,7 +136,7 @@ class AiMultimodalMessageCodec {
   }
 
   static bool hasAttachments(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return false;
     }
@@ -144,7 +144,7 @@ class AiMultimodalMessageCodec {
   }
 
   static bool canEditText(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return content.trim().isNotEmpty;
     }
@@ -152,7 +152,7 @@ class AiMultimodalMessageCodec {
   }
 
   static String extractEditableText(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return content;
     }
@@ -161,7 +161,7 @@ class AiMultimodalMessageCodec {
 
   static String replaceUserText(String content, String nextText) {
     final normalizedText = nextText.trim();
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return normalizedText;
     }
@@ -169,7 +169,7 @@ class AiMultimodalMessageCodec {
   }
 
   static AiMultimodalParsedMessage? parse(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return null;
     }
@@ -182,7 +182,7 @@ class AiMultimodalMessageCodec {
   }
 
   static bool hasImageAttachments(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return false;
     }
@@ -196,7 +196,7 @@ class AiMultimodalMessageCodec {
   /// 用于「当前模型不支持图片理解」的失败重发：用户确认后可以丢弃图片，
   /// 让原本已经写好的文字仍然能发出去，避免整轮对话作废。
   static String stripImageAttachments(String content) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return content;
     }
@@ -215,7 +215,7 @@ class AiMultimodalMessageCodec {
     String content, {
     required bool isZh,
   }) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return content;
     }
@@ -244,7 +244,7 @@ class AiMultimodalMessageCodec {
     String content, {
     required bool isZh,
   }) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return content;
     }
@@ -279,7 +279,7 @@ class AiMultimodalMessageCodec {
       return content;
     }
 
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       final base = content.trimRight();
       if (base.isEmpty) {
@@ -300,7 +300,7 @@ class AiMultimodalMessageCodec {
     required bool isZh,
     bool allowImage = true,
   }) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return [
         {
@@ -363,7 +363,7 @@ class AiMultimodalMessageCodec {
     required bool isZh,
     bool allowImage = true,
   }) {
-    final payload = tryParse(content);
+    final payload = _tryParse(content);
     if (payload == null) {
       return [
         {
@@ -419,7 +419,7 @@ class AiMultimodalMessageCodec {
     return parts;
   }
 
-  static _AiMultimodalPayload? tryParse(String content) {
+  static _AiMultimodalPayload? _tryParse(String content) {
     if (!isEncoded(content)) {
       return null;
     }

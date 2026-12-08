@@ -7,7 +7,7 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_toolbar/widgets/code_run_action.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_toolbar/widgets/code_save_action.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 
 class MemoryAiBubbleToolbarPart extends BaseBubbleToolbarPart {
@@ -20,6 +20,7 @@ class MemoryAiBubbleToolbarPart extends BaseBubbleToolbarPart {
   @override
   void handleCopyToClipboard(BuildContext context, String text) async {
     final copied = await FlutterOverlayWindow.setClipboardData(text);
+    if (!context.mounted) return;
     await ToastOverlayMessage.show(
       copied ? context.l10n.codeCopied : context.l10n.error,
     );

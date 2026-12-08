@@ -828,9 +828,8 @@ void main() {
     );
     await controller.retryByMessageId(failedToolMessage.id);
 
-    // 重试未被误判超限：3 次执行（成功/失败/重试成功），
-    // 随后进入纯文本收尾，会话最终顺利完成而非超限失败。
-    expect(executor.calls, 3);
+    // 重试重新执行 call-2，续跑时模型请求 call-3，随后进入纯文本收尾。
+    expect(executor.callIds, ['call-1', 'call-2', 'call-2', 'call-3']);
     expect(transport.requests, hasLength(6));
     expect(controller.state.phase, AiChatSessionPhase.ready);
     expect(controller.state.failure, isNull);
@@ -1014,6 +1013,7 @@ AiChatSessionController _controller(
   onContextAssembled,
 }) {
   final ids = _IdFactory();
+  var elapsedSeconds = 60;
   final orchestrator = AiChatOrchestrator(
     providerRegistry: ProviderDefinitionRegistry(const [
       AiProviderDefinition(
@@ -1032,7 +1032,7 @@ AiChatSessionController _controller(
     conversationRepository: conversations,
     startRun: orchestrator.start,
     idFactory: ids.next,
-    now: () => _epoch.add(const Duration(minutes: 1)),
+    now: () => _epoch.add(Duration(seconds: elapsedSeconds++)),
     checkpointInterval: const Duration(milliseconds: 20),
     environment: environment,
     onContextAssembled: onContextAssembled,
@@ -1524,15 +1524,16 @@ class _SequenceToolExecutor implements AiToolExecutor {
   _SequenceToolExecutor(this._outcomes);
 
   final List<bool> _outcomes;
-  var calls = 0;
+  final callIds = <String>[];
 
   @override
   Future<AiToolResult> execute(
     AiToolCall call, {
     AiToolProgress? onProgress,
   }) async {
-    final success = calls < _outcomes.length ? _outcomes[calls] : true;
-    calls++;
+    final index = callIds.length;
+    callIds.add(call.id);
+    final success = index < _outcomes.length ? _outcomes[index] : true;
     return AiToolResult(
       toolCallId: call.id,
       name: call.name,

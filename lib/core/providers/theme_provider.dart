@@ -1,7 +1,7 @@
 import 'package:JsxposedX/core/providers/pinia_provider.dart';
 import 'package:JsxposedX/core/themes/app_colors.dart';
 import 'package:JsxposedX/core/themes/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -22,7 +22,7 @@ class ThemeNotifier extends _$ThemeNotifier {
 
   /// 获取当前主色调
   Future<Color> get primaryColor async {
-    final colorValue = storage.getInt('primaryColor', defaultValue: AppColors.primary.value);
+    final colorValue = storage.getInt('primaryColor', defaultValue: AppColors.primary.toARGB32());
     return Color(await colorValue);
   }
 
@@ -50,7 +50,7 @@ class ThemeNotifier extends _$ThemeNotifier {
   Future<void> updatePrimaryColor(Color color) async {
     final isDark = await _isDarkMode();
     state = isDark ? AppTheme.darkTheme(color) : AppTheme.lightTheme(color);
-    await storage.setInt('primaryColor', color.value);
+    await storage.setInt('primaryColor', color.toARGB32());
   }
 
   /// 切换主题（亮色 ⇄ 暗色）

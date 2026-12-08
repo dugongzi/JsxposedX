@@ -1,12 +1,11 @@
-import 'package:JsxposedX/common/widgets/custom_dIalog.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/ai_conversation_export_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
-import 'package:JsxposedX/features/ai/presentation/states/ai_chat_session_view.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_quick_settings_menu.dart';
 import 'package:JsxposedX/features/app/presentation/providers/app_query_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -478,6 +477,7 @@ class AiConversationDrawer extends HookConsumerWidget {
       
       SmartDialog.dismiss();
       
+      if (!context.mounted) return;
       // 显示操作选项
       final action = await showModalBottomSheet<String>(
         context: context,

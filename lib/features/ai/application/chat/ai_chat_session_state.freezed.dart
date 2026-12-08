@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_chat_session_state.dart';
@@ -9,6 +9,7 @@ part of 'ai_chat_session_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiChatSessionStateCopyWith<AiChatSessionState> get copyWith => _$AiChatSessionS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiChatSessionState&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.conversation, conversation) || other.conversation == conversation)&&(identical(other.assistant, assistant) || other.assistant == assistant)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.hasOlderMessages, hasOlderMessages) || other.hasOlderMessages == hasOlderMessages)&&(identical(other.isLoadingOlderMessages, isLoadingOlderMessages) || other.isLoadingOlderMessages == isLoadingOlderMessages)&&(identical(other.activeRequestId, activeRequestId) || other.activeRequestId == activeRequestId)&&(identical(other.activeAssistantMessageId, activeAssistantMessageId) || other.activeAssistantMessageId == activeAssistantMessageId)&&(identical(other.runSnapshot, runSnapshot) || other.runSnapshot == runSnapshot)&&(identical(other.failure, failure) || other.failure == failure));
+  final _this = this as AiChatSessionState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiChatSessionState&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&(identical(other.conversation, _this.conversation) || other.conversation == _this.conversation)&&(identical(other.assistant, _this.assistant) || other.assistant == _this.assistant)&&(identical(other.connection, _this.connection) || other.connection == _this.connection)&&(identical(other.model, _this.model) || other.model == _this.model)&&const DeepCollectionEquality().equals(other.messages, _this.messages)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.hasOlderMessages, _this.hasOlderMessages) || other.hasOlderMessages == _this.hasOlderMessages)&&(identical(other.isLoadingOlderMessages, _this.isLoadingOlderMessages) || other.isLoadingOlderMessages == _this.isLoadingOlderMessages)&&(identical(other.activeRequestId, _this.activeRequestId) || other.activeRequestId == _this.activeRequestId)&&(identical(other.activeAssistantMessageId, _this.activeAssistantMessageId) || other.activeAssistantMessageId == _this.activeAssistantMessageId)&&(identical(other.runSnapshot, _this.runSnapshot) || other.runSnapshot == _this.runSnapshot)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,conversationId,conversation,assistant,connection,model,const DeepCollectionEquality().hash(messages),phase,hasOlderMessages,isLoadingOlderMessages,activeRequestId,activeAssistantMessageId,runSnapshot,failure);
+int get hashCode {
+  final _this = this as AiChatSessionState;
+  return Object.hash(runtimeType,_this.conversationId,_this.conversation,_this.assistant,_this.connection,_this.model,const DeepCollectionEquality().hash(_this.messages),_this.phase,_this.hasOlderMessages,_this.isLoadingOlderMessages,_this.activeRequestId,_this.activeAssistantMessageId,_this.runSnapshot,_this.failure);
+}
 
 @override
 String toString() {
-  return 'AiChatSessionState(conversationId: $conversationId, conversation: $conversation, assistant: $assistant, connection: $connection, model: $model, messages: $messages, phase: $phase, hasOlderMessages: $hasOlderMessages, isLoadingOlderMessages: $isLoadingOlderMessages, activeRequestId: $activeRequestId, activeAssistantMessageId: $activeAssistantMessageId, runSnapshot: $runSnapshot, failure: $failure)';
+  final _this = this as AiChatSessionState;
+  return 'AiChatSessionState(conversationId: ${_this.conversationId}, conversation: ${_this.conversation}, assistant: ${_this.assistant}, connection: ${_this.connection}, model: ${_this.model}, messages: ${_this.messages}, phase: ${_this.phase}, hasOlderMessages: ${_this.hasOlderMessages}, isLoadingOlderMessages: ${_this.isLoadingOlderMessages}, activeRequestId: ${_this.activeRequestId}, activeAssistantMessageId: ${_this.activeAssistantMessageId}, runSnapshot: ${_this.runSnapshot}, failure: ${_this.failure})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AiChatSessionStateCopyWithImpl<$Res>
 /// Create a copy of AiChatSessionState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? conversationId = null,Object? conversation = freezed,Object? assistant = freezed,Object? connection = freezed,Object? model = freezed,Object? messages = null,Object? phase = null,Object? hasOlderMessages = null,Object? isLoadingOlderMessages = null,Object? activeRequestId = freezed,Object? activeAssistantMessageId = freezed,Object? runSnapshot = freezed,Object? failure = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiChatSessionState(
 conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,conversation: freezed == conversation ? _self.conversation : conversation // ignore: cast_nullable_to_non_nullable
 as AiConversation?,assistant: freezed == assistant ? _self.assistant : assistant // ignore: cast_nullable_to_non_nullable
@@ -290,7 +296,7 @@ return $default(_that.conversationId,_that.conversation,_that.assistant,_that.co
 
 
 class _AiChatSessionState extends AiChatSessionState {
-  const _AiChatSessionState({required this.conversationId, this.conversation, this.assistant, this.connection, this.model, final  List<AiMessage> messages = const <AiMessage>[], this.phase = AiChatSessionPhase.loading, this.hasOlderMessages = false, this.isLoadingOlderMessages = false, this.activeRequestId, this.activeAssistantMessageId, this.runSnapshot, this.failure}): _messages = messages,super._();
+  const _AiChatSessionState({required this.conversationId, this.conversation, this.assistant, this.connection, this.model,  List<AiMessage> messages = const <AiMessage>[], this.phase = AiChatSessionPhase.loading, this.hasOlderMessages = false, this.isLoadingOlderMessages = false, this.activeRequestId, this.activeAssistantMessageId, this.runSnapshot, this.failure}): _messages = messages,super._();
   
 
 @override final  String conversationId;
@@ -323,16 +329,18 @@ _$AiChatSessionStateCopyWith<_AiChatSessionState> get copyWith => __$AiChatSessi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiChatSessionState&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.conversation, conversation) || other.conversation == conversation)&&(identical(other.assistant, assistant) || other.assistant == assistant)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.hasOlderMessages, hasOlderMessages) || other.hasOlderMessages == hasOlderMessages)&&(identical(other.isLoadingOlderMessages, isLoadingOlderMessages) || other.isLoadingOlderMessages == isLoadingOlderMessages)&&(identical(other.activeRequestId, activeRequestId) || other.activeRequestId == activeRequestId)&&(identical(other.activeAssistantMessageId, activeAssistantMessageId) || other.activeAssistantMessageId == activeAssistantMessageId)&&(identical(other.runSnapshot, runSnapshot) || other.runSnapshot == runSnapshot)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiChatSessionState&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.conversation, conversation) || other.conversation == conversation)&&(identical(other.assistant, assistant) || other.assistant == assistant)&&(identical(other.connection, connection) || other.connection == connection)&&(identical(other.model, model) || other.model == model)&&const DeepCollectionEquality().equals(other.messages, _messages)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.hasOlderMessages, hasOlderMessages) || other.hasOlderMessages == hasOlderMessages)&&(identical(other.isLoadingOlderMessages, isLoadingOlderMessages) || other.isLoadingOlderMessages == isLoadingOlderMessages)&&(identical(other.activeRequestId, activeRequestId) || other.activeRequestId == activeRequestId)&&(identical(other.activeAssistantMessageId, activeAssistantMessageId) || other.activeAssistantMessageId == activeAssistantMessageId)&&(identical(other.runSnapshot, runSnapshot) || other.runSnapshot == runSnapshot)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,conversationId,conversation,assistant,connection,model,const DeepCollectionEquality().hash(_messages),phase,hasOlderMessages,isLoadingOlderMessages,activeRequestId,activeAssistantMessageId,runSnapshot,failure);
+int get hashCode {
+    return Object.hash(runtimeType,conversationId,conversation,assistant,connection,model,const DeepCollectionEquality().hash(_messages),phase,hasOlderMessages,isLoadingOlderMessages,activeRequestId,activeAssistantMessageId,runSnapshot,failure);
+}
 
 @override
 String toString() {
-  return 'AiChatSessionState(conversationId: $conversationId, conversation: $conversation, assistant: $assistant, connection: $connection, model: $model, messages: $messages, phase: $phase, hasOlderMessages: $hasOlderMessages, isLoadingOlderMessages: $isLoadingOlderMessages, activeRequestId: $activeRequestId, activeAssistantMessageId: $activeAssistantMessageId, runSnapshot: $runSnapshot, failure: $failure)';
+    return 'AiChatSessionState(conversationId: $conversationId, conversation: $conversation, assistant: $assistant, connection: $connection, model: $model, messages: $messages, phase: $phase, hasOlderMessages: $hasOlderMessages, isLoadingOlderMessages: $isLoadingOlderMessages, activeRequestId: $activeRequestId, activeAssistantMessageId: $activeAssistantMessageId, runSnapshot: $runSnapshot, failure: $failure)';
 }
 
 

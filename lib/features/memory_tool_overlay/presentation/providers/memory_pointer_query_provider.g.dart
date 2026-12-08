@@ -10,7 +10,7 @@ part of 'memory_pointer_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryPointerQueryRepository)
-const memoryPointerQueryRepositoryProvider =
+final memoryPointerQueryRepositoryProvider =
     MemoryPointerQueryRepositoryProvider._();
 
 final class MemoryPointerQueryRepositoryProvider
@@ -21,7 +21,7 @@ final class MemoryPointerQueryRepositoryProvider
           MemoryPointerQueryRepository
         >
     with $Provider<MemoryPointerQueryRepository> {
-  const MemoryPointerQueryRepositoryProvider._()
+  MemoryPointerQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -59,7 +59,7 @@ String _$memoryPointerQueryRepositoryHash() =>
     r'e7c034afbced832570313633fe8913ff6198cc24';
 
 @ProviderFor(getPointerScanSessionState)
-const getPointerScanSessionStateProvider =
+final getPointerScanSessionStateProvider =
     GetPointerScanSessionStateProvider._();
 
 final class GetPointerScanSessionStateProvider
@@ -72,7 +72,7 @@ final class GetPointerScanSessionStateProvider
     with
         $FutureModifier<PointerScanSessionState>,
         $FutureProvider<PointerScanSessionState> {
-  const GetPointerScanSessionStateProvider._()
+  GetPointerScanSessionStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -102,7 +102,7 @@ String _$getPointerScanSessionStateHash() =>
     r'bbfb25e8c8ba5f4cd5189f3e3bb9b05626297d53';
 
 @ProviderFor(getPointerScanTaskState)
-const getPointerScanTaskStateProvider = GetPointerScanTaskStateProvider._();
+final getPointerScanTaskStateProvider = GetPointerScanTaskStateProvider._();
 
 final class GetPointerScanTaskStateProvider
     extends
@@ -114,7 +114,7 @@ final class GetPointerScanTaskStateProvider
     with
         $FutureModifier<PointerScanTaskState>,
         $FutureProvider<PointerScanTaskState> {
-  const GetPointerScanTaskStateProvider._()
+  GetPointerScanTaskStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -144,7 +144,7 @@ String _$getPointerScanTaskStateHash() =>
     r'40cb9c2af1996d2f6d744d292b76cec22eea190a';
 
 @ProviderFor(getPointerScanResults)
-const getPointerScanResultsProvider = GetPointerScanResultsFamily._();
+final getPointerScanResultsProvider = GetPointerScanResultsFamily._();
 
 final class GetPointerScanResultsProvider
     extends
@@ -156,7 +156,7 @@ final class GetPointerScanResultsProvider
     with
         $FutureModifier<List<PointerScanResult>>,
         $FutureProvider<List<PointerScanResult>> {
-  const GetPointerScanResultsProvider._({
+  GetPointerScanResultsProvider._({
     required GetPointerScanResultsFamily super.from,
     required ({int offset, int limit}) super.argument,
   }) : super(
@@ -213,7 +213,7 @@ final class GetPointerScanResultsFamily extends $Family
           FutureOr<List<PointerScanResult>>,
           ({int offset, int limit})
         > {
-  const GetPointerScanResultsFamily._()
+  GetPointerScanResultsFamily._()
     : super(
         retry: null,
         name: r'getPointerScanResultsProvider',
@@ -235,7 +235,7 @@ final class GetPointerScanResultsFamily extends $Family
 }
 
 @ProviderFor(getPointerScanChaseHint)
-const getPointerScanChaseHintProvider = GetPointerScanChaseHintProvider._();
+final getPointerScanChaseHintProvider = GetPointerScanChaseHintProvider._();
 
 final class GetPointerScanChaseHintProvider
     extends
@@ -247,7 +247,7 @@ final class GetPointerScanChaseHintProvider
     with
         $FutureModifier<PointerScanChaseHint>,
         $FutureProvider<PointerScanChaseHint> {
-  const GetPointerScanChaseHintProvider._()
+  GetPointerScanChaseHintProvider._()
     : super(
         from: null,
         argument: null,

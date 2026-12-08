@@ -11,13 +11,13 @@ part of 'disabled_tools_store.dart';
 /// 持久化每个 configId 对应的被禁用工具名称集合
 
 @ProviderFor(DisabledToolsStore)
-const disabledToolsStoreProvider = DisabledToolsStoreProvider._();
+final disabledToolsStoreProvider = DisabledToolsStoreProvider._();
 
 /// 持久化每个 configId 对应的被禁用工具名称集合
 final class DisabledToolsStoreProvider
     extends $NotifierProvider<DisabledToolsStore, Map<String, Set<String>>> {
   /// 持久化每个 configId 对应的被禁用工具名称集合
-  const DisabledToolsStoreProvider._()
+  DisabledToolsStoreProvider._()
     : super(
         from: null,
         argument: null,
@@ -54,8 +54,7 @@ abstract class _$DisabledToolsStore
   Map<String, Set<String>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<String, Set<String>>, Map<String, Set<String>>>;
     final element =
@@ -66,6 +65,6 @@ abstract class _$DisabledToolsStore
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

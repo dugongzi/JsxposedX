@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_conversation_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_conversation_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiConversationDtoCopyWith<AiConversationDto> get copyWith => _$AiConversationDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConversationDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
+  final _this = this as AiConversationDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConversationDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.assistantId, _this.assistantId) || other.assistantId == _this.assistantId)&&(identical(other.environmentId, _this.environmentId) || other.environmentId == _this.environmentId)&&(identical(other.scopeId, _this.scopeId) || other.scopeId == _this.scopeId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.archivedAt, _this.archivedAt) || other.archivedAt == _this.archivedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+int get hashCode {
+  final _this = this as AiConversationDto;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.assistantId,_this.environmentId,_this.scopeId,_this.createdAt,_this.updatedAt,_this.archivedAt);
+}
 
 @override
 String toString() {
-  return 'AiConversationDto(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
+  final _this = this as AiConversationDto;
+  return 'AiConversationDto(id: ${_this.id}, title: ${_this.title}, assistantId: ${_this.assistantId}, environmentId: ${_this.environmentId}, scopeId: ${_this.scopeId}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, archivedAt: ${_this.archivedAt})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiConversationDtoCopyWithImpl<$Res>
 /// Create a copy of AiConversationDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? assistantId = null,Object? environmentId = null,Object? scopeId = freezed,Object? createdAt = null,Object? updatedAt = null,Object? archivedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiConversationDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,assistantId: null == assistantId ? _self.assistantId : assistantId // ignore: cast_nullable_to_non_nullable
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConversationDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConversationDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.assistantId, assistantId) || other.assistantId == assistantId)&&(identical(other.environmentId, environmentId) || other.environmentId == environmentId)&&(identical(other.scopeId, scopeId) || other.scopeId == scopeId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.archivedAt, archivedAt) || other.archivedAt == archivedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,assistantId,environmentId,scopeId,createdAt,updatedAt,archivedAt);
+}
 
 @override
 String toString() {
-  return 'AiConversationDto(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
+    return 'AiConversationDto(id: $id, title: $title, assistantId: $assistantId, environmentId: $environmentId, scopeId: $scopeId, createdAt: $createdAt, updatedAt: $updatedAt, archivedAt: $archivedAt)';
 }
 
 

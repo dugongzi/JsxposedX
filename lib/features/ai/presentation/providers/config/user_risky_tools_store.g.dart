@@ -15,7 +15,7 @@ part of 'user_risky_tools_store.dart';
 /// 这样保证任何工具（包括系统默认危险的工具）的开关都能独立开/关。
 
 @ProviderFor(UserRiskyToolsStore)
-const userRiskyToolsStoreProvider = UserRiskyToolsStoreProvider._();
+final userRiskyToolsStoreProvider = UserRiskyToolsStoreProvider._();
 
 /// 持久化用户对每个工具的明确危险判定（configId -> {toolName: isRisky}）。
 /// 用户的选择完全覆盖 AiToolDefinition.isRisky 的系统默认值：
@@ -30,7 +30,7 @@ final class UserRiskyToolsStoreProvider
   /// - 未配置（key 缺失）→ 使用系统默认；
   /// - 配置为 true / false → 以用户为准。
   /// 这样保证任何工具（包括系统默认危险的工具）的开关都能独立开/关。
-  const UserRiskyToolsStoreProvider._()
+  UserRiskyToolsStoreProvider._()
     : super(
         from: null,
         argument: null,
@@ -73,8 +73,7 @@ abstract class _$UserRiskyToolsStore
   Map<String, Map<String, bool>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -92,6 +91,6 @@ abstract class _$UserRiskyToolsStore
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

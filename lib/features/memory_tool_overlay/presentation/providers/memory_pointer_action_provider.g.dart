@@ -10,7 +10,7 @@ part of 'memory_pointer_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryPointerActionDatasource)
-const memoryPointerActionDatasourceProvider =
+final memoryPointerActionDatasourceProvider =
     MemoryPointerActionDatasourceProvider._();
 
 final class MemoryPointerActionDatasourceProvider
@@ -21,7 +21,7 @@ final class MemoryPointerActionDatasourceProvider
           MemoryPointerActionDatasource
         >
     with $Provider<MemoryPointerActionDatasource> {
-  const MemoryPointerActionDatasourceProvider._()
+  MemoryPointerActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -61,7 +61,7 @@ String _$memoryPointerActionDatasourceHash() =>
     r'c72cd2ded1743adb91f0a7b1e86b2b0f7e20a795';
 
 @ProviderFor(memoryPointerActionRepository)
-const memoryPointerActionRepositoryProvider =
+final memoryPointerActionRepositoryProvider =
     MemoryPointerActionRepositoryProvider._();
 
 final class MemoryPointerActionRepositoryProvider
@@ -72,7 +72,7 @@ final class MemoryPointerActionRepositoryProvider
           MemoryPointerActionRepository
         >
     with $Provider<MemoryPointerActionRepository> {
-  const MemoryPointerActionRepositoryProvider._()
+  MemoryPointerActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -112,11 +112,11 @@ String _$memoryPointerActionRepositoryHash() =>
     r'7efb2ead33f9df18e46c094cbd2627fb4b7b45f8';
 
 @ProviderFor(MemoryPointerAction)
-const memoryPointerActionProvider = MemoryPointerActionProvider._();
+final memoryPointerActionProvider = MemoryPointerActionProvider._();
 
 final class MemoryPointerActionProvider
     extends $NotifierProvider<MemoryPointerAction, AsyncValue<void>> {
-  const MemoryPointerActionProvider._()
+  MemoryPointerActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -150,8 +150,7 @@ abstract class _$MemoryPointerAction extends $Notifier<AsyncValue<void>> {
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -161,6 +160,6 @@ abstract class _$MemoryPointerAction extends $Notifier<AsyncValue<void>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

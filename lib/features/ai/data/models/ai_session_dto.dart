@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../core/models/ai_session.dart';
+import 'package:JsxposedX/core/models/ai_session.dart';
 
 part 'ai_session_dto.freezed.dart';
 part 'ai_session_dto.g.dart';

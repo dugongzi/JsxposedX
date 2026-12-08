@@ -9,7 +9,7 @@ import 'package:JsxposedX/features/app/data/models/app_info_dto.dart';
 import 'package:JsxposedX/features/app/presentation/providers/app_query_provider.dart';
 import 'package:JsxposedX/features/app/presentation/widgets/app_item.dart';
 import 'package:JsxposedX/generated/lsposed.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -174,7 +174,7 @@ class SelectAppSheet extends HookConsumerWidget {
                         displayedApps.value.length + (isLoading.value ? 1 : 0),
                     addAutomaticKeepAlives: false,
                     addRepaintBoundaries: true,
-                    cacheExtent: 100,
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(100),
                     itemBuilder: (context, index) {
                       if (index < displayedApps.value.length) {
                         final appDto = displayedApps.value[index];

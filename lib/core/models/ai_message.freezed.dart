@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_message.dart';
@@ -9,13 +9,13 @@ part of 'ai_message.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AiMessage {
 
- String get id; String get role;// system, user, assistant, tool
- String get content; String? get reasoningContent; bool get isError; bool get isThinking;/// Function Calling: assistant 消息中携带的工具调用列表
+ String get id; String get role; String get content; String? get reasoningContent; bool get isError; bool get isThinking;/// Function Calling: assistant 消息中携带的工具调用列表
  List<Map<String, dynamic>>? get toolCalls;/// Function Calling: tool 消息对应的 tool_call_id
  String? get toolCallId;/// 标记是否是工具结果气泡（UI展示用，不发送给API）
  bool get isToolResultBubble;
@@ -29,16 +29,21 @@ $AiMessageCopyWith<AiMessage> get copyWith => _$AiMessageCopyWithImpl<AiMessage>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
+  final _this = this as AiMessage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.reasoningContent, _this.reasoningContent) || other.reasoningContent == _this.reasoningContent)&&(identical(other.isError, _this.isError) || other.isError == _this.isError)&&(identical(other.isThinking, _this.isThinking) || other.isThinking == _this.isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, _this.toolCalls)&&(identical(other.toolCallId, _this.toolCallId) || other.toolCallId == _this.toolCallId)&&(identical(other.isToolResultBubble, _this.isToolResultBubble) || other.isToolResultBubble == _this.isToolResultBubble));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,role,content,reasoningContent,isError,isThinking,const DeepCollectionEquality().hash(toolCalls),toolCallId,isToolResultBubble);
+int get hashCode {
+  final _this = this as AiMessage;
+  return Object.hash(runtimeType,_this.id,_this.role,_this.content,_this.reasoningContent,_this.isError,_this.isThinking,const DeepCollectionEquality().hash(_this.toolCalls),_this.toolCallId,_this.isToolResultBubble);
+}
 
 @override
 String toString() {
-  return 'AiMessage(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isError: $isError, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isToolResultBubble: $isToolResultBubble)';
+  final _this = this as AiMessage;
+  return 'AiMessage(id: ${_this.id}, role: ${_this.role}, content: ${_this.content}, reasoningContent: ${_this.reasoningContent}, isError: ${_this.isError}, isThinking: ${_this.isThinking}, toolCalls: ${_this.toolCalls}, toolCallId: ${_this.toolCallId}, isToolResultBubble: ${_this.isToolResultBubble})';
 }
 
 
@@ -67,7 +72,7 @@ class _$AiMessageCopyWithImpl<$Res>
 /// Create a copy of AiMessage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? role = null,Object? content = null,Object? reasoningContent = freezed,Object? isError = null,Object? isThinking = null,Object? toolCalls = freezed,Object? toolCallId = freezed,Object? isToolResultBubble = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
@@ -218,12 +223,11 @@ return $default(_that.id,_that.role,_that.content,_that.reasoningContent,_that.i
 
 
 class _AiMessage extends AiMessage {
-  const _AiMessage({required this.id, required this.role, required this.content, this.reasoningContent = null, this.isError = false, this.isThinking = false, final  List<Map<String, dynamic>>? toolCalls = null, this.toolCallId = null, this.isToolResultBubble = false}): _toolCalls = toolCalls,super._();
+  const _AiMessage({required this.id, required this.role, required this.content, this.reasoningContent = null, this.isError = false, this.isThinking = false,  List<Map<String, dynamic>>? toolCalls = null, this.toolCallId = null, this.isToolResultBubble = false}): _toolCalls = toolCalls,super._();
   
 
 @override final  String id;
 @override final  String role;
-// system, user, assistant, tool
 @override final  String content;
 @override@JsonKey() final  String? reasoningContent;
 @override@JsonKey() final  bool isError;
@@ -254,16 +258,18 @@ _$AiMessageCopyWith<_AiMessage> get copyWith => __$AiMessageCopyWithImpl<_AiMess
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other._toolCalls, _toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, _toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,role,content,reasoningContent,isError,isThinking,const DeepCollectionEquality().hash(_toolCalls),toolCallId,isToolResultBubble);
+int get hashCode {
+    return Object.hash(runtimeType,id,role,content,reasoningContent,isError,isThinking,const DeepCollectionEquality().hash(_toolCalls),toolCallId,isToolResultBubble);
+}
 
 @override
 String toString() {
-  return 'AiMessage(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isError: $isError, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isToolResultBubble: $isToolResultBubble)';
+    return 'AiMessage(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isError: $isError, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isToolResultBubble: $isToolResultBubble)';
 }
 
 

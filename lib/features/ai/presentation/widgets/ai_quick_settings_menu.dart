@@ -13,7 +13,7 @@ import 'package:JsxposedX/features/ai/presentation/providers/config/user_risky_t
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_providers.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_brand_icon.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -1175,7 +1175,7 @@ class _ToolListItem extends HookWidget {
                 child: Switch(
                   value: isEnabled,
                   onChanged: (_) => onToggleEnabled(),
-                  activeColor: context.colorScheme.primary,
+                  activeThumbColor: context.colorScheme.primary,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ),
@@ -1196,7 +1196,7 @@ class _ToolListItem extends HookWidget {
                 child: Switch(
                   value: isRisky,
                   onChanged: (_) => onToggleRisky(),
-                  activeColor: Colors.orange,
+                  activeThumbColor: Colors.orange,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ),

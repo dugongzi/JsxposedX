@@ -18,7 +18,7 @@ import 'package:JsxposedX/features/xposed/presentation/widgets/editor_tab_button
 import 'package:JsxposedX/features/xposed/presentation/widgets/logcat_panel_view.dart';
 import 'package:JsxposedX/features/xposed/presentation/widgets/visual_hook_editor_tab.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +52,12 @@ class XposedVisualEditorPage extends HookConsumerWidget {
     );
     useEffect(() => findController.dispose, []);
 
-    final tabController = useTabController(initialLength: 2);
+    final vsync = useSingleTickerProvider();
+    final tabController = useMemoized(
+      () => TabController(length: 2, vsync: vsync),
+      [vsync],
+    );
+    useEffect(() => tabController.dispose, [tabController]);
     final showLogcat = useState(false);
     final isLogcatFullscreen = useState(false);
     final scriptName = useMemoized(
@@ -221,6 +226,7 @@ class XposedVisualEditorPage extends HookConsumerWidget {
                 localPath: path,
               ).future,
             );
+            if (!context.mounted) return;
             ToastMessage.show(context.l10n.scriptSaved);
           },
         ),
@@ -234,6 +240,7 @@ class XposedVisualEditorPage extends HookConsumerWidget {
               fileName: scriptFileName,
               bytes: utf8.encode(codeController.text),
             );
+            if (!context.mounted) return;
             ToastMessage.show(context.l10n.scriptExported);
           },
         ),

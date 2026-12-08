@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 
 import 'package:JsxposedX/common/pages/toast.dart';
-import 'package:JsxposedX/common/widgets/custom_dIalog.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/common/widgets/custom_text_field.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/routes/routes/home_route.dart';
@@ -11,7 +11,7 @@ import 'package:JsxposedX/features/frida/presentation/providers/frida_query_prov
 import 'package:JsxposedX/features/project/presentation/providers/project_query_provider.dart';
 import 'package:JsxposedX/features/xposed/presentation/providers/xposed_action_provider.dart';
 import 'package:JsxposedX/features/xposed/presentation/providers/xposed_query_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';

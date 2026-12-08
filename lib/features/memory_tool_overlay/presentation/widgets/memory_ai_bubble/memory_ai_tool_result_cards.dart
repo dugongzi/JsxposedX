@@ -10,7 +10,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/providers/me
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/utils/memory_tool_search_task_progress_resolver.dart';
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_ai_bubble/memory_ai_tool_result_parser.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -2313,7 +2313,7 @@ String _displayTaskValue(BuildContext context, String key, String value) {
           ? '${seconds.toStringAsFixed(seconds >= 10 ? 0 : 1)} 秒'
           : '${seconds.toStringAsFixed(seconds >= 10 ? 0 : 1)} s';
     }
-    return context.isZh ? '${milliseconds} 毫秒' : '${milliseconds} ms';
+    return context.isZh ? '$milliseconds 毫秒' : '$milliseconds ms';
   }
   return value;
 }

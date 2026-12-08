@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'apk_asset_dto.dart';
@@ -9,6 +9,7 @@ part of 'apk_asset_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ApkAssetDtoCopyWith<ApkAssetDto> get copyWith => _$ApkAssetDtoCopyWithImpl<ApkA
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkAssetDto&&(identical(other.path, path) || other.path == path)&&(identical(other.name, name) || other.name == name)&&(identical(other.size, size) || other.size == size)&&(identical(other.compressedSize, compressedSize) || other.compressedSize == compressedSize)&&(identical(other.isDirectory, isDirectory) || other.isDirectory == isDirectory)&&(identical(other.lastModified, lastModified) || other.lastModified == lastModified));
+  final _this = this as ApkAssetDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApkAssetDto&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.compressedSize, _this.compressedSize) || other.compressedSize == _this.compressedSize)&&(identical(other.isDirectory, _this.isDirectory) || other.isDirectory == _this.isDirectory)&&(identical(other.lastModified, _this.lastModified) || other.lastModified == _this.lastModified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,name,size,compressedSize,isDirectory,lastModified);
+int get hashCode {
+  final _this = this as ApkAssetDto;
+  return Object.hash(runtimeType,_this.path,_this.name,_this.size,_this.compressedSize,_this.isDirectory,_this.lastModified);
+}
 
 @override
 String toString() {
-  return 'ApkAssetDto(path: $path, name: $name, size: $size, compressedSize: $compressedSize, isDirectory: $isDirectory, lastModified: $lastModified)';
+  final _this = this as ApkAssetDto;
+  return 'ApkAssetDto(path: ${_this.path}, name: ${_this.name}, size: ${_this.size}, compressedSize: ${_this.compressedSize}, isDirectory: ${_this.isDirectory}, lastModified: ${_this.lastModified})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ApkAssetDtoCopyWithImpl<$Res>
 /// Create a copy of ApkAssetDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? path = null,Object? name = null,Object? size = null,Object? compressedSize = null,Object? isDirectory = null,Object? lastModified = null,}) {
-  return _then(_self.copyWith(
+  return _then(ApkAssetDto(
 path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApkAssetDto&&(identical(other.path, path) || other.path == path)&&(identical(other.name, name) || other.name == name)&&(identical(other.size, size) || other.size == size)&&(identical(other.compressedSize, compressedSize) || other.compressedSize == compressedSize)&&(identical(other.isDirectory, isDirectory) || other.isDirectory == isDirectory)&&(identical(other.lastModified, lastModified) || other.lastModified == lastModified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApkAssetDto&&(identical(other.path, path) || other.path == path)&&(identical(other.name, name) || other.name == name)&&(identical(other.size, size) || other.size == size)&&(identical(other.compressedSize, compressedSize) || other.compressedSize == compressedSize)&&(identical(other.isDirectory, isDirectory) || other.isDirectory == isDirectory)&&(identical(other.lastModified, lastModified) || other.lastModified == lastModified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,name,size,compressedSize,isDirectory,lastModified);
+int get hashCode {
+    return Object.hash(runtimeType,path,name,size,compressedSize,isDirectory,lastModified);
+}
 
 @override
 String toString() {
-  return 'ApkAssetDto(path: $path, name: $name, size: $size, compressedSize: $compressedSize, isDirectory: $isDirectory, lastModified: $lastModified)';
+    return 'ApkAssetDto(path: $path, name: $name, size: $size, compressedSize: $compressedSize, isDirectory: $isDirectory, lastModified: $lastModified)';
 }
 
 

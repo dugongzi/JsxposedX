@@ -2,8 +2,7 @@ import 'package:JsxposedX/core/providers/locale_provider.dart';
 import 'package:JsxposedX/core/providers/theme_provider.dart';
 import 'package:JsxposedX/core/themes/app_theme.dart';
 import 'package:JsxposedX/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -22,12 +21,7 @@ class AppBootstrap extends ConsumerWidget {
   final AppBootstrapBuilder builder;
 
   static const Iterable<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ];
+      AppLocalizations.localizationsDelegates;
 
   static const Iterable<Locale> supportedLocales = <Locale>[
     Locale('zh', 'CN'),

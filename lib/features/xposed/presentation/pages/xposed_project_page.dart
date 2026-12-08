@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:JsxposedX/common/widgets/app_bottom_sheet.dart';
-import 'package:JsxposedX/common/widgets/custom_dIalog.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/common/widgets/loading.dart';
 import 'package:JsxposedX/common/widgets/ref_error.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
@@ -16,7 +16,7 @@ import 'package:JsxposedX/features/xposed/presentation/providers/xposed_query_pr
 import 'package:JsxposedX/features/xposed/presentation/widgets/create_xposed_project_dialog.dart';
 import 'package:JsxposedX/features/xposed/presentation/widgets/xposed_script_item.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:go_router/go_router.dart';
@@ -34,6 +34,7 @@ class XposedProjectPage extends HookConsumerWidget {
     ).then((pickFileDatas) async {
       if (pickFileDatas.isNotEmpty) {
         for (final file in pickFileDatas) {
+          if (!context.mounted) return;
           final existingType = PathUtils.getType(file.fileName);
           String taggedName;
           if (existingType != null) {

@@ -53,10 +53,10 @@ import 'package:JsxposedX/common/widgets/quill/widgets/quill_custom_typewriter.d
 import 'package:JsxposedX/common/widgets/quill/widgets/quill_unknown_embed.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 import 'package:flutter_quill_delta_from_html/flutter_quill_delta_from_html.dart';
 import 'package:markdown/markdown.dart' as md;

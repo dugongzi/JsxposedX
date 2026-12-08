@@ -10,7 +10,7 @@ part of 'overlay_window_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(overlayWindowPlatformGateway)
-const overlayWindowPlatformGatewayProvider =
+final overlayWindowPlatformGatewayProvider =
     OverlayWindowPlatformGatewayProvider._();
 
 final class OverlayWindowPlatformGatewayProvider
@@ -21,7 +21,7 @@ final class OverlayWindowPlatformGatewayProvider
           OverlayWindowPlatformGateway
         >
     with $Provider<OverlayWindowPlatformGateway> {
-  const OverlayWindowPlatformGatewayProvider._()
+  OverlayWindowPlatformGatewayProvider._()
     : super(
         from: null,
         argument: null,
@@ -59,7 +59,7 @@ String _$overlayWindowPlatformGatewayHash() =>
     r'2b6c8053fc0dfec8e7e5960a8959d1768a08db8a';
 
 @ProviderFor(overlayWindowQueryDatasource)
-const overlayWindowQueryDatasourceProvider =
+final overlayWindowQueryDatasourceProvider =
     OverlayWindowQueryDatasourceProvider._();
 
 final class OverlayWindowQueryDatasourceProvider
@@ -70,7 +70,7 @@ final class OverlayWindowQueryDatasourceProvider
           OverlayWindowQueryDatasource
         >
     with $Provider<OverlayWindowQueryDatasource> {
-  const OverlayWindowQueryDatasourceProvider._()
+  OverlayWindowQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -108,7 +108,7 @@ String _$overlayWindowQueryDatasourceHash() =>
     r'e2a6d5a217cbb799f6cd643c6d3ad2585e720a57';
 
 @ProviderFor(overlayWindowQueryRepository)
-const overlayWindowQueryRepositoryProvider =
+final overlayWindowQueryRepositoryProvider =
     OverlayWindowQueryRepositoryProvider._();
 
 final class OverlayWindowQueryRepositoryProvider
@@ -119,7 +119,7 @@ final class OverlayWindowQueryRepositoryProvider
           OverlayWindowQueryRepository
         >
     with $Provider<OverlayWindowQueryRepository> {
-  const OverlayWindowQueryRepositoryProvider._()
+  OverlayWindowQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -157,7 +157,7 @@ String _$overlayWindowQueryRepositoryHash() =>
     r'8990e5da327da9d1fb71a482139166a2c58bd953';
 
 @ProviderFor(overlayWindowStatus)
-const overlayWindowStatusProvider = OverlayWindowStatusProvider._();
+final overlayWindowStatusProvider = OverlayWindowStatusProvider._();
 
 final class OverlayWindowStatusProvider
     extends
@@ -169,7 +169,7 @@ final class OverlayWindowStatusProvider
     with
         $FutureModifier<OverlayWindowStatus>,
         $FutureProvider<OverlayWindowStatus> {
-  const OverlayWindowStatusProvider._()
+  OverlayWindowStatusProvider._()
     : super(
         from: null,
         argument: null,

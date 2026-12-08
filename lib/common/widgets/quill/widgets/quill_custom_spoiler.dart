@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 剧透盒组件 - 点击揭示隐藏内容
@@ -86,13 +86,13 @@ class _SpoilerBoxState extends State<_SpoilerBox>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              colorScheme.errorContainer.withOpacity(0.3),
-              colorScheme.tertiaryContainer.withOpacity(0.2),
+              colorScheme.errorContainer.withValues(alpha: 0.3),
+              colorScheme.tertiaryContainer.withValues(alpha: 0.2),
             ],
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: colorScheme.error.withOpacity(0.3),
+            color: colorScheme.error.withValues(alpha: 0.3),
             width: 1.5,
           ),
         ),
@@ -105,7 +105,7 @@ class _SpoilerBoxState extends State<_SpoilerBox>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  color: colorScheme.error.withOpacity(0.1),
+                  color: colorScheme.error.withValues(alpha: 0.1),
                 ),
                 child: Row(
                   children: [
@@ -166,11 +166,11 @@ class _SpoilerBoxState extends State<_SpoilerBox>
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: colorScheme.surface.withOpacity(0.9),
+                                color: colorScheme.surface.withValues(alpha: 0.9),
                                 borderRadius: BorderRadius.circular(20),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: colorScheme.shadow.withOpacity(0.1),
+                                    color: colorScheme.shadow.withValues(alpha: 0.1),
                                     blurRadius: 8,
                                   ),
                                 ],

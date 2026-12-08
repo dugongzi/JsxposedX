@@ -10,11 +10,11 @@ part of 'ai_chat_session_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(AiChatSessionV2)
-const aiChatSessionV2Provider = AiChatSessionV2Family._();
+final aiChatSessionV2Provider = AiChatSessionV2Family._();
 
 final class AiChatSessionV2Provider
     extends $AsyncNotifierProvider<AiChatSessionV2, AiChatSessionState> {
-  const AiChatSessionV2Provider._({
+  AiChatSessionV2Provider._({
     required AiChatSessionV2Family super.from,
     required (String, {String? packageName, bool isZh}) super.argument,
   }) : super(
@@ -61,7 +61,7 @@ final class AiChatSessionV2Family extends $Family
           FutureOr<AiChatSessionState>,
           (String, {String? packageName, bool isZh})
         > {
-  const AiChatSessionV2Family._()
+  AiChatSessionV2Family._()
     : super(
         retry: null,
         name: r'aiChatSessionV2Provider',
@@ -96,12 +96,7 @@ abstract class _$AiChatSessionV2 extends $AsyncNotifier<AiChatSessionState> {
   });
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(
-      _$args.$1,
-      packageName: _$args.packageName,
-      isZh: _$args.isZh,
-    );
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<AiChatSessionState>, AiChatSessionState>;
     final element =
@@ -112,6 +107,10 @@ abstract class _$AiChatSessionV2 extends $AsyncNotifier<AiChatSessionState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(
+      ref,
+      () =>
+          build(_$args.$1, packageName: _$args.packageName, isZh: _$args.isZh),
+    );
   }
 }

@@ -77,7 +77,6 @@ class AiChatSessionController {
   Future<void>? _initialization;
   bool _closed = false;
   Completer<bool>? _approvalCompleter;
-  AiMessage? _pendingApprovalAssistantMessage;
   /// 问答模式挂起：模型抛出提问块后阻塞在此，等待用户作答后再继续本轮。
   Completer<List<String>>? _answerCompleter;
   AiQuestion? _pendingQuestion;
@@ -723,11 +722,9 @@ class AiChatSessionController {
             runSnapshot: null,
           ),
         );
-        _pendingApprovalAssistantMessage = assistantMessage;
         _approvalCompleter = Completer<bool>();
         final approved = await _approvalCompleter!.future;
         _approvalCompleter = null;
-        _pendingApprovalAssistantMessage = null;
 
         if (!approved) {
           final rejectionMessages = _createRejectedToolResults(
@@ -1044,7 +1041,6 @@ class AiChatSessionController {
       approvalCompleter.complete(false);
     }
     _approvalCompleter = null;
-    _pendingApprovalAssistantMessage = null;
     // 问答挂起同理：异常恢复时必须放弃作答，否则本轮会永久阻塞。
     final answerCompleter = _answerCompleter;
     if (answerCompleter != null && !answerCompleter.isCompleted) {
@@ -1304,7 +1300,6 @@ class AiChatSessionController {
     _pendingCheckpointSnapshot = null;
     _approvalCompleter?.complete(false);
     _approvalCompleter = null;
-    _pendingApprovalAssistantMessage = null;
     _answerCompleter?.complete(const <String>[]);
     _answerCompleter = null;
     _pendingQuestion = null;

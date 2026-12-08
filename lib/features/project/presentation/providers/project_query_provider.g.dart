@@ -10,7 +10,7 @@ part of 'project_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(projectQueryDatasource)
-const projectQueryDatasourceProvider = ProjectQueryDatasourceProvider._();
+final projectQueryDatasourceProvider = ProjectQueryDatasourceProvider._();
 
 final class ProjectQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class ProjectQueryDatasourceProvider
           ProjectQueryDatasource
         >
     with $Provider<ProjectQueryDatasource> {
-  const ProjectQueryDatasourceProvider._()
+  ProjectQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$projectQueryDatasourceHash() =>
     r'7b02ca3b157e3dcc0305c4d7805bb456bee5092b';
 
 @ProviderFor(projectQueryRepository)
-const projectQueryRepositoryProvider = ProjectQueryRepositoryProvider._();
+final projectQueryRepositoryProvider = ProjectQueryRepositoryProvider._();
 
 final class ProjectQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class ProjectQueryRepositoryProvider
           ProjectQueryRepository
         >
     with $Provider<ProjectQueryRepository> {
-  const ProjectQueryRepositoryProvider._()
+  ProjectQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,12 +106,12 @@ String _$projectQueryRepositoryHash() =>
     r'029a8c81773b252f2bf78c4b3867ceb419e7bf20';
 
 @ProviderFor(projectExists)
-const projectExistsProvider = ProjectExistsFamily._();
+final projectExistsProvider = ProjectExistsFamily._();
 
 final class ProjectExistsProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const ProjectExistsProvider._({
+  ProjectExistsProvider._({
     required ProjectExistsFamily super.from,
     required String super.argument,
   }) : super(
@@ -158,7 +158,7 @@ String _$projectExistsHash() => r'950e76f7a26db05e1217d2470fc8465ceee2e356';
 
 final class ProjectExistsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, String> {
-  const ProjectExistsFamily._()
+  ProjectExistsFamily._()
     : super(
         retry: null,
         name: r'projectExistsProvider',
@@ -175,7 +175,7 @@ final class ProjectExistsFamily extends $Family
 }
 
 @ProviderFor(projects)
-const projectsProvider = ProjectsProvider._();
+final projectsProvider = ProjectsProvider._();
 
 final class ProjectsProvider
     extends
@@ -185,7 +185,7 @@ final class ProjectsProvider
           FutureOr<List<AppInfo>>
         >
     with $FutureModifier<List<AppInfo>>, $FutureProvider<List<AppInfo>> {
-  const ProjectsProvider._()
+  ProjectsProvider._()
     : super(
         from: null,
         argument: null,
@@ -214,7 +214,7 @@ final class ProjectsProvider
 String _$projectsHash() => r'37e7a55c8a60ef4e524851e6ebd6104035b8e192';
 
 @ProviderFor(auditLogs)
-const auditLogsProvider = AuditLogsFamily._();
+final auditLogsProvider = AuditLogsFamily._();
 
 final class AuditLogsProvider
     extends
@@ -224,7 +224,7 @@ final class AuditLogsProvider
           FutureOr<List<AuditLog>>
         >
     with $FutureModifier<List<AuditLog>>, $FutureProvider<List<AuditLog>> {
-  const AuditLogsProvider._({
+  AuditLogsProvider._({
     required AuditLogsFamily super.from,
     required ({String packageName, int limit, int offset, String? keyword})
     super.argument,
@@ -285,7 +285,7 @@ final class AuditLogsFamily extends $Family
           FutureOr<List<AuditLog>>,
           ({String packageName, int limit, int offset, String? keyword})
         > {
-  const AuditLogsFamily._()
+  AuditLogsFamily._()
     : super(
         retry: null,
         name: r'auditLogsProvider',
@@ -314,12 +314,12 @@ final class AuditLogsFamily extends $Family
 }
 
 @ProviderFor(auditLogJsCode)
-const auditLogJsCodeProvider = AuditLogJsCodeFamily._();
+final auditLogJsCodeProvider = AuditLogJsCodeFamily._();
 
 final class AuditLogJsCodeProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const AuditLogJsCodeProvider._({
+  AuditLogJsCodeProvider._({
     required AuditLogJsCodeFamily super.from,
     required String super.argument,
   }) : super(
@@ -366,7 +366,7 @@ String _$auditLogJsCodeHash() => r'e66aa634d1f9ae53ff95df57b9a02774a76d889f';
 
 final class AuditLogJsCodeFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<String>, String> {
-  const AuditLogJsCodeFamily._()
+  AuditLogJsCodeFamily._()
     : super(
         retry: null,
         name: r'auditLogJsCodeProvider',

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'memory_tool_search_state.dart';
@@ -9,6 +9,7 @@ part of 'memory_tool_search_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $MemoryToolSearchStateCopyWith<MemoryToolSearchState> get copyWith => _$MemoryTo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemoryToolSearchState&&(identical(other.value, value) || other.value == value)&&(identical(other.selectedMatchMode, selectedMatchMode) || other.selectedMatchMode == selectedMatchMode)&&(identical(other.selectedFuzzyMode, selectedFuzzyMode) || other.selectedFuzzyMode == selectedFuzzyMode)&&(identical(other.selectedValueCategory, selectedValueCategory) || other.selectedValueCategory == selectedValueCategory)&&(identical(other.selectedValueTypeOption, selectedValueTypeOption) || other.selectedValueTypeOption == selectedValueTypeOption)&&(identical(other.selectedRangePreset, selectedRangePreset) || other.selectedRangePreset == selectedRangePreset)&&const DeepCollectionEquality().equals(other.customRangeSections, customRangeSections)&&(identical(other.isLittleEndian, isLittleEndian) || other.isLittleEndian == isLittleEndian)&&(identical(other.validationError, validationError) || other.validationError == validationError));
+  final _this = this as MemoryToolSearchState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MemoryToolSearchState&&(identical(other.value, _this.value) || other.value == _this.value)&&(identical(other.selectedMatchMode, _this.selectedMatchMode) || other.selectedMatchMode == _this.selectedMatchMode)&&(identical(other.selectedFuzzyMode, _this.selectedFuzzyMode) || other.selectedFuzzyMode == _this.selectedFuzzyMode)&&(identical(other.selectedValueCategory, _this.selectedValueCategory) || other.selectedValueCategory == _this.selectedValueCategory)&&(identical(other.selectedValueTypeOption, _this.selectedValueTypeOption) || other.selectedValueTypeOption == _this.selectedValueTypeOption)&&(identical(other.selectedRangePreset, _this.selectedRangePreset) || other.selectedRangePreset == _this.selectedRangePreset)&&const DeepCollectionEquality().equals(other.customRangeSections, _this.customRangeSections)&&(identical(other.isLittleEndian, _this.isLittleEndian) || other.isLittleEndian == _this.isLittleEndian)&&(identical(other.validationError, _this.validationError) || other.validationError == _this.validationError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,selectedMatchMode,selectedFuzzyMode,selectedValueCategory,selectedValueTypeOption,selectedRangePreset,const DeepCollectionEquality().hash(customRangeSections),isLittleEndian,validationError);
+int get hashCode {
+  final _this = this as MemoryToolSearchState;
+  return Object.hash(runtimeType,_this.value,_this.selectedMatchMode,_this.selectedFuzzyMode,_this.selectedValueCategory,_this.selectedValueTypeOption,_this.selectedRangePreset,const DeepCollectionEquality().hash(_this.customRangeSections),_this.isLittleEndian,_this.validationError);
+}
 
 @override
 String toString() {
-  return 'MemoryToolSearchState(value: $value, selectedMatchMode: $selectedMatchMode, selectedFuzzyMode: $selectedFuzzyMode, selectedValueCategory: $selectedValueCategory, selectedValueTypeOption: $selectedValueTypeOption, selectedRangePreset: $selectedRangePreset, customRangeSections: $customRangeSections, isLittleEndian: $isLittleEndian, validationError: $validationError)';
+  final _this = this as MemoryToolSearchState;
+  return 'MemoryToolSearchState(value: ${_this.value}, selectedMatchMode: ${_this.selectedMatchMode}, selectedFuzzyMode: ${_this.selectedFuzzyMode}, selectedValueCategory: ${_this.selectedValueCategory}, selectedValueTypeOption: ${_this.selectedValueTypeOption}, selectedRangePreset: ${_this.selectedRangePreset}, customRangeSections: ${_this.customRangeSections}, isLittleEndian: ${_this.isLittleEndian}, validationError: ${_this.validationError})';
 }
 
 
@@ -63,7 +69,7 @@ class _$MemoryToolSearchStateCopyWithImpl<$Res>
 /// Create a copy of MemoryToolSearchState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? value = null,Object? selectedMatchMode = null,Object? selectedFuzzyMode = null,Object? selectedValueCategory = null,Object? selectedValueTypeOption = null,Object? selectedRangePreset = null,Object? customRangeSections = null,Object? isLittleEndian = null,Object? validationError = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(MemoryToolSearchState(
 value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as String,selectedMatchMode: null == selectedMatchMode ? _self.selectedMatchMode : selectedMatchMode // ignore: cast_nullable_to_non_nullable
 as MemorySearchMatchModeEnum,selectedFuzzyMode: null == selectedFuzzyMode ? _self.selectedFuzzyMode : selectedFuzzyMode // ignore: cast_nullable_to_non_nullable
@@ -214,7 +220,7 @@ return $default(_that.value,_that.selectedMatchMode,_that.selectedFuzzyMode,_tha
 
 
 class _MemoryToolSearchState extends MemoryToolSearchState {
-  const _MemoryToolSearchState({this.value = '', this.selectedMatchMode = MemorySearchMatchModeEnum.exact, this.selectedFuzzyMode = MemorySearchFuzzyModeEnum.unknown, this.selectedValueCategory = MemorySearchValueCategoryEnum.integer, this.selectedValueTypeOption = MemorySearchValueTypeOptionEnum.i32, this.selectedRangePreset = MemorySearchRangePresetEnum.common, final  List<MemorySearchRangeSectionEnum> customRangeSections = const <MemorySearchRangeSectionEnum>[], this.isLittleEndian = true, this.validationError}): _customRangeSections = customRangeSections,super._();
+  const _MemoryToolSearchState({this.value = '', this.selectedMatchMode = MemorySearchMatchModeEnum.exact, this.selectedFuzzyMode = MemorySearchFuzzyModeEnum.unknown, this.selectedValueCategory = MemorySearchValueCategoryEnum.integer, this.selectedValueTypeOption = MemorySearchValueTypeOptionEnum.i32, this.selectedRangePreset = MemorySearchRangePresetEnum.common,  List<MemorySearchRangeSectionEnum> customRangeSections = const <MemorySearchRangeSectionEnum>[], this.isLittleEndian = true, this.validationError}): _customRangeSections = customRangeSections,super._();
   
 
 @override@JsonKey() final  String value;
@@ -243,16 +249,18 @@ _$MemoryToolSearchStateCopyWith<_MemoryToolSearchState> get copyWith => __$Memor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemoryToolSearchState&&(identical(other.value, value) || other.value == value)&&(identical(other.selectedMatchMode, selectedMatchMode) || other.selectedMatchMode == selectedMatchMode)&&(identical(other.selectedFuzzyMode, selectedFuzzyMode) || other.selectedFuzzyMode == selectedFuzzyMode)&&(identical(other.selectedValueCategory, selectedValueCategory) || other.selectedValueCategory == selectedValueCategory)&&(identical(other.selectedValueTypeOption, selectedValueTypeOption) || other.selectedValueTypeOption == selectedValueTypeOption)&&(identical(other.selectedRangePreset, selectedRangePreset) || other.selectedRangePreset == selectedRangePreset)&&const DeepCollectionEquality().equals(other._customRangeSections, _customRangeSections)&&(identical(other.isLittleEndian, isLittleEndian) || other.isLittleEndian == isLittleEndian)&&(identical(other.validationError, validationError) || other.validationError == validationError));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MemoryToolSearchState&&(identical(other.value, value) || other.value == value)&&(identical(other.selectedMatchMode, selectedMatchMode) || other.selectedMatchMode == selectedMatchMode)&&(identical(other.selectedFuzzyMode, selectedFuzzyMode) || other.selectedFuzzyMode == selectedFuzzyMode)&&(identical(other.selectedValueCategory, selectedValueCategory) || other.selectedValueCategory == selectedValueCategory)&&(identical(other.selectedValueTypeOption, selectedValueTypeOption) || other.selectedValueTypeOption == selectedValueTypeOption)&&(identical(other.selectedRangePreset, selectedRangePreset) || other.selectedRangePreset == selectedRangePreset)&&const DeepCollectionEquality().equals(other.customRangeSections, _customRangeSections)&&(identical(other.isLittleEndian, isLittleEndian) || other.isLittleEndian == isLittleEndian)&&(identical(other.validationError, validationError) || other.validationError == validationError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value,selectedMatchMode,selectedFuzzyMode,selectedValueCategory,selectedValueTypeOption,selectedRangePreset,const DeepCollectionEquality().hash(_customRangeSections),isLittleEndian,validationError);
+int get hashCode {
+    return Object.hash(runtimeType,value,selectedMatchMode,selectedFuzzyMode,selectedValueCategory,selectedValueTypeOption,selectedRangePreset,const DeepCollectionEquality().hash(_customRangeSections),isLittleEndian,validationError);
+}
 
 @override
 String toString() {
-  return 'MemoryToolSearchState(value: $value, selectedMatchMode: $selectedMatchMode, selectedFuzzyMode: $selectedFuzzyMode, selectedValueCategory: $selectedValueCategory, selectedValueTypeOption: $selectedValueTypeOption, selectedRangePreset: $selectedRangePreset, customRangeSections: $customRangeSections, isLittleEndian: $isLittleEndian, validationError: $validationError)';
+    return 'MemoryToolSearchState(value: $value, selectedMatchMode: $selectedMatchMode, selectedFuzzyMode: $selectedFuzzyMode, selectedValueCategory: $selectedValueCategory, selectedValueTypeOption: $selectedValueTypeOption, selectedRangePreset: $selectedRangePreset, customRangeSections: $customRangeSections, isLittleEndian: $isLittleEndian, validationError: $validationError)';
 }
 
 

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:JsxposedX/features/overlay_window/domain/models/overlay_host_layout.dart';
 import 'package:JsxposedX/features/overlay_window/domain/models/overlay_viewport_metrics.dart';
@@ -14,7 +13,7 @@ import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_action_provider.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_query_provider.dart';
 import 'package:JsxposedX/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

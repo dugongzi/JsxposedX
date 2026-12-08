@@ -11,7 +11,7 @@ import 'package:JsxposedX/features/ai/domain/models/ai_model.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
 import 'package:JsxposedX/features/ai/domain/repositories/config/ai_config_query_repository.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_providers.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'ai_config_query_provider.g.dart';

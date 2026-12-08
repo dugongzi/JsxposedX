@@ -10,7 +10,7 @@ part of 'ai_conversation_export_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiConversationExportService)
-const aiConversationExportServiceProvider =
+final aiConversationExportServiceProvider =
     AiConversationExportServiceProvider._();
 
 final class AiConversationExportServiceProvider
@@ -21,7 +21,7 @@ final class AiConversationExportServiceProvider
           AiConversationExportService
         >
     with $Provider<AiConversationExportService> {
-  const AiConversationExportServiceProvider._()
+  AiConversationExportServiceProvider._()
     : super(
         from: null,
         argument: null,

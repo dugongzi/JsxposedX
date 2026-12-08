@@ -10,7 +10,7 @@ part of 'apk_class_map_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(apkClassMap)
-const apkClassMapProvider = ApkClassMapFamily._();
+final apkClassMapProvider = ApkClassMapFamily._();
 
 final class ApkClassMapProvider
     extends
@@ -20,7 +20,7 @@ final class ApkClassMapProvider
           FutureOr<ClassFlowData>
         >
     with $FutureModifier<ClassFlowData>, $FutureProvider<ClassFlowData> {
-  const ApkClassMapProvider._({
+  ApkClassMapProvider._({
     required ApkClassMapFamily super.from,
     required ({
       String sessionId,
@@ -96,7 +96,7 @@ final class ApkClassMapFamily extends $Family
             String packageName,
           })
         > {
-  const ApkClassMapFamily._()
+  ApkClassMapFamily._()
     : super(
         retry: null,
         name: r'apkClassMapProvider',

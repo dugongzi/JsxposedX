@@ -10,7 +10,7 @@ part of 'frida_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(fridaQueryDatasource)
-const fridaQueryDatasourceProvider = FridaQueryDatasourceProvider._();
+final fridaQueryDatasourceProvider = FridaQueryDatasourceProvider._();
 
 final class FridaQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class FridaQueryDatasourceProvider
           FridaQueryDatasource
         >
     with $Provider<FridaQueryDatasource> {
-  const FridaQueryDatasourceProvider._()
+  FridaQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$fridaQueryDatasourceHash() =>
     r'f5bfd3df03716f79f5de5428fc92bf8493824c0d';
 
 @ProviderFor(fridaQueryRepository)
-const fridaQueryRepositoryProvider = FridaQueryRepositoryProvider._();
+final fridaQueryRepositoryProvider = FridaQueryRepositoryProvider._();
 
 final class FridaQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class FridaQueryRepositoryProvider
           FridaQueryRepository
         >
     with $Provider<FridaQueryRepository> {
-  const FridaQueryRepositoryProvider._()
+  FridaQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,7 +106,7 @@ String _$fridaQueryRepositoryHash() =>
     r'4b8e0f702856b8cb85b168b3dd9d8138d7b4d979';
 
 @ProviderFor(fridaScripts)
-const fridaScriptsProvider = FridaScriptsFamily._();
+final fridaScriptsProvider = FridaScriptsFamily._();
 
 final class FridaScriptsProvider
     extends
@@ -116,7 +116,7 @@ final class FridaScriptsProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  const FridaScriptsProvider._({
+  FridaScriptsProvider._({
     required FridaScriptsFamily super.from,
     required String super.argument,
   }) : super(
@@ -164,7 +164,7 @@ String _$fridaScriptsHash() => r'e53aaaa7c82d8c71ba106520c6ae2af3fc2b5664';
 
 final class FridaScriptsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<String>>, String> {
-  const FridaScriptsFamily._()
+  FridaScriptsFamily._()
     : super(
         retry: null,
         name: r'fridaScriptsProvider',
@@ -181,12 +181,12 @@ final class FridaScriptsFamily extends $Family
 }
 
 @ProviderFor(readFridaScript)
-const readFridaScriptProvider = ReadFridaScriptFamily._();
+final readFridaScriptProvider = ReadFridaScriptFamily._();
 
 final class ReadFridaScriptProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const ReadFridaScriptProvider._({
+  ReadFridaScriptProvider._({
     required ReadFridaScriptFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -241,7 +241,7 @@ final class ReadFridaScriptFamily extends $Family
           FutureOr<String>,
           ({String packageName, String localPath})
         > {
-  const ReadFridaScriptFamily._()
+  ReadFridaScriptFamily._()
     : super(
         retry: null,
         name: r'readFridaScriptProvider',
@@ -263,12 +263,12 @@ final class ReadFridaScriptFamily extends $Family
 }
 
 @ProviderFor(getFridaScriptStatus)
-const getFridaScriptStatusProvider = GetFridaScriptStatusFamily._();
+final getFridaScriptStatusProvider = GetFridaScriptStatusFamily._();
 
 final class GetFridaScriptStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const GetFridaScriptStatusProvider._({
+  GetFridaScriptStatusProvider._({
     required GetFridaScriptStatusFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -324,7 +324,7 @@ final class GetFridaScriptStatusFamily extends $Family
           FutureOr<bool>,
           ({String packageName, String localPath})
         > {
-  const GetFridaScriptStatusFamily._()
+  GetFridaScriptStatusFamily._()
     : super(
         retry: null,
         name: r'getFridaScriptStatusProvider',
@@ -346,12 +346,12 @@ final class GetFridaScriptStatusFamily extends $Family
 }
 
 @ProviderFor(isZygiskModuleInstalled)
-const isZygiskModuleInstalledProvider = IsZygiskModuleInstalledProvider._();
+final isZygiskModuleInstalledProvider = IsZygiskModuleInstalledProvider._();
 
 final class IsZygiskModuleInstalledProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const IsZygiskModuleInstalledProvider._()
+  IsZygiskModuleInstalledProvider._()
     : super(
         from: null,
         argument: null,

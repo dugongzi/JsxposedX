@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'page_result_dto.dart';
@@ -9,6 +9,7 @@ part of 'page_result_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PageResultDtoCopyWith<T, PageResultDto<T>> get copyWith => _$PageResultDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageResultDto<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.rows, rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
+  final _this = this as PageResultDto<T>;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PageResultDto<T>&&(identical(other.total, _this.total) || other.total == _this.total)&&const DeepCollectionEquality().equals(other.rows, _this.rows)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.msg, _this.msg) || other.msg == _this.msg)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,total,const DeepCollectionEquality().hash(rows),code,msg,hasMore);
+int get hashCode {
+  final _this = this as PageResultDto<T>;
+  return Object.hash(runtimeType,_this.total,const DeepCollectionEquality().hash(_this.rows),_this.code,_this.msg,_this.hasMore);
+}
 
 @override
 String toString() {
-  return 'PageResultDto<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
+  final _this = this as PageResultDto<T>;
+  return 'PageResultDto<$T>(total: ${_this.total}, rows: ${_this.rows}, code: ${_this.code}, msg: ${_this.msg}, hasMore: ${_this.hasMore})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PageResultDtoCopyWithImpl<T,$Res>
 /// Create a copy of PageResultDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? total = null,Object? rows = null,Object? code = null,Object? msg = null,Object? hasMore = null,}) {
-  return _then(_self.copyWith(
+  return _then(PageResultDto(
 total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,rows: null == rows ? _self.rows : rows // ignore: cast_nullable_to_non_nullable
 as List<T>,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -213,7 +219,7 @@ return $default(_that.total,_that.rows,_that.code,_that.msg,_that.hasMore);case 
 @JsonSerializable(genericArgumentFactories: true)
 
 class _PageResultDto<T> extends PageResultDto<T> {
-  const _PageResultDto({this.total = 0, final  List<T> rows = const [], this.code = 400, this.msg = "", this.hasMore = false}): _rows = rows,super._();
+  const _PageResultDto({this.total = 0,  List<T> rows = const [], this.code = 400, this.msg = "", this.hasMore = false}): _rows = rows,super._();
   factory _PageResultDto.fromJson(Map<String, dynamic> json,T Function(Object?) fromJsonT) => _$PageResultDtoFromJson(json,fromJsonT);
 
 @override@JsonKey() final  int total;
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson(Object? Function(T) toJsonT) {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageResultDto<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other._rows, _rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageResultDto<T>&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.rows, _rows)&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,total,const DeepCollectionEquality().hash(_rows),code,msg,hasMore);
+int get hashCode {
+    return Object.hash(runtimeType,total,const DeepCollectionEquality().hash(_rows),code,msg,hasMore);
+}
 
 @override
 String toString() {
-  return 'PageResultDto<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
+    return 'PageResultDto<$T>(total: $total, rows: $rows, code: $code, msg: $msg, hasMore: $hasMore)';
 }
 
 

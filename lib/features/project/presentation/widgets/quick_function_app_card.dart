@@ -1,6 +1,6 @@
 import 'package:JsxposedX/core/models/app_info.dart';
 import 'package:JsxposedX/features/app/presentation/widgets/app_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuickFunctionAppCard extends StatelessWidget {

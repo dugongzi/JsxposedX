@@ -13,6 +13,13 @@ analyzer:
   errors:
     # Freezed copies constructor parameter annotations to generated fields.
     invalid_annotation_target: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

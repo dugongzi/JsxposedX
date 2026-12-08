@@ -16,7 +16,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memo
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_host_runtime_provider.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart'
     show MemoryValuePreview, PointerScanRequest, SearchResult, SearchValueType;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -102,6 +102,7 @@ class MemoryToolSearchResultList extends HookConsumerWidget {
 
     Future<void> copyText(String value) async {
       final copied = await FlutterOverlayWindow.setClipboardData(value);
+      if (!context.mounted) return;
       ref
           .read(overlayWindowHostRuntimeProvider.notifier)
           .showToast(copied ? context.l10n.codeCopied : context.l10n.error);
@@ -133,13 +134,12 @@ class MemoryToolSearchResultList extends HookConsumerWidget {
         return;
       }
 
+      final isZh = context.isZh;
       final previews = await ref
           .read(memoryQueryRepositoryProvider)
           .disassembleMemory(pid: selectedPid, addresses: <int>[result.address]);
       if (previews.isEmpty) {
-        throw StateError(
-          context.isZh ? '未读取到指令预览' : 'Instruction preview unavailable',
-        );
+        throw StateError(isZh ? '未读取到指令预览' : 'Instruction preview unavailable');
       }
 
       final preview = previews.first;
@@ -159,7 +159,7 @@ class MemoryToolSearchResultList extends HookConsumerWidget {
       );
       onOpenSavedTab?.call();
       await ToastOverlayMessage.show(
-        context.isZh ? '已按汇编保存到暂存区' : 'Saved to saved list as ASM',
+        isZh ? '已按汇编保存到暂存区' : 'Saved to saved list as ASM',
         duration: const Duration(milliseconds: 1200),
       );
     }

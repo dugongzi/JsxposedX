@@ -10,11 +10,11 @@ part of 'repository_token_login_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(RepositoryTokenLogin)
-const repositoryTokenLoginProvider = RepositoryTokenLoginProvider._();
+final repositoryTokenLoginProvider = RepositoryTokenLoginProvider._();
 
 final class RepositoryTokenLoginProvider
     extends $AsyncNotifierProvider<RepositoryTokenLogin, UserDetail?> {
-  const RepositoryTokenLoginProvider._()
+  RepositoryTokenLoginProvider._()
     : super(
         from: null,
         argument: null,
@@ -40,8 +40,7 @@ abstract class _$RepositoryTokenLogin extends $AsyncNotifier<UserDetail?> {
   FutureOr<UserDetail?> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<UserDetail?>, UserDetail?>;
     final element =
         ref.element
@@ -51,6 +50,6 @@ abstract class _$RepositoryTokenLogin extends $AsyncNotifier<UserDetail?> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

@@ -5,8 +5,7 @@ import 'package:JsxposedX/features/home/presentation/providers/desktop_locale_pr
 import 'package:JsxposedX/features/home/presentation/providers/desktop_theme_provider.dart';
 import 'package:JsxposedX/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -46,12 +45,7 @@ class DesktopApp extends ConsumerWidget {
           Locale('zh', 'CN'),
           Locale('en', 'US'),
         ],
-        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: themeMode,

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_model_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_model_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiModelDtoCopyWith<AiModelDto> get copyWith => _$AiModelDtoCopyWithImpl<AiModel
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelDto&&(identical(other.id, id) || other.id == id)&&(identical(other.object, object) || other.object == object)&&(identical(other.created, created) || other.created == created)&&(identical(other.ownedBy, ownedBy) || other.ownedBy == ownedBy)&&const DeepCollectionEquality().equals(other.supportedEndpointTypes, supportedEndpointTypes)&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens));
+  final _this = this as AiModelDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiModelDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.object, _this.object) || other.object == _this.object)&&(identical(other.created, _this.created) || other.created == _this.created)&&(identical(other.ownedBy, _this.ownedBy) || other.ownedBy == _this.ownedBy)&&const DeepCollectionEquality().equals(other.supportedEndpointTypes, _this.supportedEndpointTypes)&&(identical(other.contextTokens, _this.contextTokens) || other.contextTokens == _this.contextTokens)&&(identical(other.maxOutputTokens, _this.maxOutputTokens) || other.maxOutputTokens == _this.maxOutputTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,object,created,ownedBy,const DeepCollectionEquality().hash(supportedEndpointTypes),contextTokens,maxOutputTokens);
+int get hashCode {
+  final _this = this as AiModelDto;
+  return Object.hash(runtimeType,_this.id,_this.object,_this.created,_this.ownedBy,const DeepCollectionEquality().hash(_this.supportedEndpointTypes),_this.contextTokens,_this.maxOutputTokens);
+}
 
 @override
 String toString() {
-  return 'AiModelDto(id: $id, object: $object, created: $created, ownedBy: $ownedBy, supportedEndpointTypes: $supportedEndpointTypes, contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens)';
+  final _this = this as AiModelDto;
+  return 'AiModelDto(id: ${_this.id}, object: ${_this.object}, created: ${_this.created}, ownedBy: ${_this.ownedBy}, supportedEndpointTypes: ${_this.supportedEndpointTypes}, contextTokens: ${_this.contextTokens}, maxOutputTokens: ${_this.maxOutputTokens})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiModelDtoCopyWithImpl<$Res>
 /// Create a copy of AiModelDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? object = null,Object? created = null,Object? ownedBy = null,Object? supportedEndpointTypes = null,Object? contextTokens = freezed,Object? maxOutputTokens = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiModelDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,object: null == object ? _self.object : object // ignore: cast_nullable_to_non_nullable
 as String,created: null == created ? _self.created : created // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.id,_that.object,_that.created,_that.ownedBy,_that.supporte
 @JsonSerializable()
 
 class _AiModelDto extends AiModelDto {
-  const _AiModelDto({this.id = '', this.object = '', this.created = 0, @JsonKey(name: "owned_by") this.ownedBy = '', @JsonKey(name: "supported_endpoint_types") final  List<String> supportedEndpointTypes = const [], @JsonKey(name: 'context_length') this.contextTokens, @JsonKey(name: 'max_output_tokens') this.maxOutputTokens}): _supportedEndpointTypes = supportedEndpointTypes,super._();
+  const _AiModelDto({this.id = '', this.object = '', this.created = 0, @JsonKey(name: "owned_by") this.ownedBy = '', @JsonKey(name: "supported_endpoint_types")  List<String> supportedEndpointTypes = const [], @JsonKey(name: 'context_length') this.contextTokens, @JsonKey(name: 'max_output_tokens') this.maxOutputTokens}): _supportedEndpointTypes = supportedEndpointTypes,super._();
   factory _AiModelDto.fromJson(Map<String, dynamic> json) => _$AiModelDtoFromJson(json);
 
 @override@JsonKey() final  String id;
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelDto&&(identical(other.id, id) || other.id == id)&&(identical(other.object, object) || other.object == object)&&(identical(other.created, created) || other.created == created)&&(identical(other.ownedBy, ownedBy) || other.ownedBy == ownedBy)&&const DeepCollectionEquality().equals(other._supportedEndpointTypes, _supportedEndpointTypes)&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiModelDto&&(identical(other.id, id) || other.id == id)&&(identical(other.object, object) || other.object == object)&&(identical(other.created, created) || other.created == created)&&(identical(other.ownedBy, ownedBy) || other.ownedBy == ownedBy)&&const DeepCollectionEquality().equals(other.supportedEndpointTypes, _supportedEndpointTypes)&&(identical(other.contextTokens, contextTokens) || other.contextTokens == contextTokens)&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,object,created,ownedBy,const DeepCollectionEquality().hash(_supportedEndpointTypes),contextTokens,maxOutputTokens);
+int get hashCode {
+    return Object.hash(runtimeType,id,object,created,ownedBy,const DeepCollectionEquality().hash(_supportedEndpointTypes),contextTokens,maxOutputTokens);
+}
 
 @override
 String toString() {
-  return 'AiModelDto(id: $id, object: $object, created: $created, ownedBy: $ownedBy, supportedEndpointTypes: $supportedEndpointTypes, contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens)';
+    return 'AiModelDto(id: $id, object: $object, created: $created, ownedBy: $ownedBy, supportedEndpointTypes: $supportedEndpointTypes, contextTokens: $contextTokens, maxOutputTokens: $maxOutputTokens)';
 }
 
 

@@ -16,7 +16,7 @@ import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_ac
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -1447,13 +1447,6 @@ class AIConfigSheet extends HookConsumerWidget {
                                   final systemPrompt =
                                       values['assistant_system_prompt']
                                           ?.toString();
-                                  final contextMode = AiContextMode.values
-                                      .firstWhere(
-                                        (mode) =>
-                                            mode.name ==
-                                            values['assistant_context_mode'],
-                                        orElse: () => AiContextMode.tokenBudget,
-                                      );
                                   final approvalMode = AiToolApprovalMode.values
                                       .firstWhere(
                                         (mode) =>
@@ -1462,15 +1455,6 @@ class AIConfigSheet extends HookConsumerWidget {
                                         orElse: () =>
                                             AiToolApprovalMode.riskyOnly,
                                       );
-                                  final recentMessageLimit =
-                                      contextMode ==
-                                          AiContextMode.recentMessages
-                                      ? int.tryParse(
-                                          values['assistant_recent_limit']
-                                                  ?.toString() ??
-                                              '',
-                                        )
-                                      : null;
                                   // 空值/非法输入回落业务默认值；显式输入的
                                   // 非法区间（如 0、超上限）在保存链路统一
                                   // 解析收敛，避免静默禁用工具调用。
@@ -1481,17 +1465,6 @@ class AIConfigSheet extends HookConsumerWidget {
                                             '',
                                       ) ??
                                       kDefaultMaxToolRounds;
-                                  // 空值回落默认值；非法区间（0、超上限）
-                                  // 在保存链路统一收敛。
-                                  final fallbackContextTokens =
-                                      resolveFallbackContextTokens(
-                                        int.tryParse(
-                                              values['assistant_fallback_context']
-                                                      ?.toString() ??
-                                                  '',
-                                            ) ??
-                                            kDefaultFallbackContextTokens,
-                                      );
                                   final existsInList = configList.any(
                                     (item) => item.id == resolvedConfig.id,
                                   );
@@ -1507,7 +1480,8 @@ class AIConfigSheet extends HookConsumerWidget {
                                             isNewMode.value || !existsInList,
                                       );
 
-                                  await ref.refresh(
+                                  ref.invalidate(aiChatRuntimeStatusProvider);
+                                  await ref.read(
                                     aiChatRuntimeStatusProvider.future,
                                   );
                                   isNewMode.value = false;

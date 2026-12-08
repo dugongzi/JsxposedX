@@ -10,7 +10,7 @@ part of 'quick_functions_config_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(quickFunctionsConfigActionDatasource)
-const quickFunctionsConfigActionDatasourceProvider =
+final quickFunctionsConfigActionDatasourceProvider =
     QuickFunctionsConfigActionDatasourceProvider._();
 
 final class QuickFunctionsConfigActionDatasourceProvider
@@ -21,7 +21,7 @@ final class QuickFunctionsConfigActionDatasourceProvider
           QuickFunctionsConfigActionDataSource
         >
     with $Provider<QuickFunctionsConfigActionDataSource> {
-  const QuickFunctionsConfigActionDatasourceProvider._()
+  QuickFunctionsConfigActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -61,7 +61,7 @@ String _$quickFunctionsConfigActionDatasourceHash() =>
     r'395c870872e47ff25f89a758e25772039ebdc980';
 
 @ProviderFor(quickFunctionsConfigActionRepository)
-const quickFunctionsConfigActionRepositoryProvider =
+final quickFunctionsConfigActionRepositoryProvider =
     QuickFunctionsConfigActionRepositoryProvider._();
 
 final class QuickFunctionsConfigActionRepositoryProvider
@@ -72,7 +72,7 @@ final class QuickFunctionsConfigActionRepositoryProvider
           QuickFunctionsConfigActionRepository
         >
     with $Provider<QuickFunctionsConfigActionRepository> {
-  const QuickFunctionsConfigActionRepositoryProvider._()
+  QuickFunctionsConfigActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -114,7 +114,7 @@ String _$quickFunctionsConfigActionRepositoryHash() =>
 /// 设置快捷功能开关状态
 
 @ProviderFor(setQuickFunctionStatus)
-const setQuickFunctionStatusProvider = SetQuickFunctionStatusFamily._();
+final setQuickFunctionStatusProvider = SetQuickFunctionStatusFamily._();
 
 /// 设置快捷功能开关状态
 
@@ -122,7 +122,7 @@ final class SetQuickFunctionStatusProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 设置快捷功能开关状态
-  const SetQuickFunctionStatusProvider._({
+  SetQuickFunctionStatusProvider._({
     required SetQuickFunctionStatusFamily super.from,
     required ({String packageName, String name, bool status}) super.argument,
   }) : super(
@@ -183,7 +183,7 @@ final class SetQuickFunctionStatusFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name, bool status})
         > {
-  const SetQuickFunctionStatusFamily._()
+  SetQuickFunctionStatusFamily._()
     : super(
         retry: null,
         name: r'setQuickFunctionStatusProvider',
@@ -210,7 +210,7 @@ final class SetQuickFunctionStatusFamily extends $Family
 /// 设置弹窗关键词列表
 
 @ProviderFor(setDialogKeywords)
-const setDialogKeywordsProvider = SetDialogKeywordsFamily._();
+final setDialogKeywordsProvider = SetDialogKeywordsFamily._();
 
 /// 设置弹窗关键词列表
 
@@ -218,7 +218,7 @@ final class SetDialogKeywordsProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 设置弹窗关键词列表
-  const SetDialogKeywordsProvider._({
+  SetDialogKeywordsProvider._({
     required SetDialogKeywordsFamily super.from,
     required ({String packageName, String name, List<DialogKeyword> keywords})
     super.argument,
@@ -283,7 +283,7 @@ final class SetDialogKeywordsFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name, List<DialogKeyword> keywords})
         > {
-  const SetDialogKeywordsFamily._()
+  SetDialogKeywordsFamily._()
     : super(
         retry: null,
         name: r'setDialogKeywordsProvider',
@@ -310,7 +310,7 @@ final class SetDialogKeywordsFamily extends $Family
 /// 添加一个弹窗关键词
 
 @ProviderFor(addDialogKeyword)
-const addDialogKeywordProvider = AddDialogKeywordFamily._();
+final addDialogKeywordProvider = AddDialogKeywordFamily._();
 
 /// 添加一个弹窗关键词
 
@@ -318,7 +318,7 @@ final class AddDialogKeywordProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 添加一个弹窗关键词
-  const AddDialogKeywordProvider._({
+  AddDialogKeywordProvider._({
     required AddDialogKeywordFamily super.from,
     required ({String packageName, String name, DialogKeyword keyword})
     super.argument,
@@ -379,7 +379,7 @@ final class AddDialogKeywordFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name, DialogKeyword keyword})
         > {
-  const AddDialogKeywordFamily._()
+  AddDialogKeywordFamily._()
     : super(
         retry: null,
         name: r'addDialogKeywordProvider',
@@ -406,7 +406,7 @@ final class AddDialogKeywordFamily extends $Family
 /// 删除一个弹窗关键词
 
 @ProviderFor(removeDialogKeyword)
-const removeDialogKeywordProvider = RemoveDialogKeywordFamily._();
+final removeDialogKeywordProvider = RemoveDialogKeywordFamily._();
 
 /// 删除一个弹窗关键词
 
@@ -414,7 +414,7 @@ final class RemoveDialogKeywordProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 删除一个弹窗关键词
-  const RemoveDialogKeywordProvider._({
+  RemoveDialogKeywordProvider._({
     required RemoveDialogKeywordFamily super.from,
     required ({String packageName, String name, String keyword}) super.argument,
   }) : super(
@@ -474,7 +474,7 @@ final class RemoveDialogKeywordFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name, String keyword})
         > {
-  const RemoveDialogKeywordFamily._()
+  RemoveDialogKeywordFamily._()
     : super(
         retry: null,
         name: r'removeDialogKeywordProvider',
@@ -501,7 +501,7 @@ final class RemoveDialogKeywordFamily extends $Family
 /// 更新关键词选中状态
 
 @ProviderFor(updateDialogKeywordCheck)
-const updateDialogKeywordCheckProvider = UpdateDialogKeywordCheckFamily._();
+final updateDialogKeywordCheckProvider = UpdateDialogKeywordCheckFamily._();
 
 /// 更新关键词选中状态
 
@@ -509,7 +509,7 @@ final class UpdateDialogKeywordCheckProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 更新关键词选中状态
-  const UpdateDialogKeywordCheckProvider._({
+  UpdateDialogKeywordCheckProvider._({
     required UpdateDialogKeywordCheckFamily super.from,
     required ({String packageName, String name, String keyword, bool isCheck})
     super.argument,
@@ -578,7 +578,7 @@ final class UpdateDialogKeywordCheckFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name, String keyword, bool isCheck})
         > {
-  const UpdateDialogKeywordCheckFamily._()
+  UpdateDialogKeywordCheckFamily._()
     : super(
         retry: null,
         name: r'updateDialogKeywordCheckProvider',
@@ -611,7 +611,7 @@ final class UpdateDialogKeywordCheckFamily extends $Family
 /// 清空关键词列表
 
 @ProviderFor(clearDialogKeywords)
-const clearDialogKeywordsProvider = ClearDialogKeywordsFamily._();
+final clearDialogKeywordsProvider = ClearDialogKeywordsFamily._();
 
 /// 清空关键词列表
 
@@ -619,7 +619,7 @@ final class ClearDialogKeywordsProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
   /// 清空关键词列表
-  const ClearDialogKeywordsProvider._({
+  ClearDialogKeywordsProvider._({
     required ClearDialogKeywordsFamily super.from,
     required ({String packageName, String name}) super.argument,
   }) : super(
@@ -677,7 +677,7 @@ final class ClearDialogKeywordsFamily extends $Family
           FutureOr<void>,
           ({String packageName, String name})
         > {
-  const ClearDialogKeywordsFamily._()
+  ClearDialogKeywordsFamily._()
     : super(
         retry: null,
         name: r'clearDialogKeywordsProvider',

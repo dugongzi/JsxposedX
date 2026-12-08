@@ -10,7 +10,7 @@ part of 'quick_functions_config_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(quickFunctionsConfigQueryDatasource)
-const quickFunctionsConfigQueryDatasourceProvider =
+final quickFunctionsConfigQueryDatasourceProvider =
     QuickFunctionsConfigQueryDatasourceProvider._();
 
 final class QuickFunctionsConfigQueryDatasourceProvider
@@ -21,7 +21,7 @@ final class QuickFunctionsConfigQueryDatasourceProvider
           QuickFunctionsConfigQueryDataSource
         >
     with $Provider<QuickFunctionsConfigQueryDataSource> {
-  const QuickFunctionsConfigQueryDatasourceProvider._()
+  QuickFunctionsConfigQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -62,7 +62,7 @@ String _$quickFunctionsConfigQueryDatasourceHash() =>
     r'bec7ffb11c6461a0fbe354c1d955e28bf8e04347';
 
 @ProviderFor(quickFunctionsConfigQueryRepository)
-const quickFunctionsConfigQueryRepositoryProvider =
+final quickFunctionsConfigQueryRepositoryProvider =
     QuickFunctionsConfigQueryRepositoryProvider._();
 
 final class QuickFunctionsConfigQueryRepositoryProvider
@@ -73,7 +73,7 @@ final class QuickFunctionsConfigQueryRepositoryProvider
           QuickFunctionsConfigQueryRepository
         >
     with $Provider<QuickFunctionsConfigQueryRepository> {
-  const QuickFunctionsConfigQueryRepositoryProvider._()
+  QuickFunctionsConfigQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -116,7 +116,7 @@ String _$quickFunctionsConfigQueryRepositoryHash() =>
 /// 获取快捷功能开关状态
 
 @ProviderFor(getQuickFunctionStatus)
-const getQuickFunctionStatusProvider = GetQuickFunctionStatusFamily._();
+final getQuickFunctionStatusProvider = GetQuickFunctionStatusFamily._();
 
 /// 获取快捷功能开关状态
 
@@ -124,7 +124,7 @@ final class GetQuickFunctionStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
   /// 获取快捷功能开关状态
-  const GetQuickFunctionStatusProvider._({
+  GetQuickFunctionStatusProvider._({
     required GetQuickFunctionStatusFamily super.from,
     required ({String packageName, String name}) super.argument,
   }) : super(
@@ -183,7 +183,7 @@ final class GetQuickFunctionStatusFamily extends $Family
           FutureOr<bool>,
           ({String packageName, String name})
         > {
-  const GetQuickFunctionStatusFamily._()
+  GetQuickFunctionStatusFamily._()
     : super(
         retry: null,
         name: r'getQuickFunctionStatusProvider',
@@ -209,7 +209,7 @@ final class GetQuickFunctionStatusFamily extends $Family
 /// 获取弹窗关键词列表
 
 @ProviderFor(getDialogKeywords)
-const getDialogKeywordsProvider = GetDialogKeywordsFamily._();
+final getDialogKeywordsProvider = GetDialogKeywordsFamily._();
 
 /// 获取弹窗关键词列表
 
@@ -224,7 +224,7 @@ final class GetDialogKeywordsProvider
         $FutureModifier<List<DialogKeyword>>,
         $FutureProvider<List<DialogKeyword>> {
   /// 获取弹窗关键词列表
-  const GetDialogKeywordsProvider._({
+  GetDialogKeywordsProvider._({
     required GetDialogKeywordsFamily super.from,
     required ({String packageName, String name}) super.argument,
   }) : super(
@@ -282,7 +282,7 @@ final class GetDialogKeywordsFamily extends $Family
           FutureOr<List<DialogKeyword>>,
           ({String packageName, String name})
         > {
-  const GetDialogKeywordsFamily._()
+  GetDialogKeywordsFamily._()
     : super(
         retry: null,
         name: r'getDialogKeywordsProvider',

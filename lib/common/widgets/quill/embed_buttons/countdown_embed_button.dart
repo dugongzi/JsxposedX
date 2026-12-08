@@ -1,8 +1,8 @@
-import 'package:JsxposedX/common/widgets/custom_dIalog.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/common/widgets/custom_text_field.dart';
 import 'package:JsxposedX/common/widgets/quill/embed_buttons/quill_embed.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
@@ -93,7 +93,8 @@ class CountdownEmbedButton extends QuillEmbed {
                         builder: (_) => Container(
                           margin: const EdgeInsets.symmetric(horizontal: 20),
                           decoration: BoxDecoration(
-                            color: hookContext.theme.dialogBackgroundColor,
+                            color: hookContext.theme.dialogTheme.backgroundColor ??
+                                hookContext.theme.colorScheme.surface,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Column(
@@ -168,7 +169,8 @@ class CountdownEmbedButton extends QuillEmbed {
                           margin: const EdgeInsets.symmetric(horizontal: 20),
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: hookContext.theme.dialogBackgroundColor,
+                            color: hookContext.theme.dialogTheme.backgroundColor ??
+                                hookContext.theme.colorScheme.surface,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Column(

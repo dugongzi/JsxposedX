@@ -28,7 +28,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memo
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_tool_value_editor_dialog.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_host_runtime_provider.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,8 +81,20 @@ class MemoryToolDebugTab extends HookConsumerWidget {
       <int, MemoryValuePreview>{},
     );
     final pendingInstructionAddresses = useState<Set<int>>(<int>{});
-    final compactTabController = useTabController(initialLength: 3);
-    final landscapeDetailTabController = useTabController(initialLength: 2);
+    final compactVsync = useSingleTickerProvider();
+    final compactTabController = useMemoized(
+      () => TabController(length: 3, vsync: compactVsync),
+      [compactVsync],
+    );
+    useEffect(() => compactTabController.dispose, [compactTabController]);
+    final landscapeVsync = useSingleTickerProvider();
+    final landscapeDetailTabController = useMemoized(
+      () => TabController(length: 2, vsync: landscapeVsync),
+      [landscapeVsync],
+    );
+    useEffect(() => landscapeDetailTabController.dispose, [
+      landscapeDetailTabController,
+    ]);
     final stateAsync = pid == null
         ? AsyncValue<MemoryBreakpointState>.data(
             MemoryBreakpointState(
@@ -324,6 +336,9 @@ class MemoryToolDebugTab extends HookConsumerWidget {
 
     Future<void> copyText(String value) async {
       final copied = await FlutterOverlayWindow.setClipboardData(value);
+      if (!context.mounted) {
+        return;
+      }
       ref
           .read(overlayWindowHostRuntimeProvider.notifier)
           .showToast(copied ? context.l10n.codeCopied : context.l10n.error);
@@ -340,8 +355,13 @@ class MemoryToolDebugTab extends HookConsumerWidget {
           type: type,
           bytesLength: bytesLength,
         );
-        onOpenBrowseTab();
+        if (context.mounted) {
+          onOpenBrowseTab();
+        }
       } catch (_) {
+        if (!context.mounted) {
+          return;
+        }
         await ToastOverlayMessage.show(
           context.l10n.memoryToolOffsetPreviewUnreadable,
           duration: const Duration(milliseconds: 1200),
@@ -694,6 +714,9 @@ class MemoryToolDebugTab extends HookConsumerWidget {
                 entryKind: MemoryToolEntryKind.instruction,
                 instructionText: trimmedCurrent,
               );
+              if (!context.mounted) {
+                return;
+              }
               activeDetailActions.value = null;
               await ToastOverlayMessage.show(
                 context.isZh ? '指令修改已保存到暂存区' : 'Instruction patch saved',

@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 霓虹灯文字渲染组件
@@ -108,19 +108,19 @@ class _NeonTextWidgetState extends State<_NeonTextWidget>
                 color: color,
                 shadows: [
                   Shadow(
-                    color: color.withOpacity(_animation.value),
+                    color: color.withValues(alpha: _animation.value),
                     blurRadius: 10,
                   ),
                   Shadow(
-                    color: color.withOpacity(_animation.value * 0.8),
+                    color: color.withValues(alpha: _animation.value * 0.8),
                     blurRadius: 20,
                   ),
                   Shadow(
-                    color: color.withOpacity(_animation.value * 0.6),
+                    color: color.withValues(alpha: _animation.value * 0.6),
                     blurRadius: 40,
                   ),
                   Shadow(
-                    color: color.withOpacity(_animation.value * 0.4),
+                    color: color.withValues(alpha: _animation.value * 0.4),
                     blurRadius: 80,
                   ),
                 ],

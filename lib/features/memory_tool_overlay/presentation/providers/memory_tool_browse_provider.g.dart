@@ -10,7 +10,7 @@ part of 'memory_tool_browse_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(currentBrowseResults)
-const currentBrowseResultsProvider = CurrentBrowseResultsProvider._();
+final currentBrowseResultsProvider = CurrentBrowseResultsProvider._();
 
 final class CurrentBrowseResultsProvider
     extends
@@ -20,7 +20,7 @@ final class CurrentBrowseResultsProvider
           List<MemoryToolDisplayItem>
         >
     with $Provider<List<MemoryToolDisplayItem>> {
-  const CurrentBrowseResultsProvider._()
+  CurrentBrowseResultsProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$currentBrowseResultsHash() =>
     r'b9fb2c170bd47544c1a1e559b7558e98f10229bc';
 
 @ProviderFor(currentBrowseResultLivePreviews)
-const currentBrowseResultLivePreviewsProvider =
+final currentBrowseResultLivePreviewsProvider =
     CurrentBrowseResultLivePreviewsProvider._();
 
 final class CurrentBrowseResultLivePreviewsProvider
@@ -71,7 +71,7 @@ final class CurrentBrowseResultLivePreviewsProvider
     with
         $FutureModifier<Map<int, MemoryValuePreview>>,
         $FutureProvider<Map<int, MemoryValuePreview>> {
-  const CurrentBrowseResultLivePreviewsProvider._()
+  CurrentBrowseResultLivePreviewsProvider._()
     : super(
         from: null,
         argument: null,
@@ -101,13 +101,13 @@ String _$currentBrowseResultLivePreviewsHash() =>
     r'3eb1e887a43d243e18f301394678065600374b2c';
 
 @ProviderFor(MemoryToolBrowseController)
-const memoryToolBrowseControllerProvider =
+final memoryToolBrowseControllerProvider =
     MemoryToolBrowseControllerProvider._();
 
 final class MemoryToolBrowseControllerProvider
     extends
         $NotifierProvider<MemoryToolBrowseController, MemoryToolBrowseState> {
-  const MemoryToolBrowseControllerProvider._()
+  MemoryToolBrowseControllerProvider._()
     : super(
         from: null,
         argument: null,
@@ -142,8 +142,7 @@ abstract class _$MemoryToolBrowseController
   MemoryToolBrowseState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<MemoryToolBrowseState, MemoryToolBrowseState>;
     final element =
         ref.element
@@ -153,6 +152,6 @@ abstract class _$MemoryToolBrowseController
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

@@ -6,8 +6,8 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_ai_bubble/memory_ai_bubble_state.dart';
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_ai_bubble/memory_ai_tool_result_cards.dart';
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_ai_bubble/memory_ai_tool_result_parser.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 
 class MemoryAiBubbleContentPart extends BaseBubbleContentPart {
   const MemoryAiBubbleContentPart();
@@ -53,7 +53,7 @@ class MemoryAiBubbleContentPart extends BaseBubbleContentPart {
         ? context.colorScheme.onErrorContainer
         : context.colorScheme.onSurface;
 
-    return MarkdownStyleSheet.fromTheme(context.theme).copyWith(
+    return MarkdownStyleSheet(
       p: TextStyle(
         color: bodyColor,
         fontSize:

@@ -6,7 +6,7 @@ import 'package:JsxposedX/features/project/presentation/providers/quick_function
 import 'package:JsxposedX/features/project/presentation/providers/quick_functions_config_query_provider.dart';
 import 'package:JsxposedX/features/project/presentation/widgets/quick_function_app_card.dart';
 import 'package:JsxposedX/features/project/presentation/widgets/quick_function_section.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -10,12 +10,12 @@ part of 'ai_chat_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiStatus)
-const aiStatusProvider = AiStatusProvider._();
+final aiStatusProvider = AiStatusProvider._();
 
 final class AiStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const AiStatusProvider._()
+  AiStatusProvider._()
     : super(
         from: null,
         argument: null,
@@ -43,7 +43,7 @@ final class AiStatusProvider
 String _$aiStatusHash() => r'3202fb17366bc6964f4dc7c4b96364438bad331e';
 
 @ProviderFor(aiConnectionTestService)
-const aiConnectionTestServiceProvider = AiConnectionTestServiceProvider._();
+final aiConnectionTestServiceProvider = AiConnectionTestServiceProvider._();
 
 final class AiConnectionTestServiceProvider
     extends
@@ -53,7 +53,7 @@ final class AiConnectionTestServiceProvider
           AiConnectionTestService
         >
     with $Provider<AiConnectionTestService> {
-  const AiConnectionTestServiceProvider._()
+  AiConnectionTestServiceProvider._()
     : super(
         from: null,
         argument: null,
@@ -91,11 +91,11 @@ String _$aiConnectionTestServiceHash() =>
     r'a225edc79d7089f0385ca50015bc2dadd83fa748';
 
 @ProviderFor(AiChatAction)
-const aiChatActionProvider = AiChatActionFamily._();
+final aiChatActionProvider = AiChatActionFamily._();
 
 final class AiChatActionProvider
     extends $NotifierProvider<AiChatAction, AiChatRuntimeState> {
-  const AiChatActionProvider._({
+  AiChatActionProvider._({
     required AiChatActionFamily super.from,
     required String super.argument,
   }) : super(
@@ -150,7 +150,7 @@ final class AiChatActionFamily extends $Family
           AiChatRuntimeState,
           String
         > {
-  const AiChatActionFamily._()
+  AiChatActionFamily._()
     : super(
         retry: null,
         name: r'aiChatActionProvider',
@@ -173,8 +173,7 @@ abstract class _$AiChatAction extends $Notifier<AiChatRuntimeState> {
   AiChatRuntimeState build({required String packageName});
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build(packageName: _$args);
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AiChatRuntimeState, AiChatRuntimeState>;
     final element =
         ref.element
@@ -184,6 +183,6 @@ abstract class _$AiChatAction extends $Notifier<AiChatRuntimeState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, () => build(packageName: _$args));
   }
 }

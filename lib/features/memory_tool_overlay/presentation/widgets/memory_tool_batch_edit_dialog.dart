@@ -7,7 +7,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/providers/me
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/utils/memory_tool_search_result_presenter.dart';
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_tool_value_editor_dialog.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -77,6 +77,7 @@ class MemoryToolBatchEditDialog extends HookConsumerWidget {
       if (selectedPid == null) {
         throw StateError('No selected process.');
       }
+      final l10n = context.l10n;
       final sessionState = await ref.read(getSearchSessionStateProvider.future);
       final previewRequests = results
           .map((result) {
@@ -149,7 +150,7 @@ class MemoryToolBatchEditDialog extends HookConsumerWidget {
       }
 
       if (requests.isEmpty) {
-        throw StateError(context.l10n.memoryToolBatchEditNoReadableResults);
+        throw StateError(l10n.memoryToolBatchEditNoReadableResults);
       }
 
       await ref

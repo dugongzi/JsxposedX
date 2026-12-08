@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_window_event.dart';
@@ -9,6 +9,7 @@ part of 'overlay_window_event.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $OverlayWindowEventCopyWith<OverlayWindowEvent> get copyWith => _$OverlayWindowE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowEvent&&(identical(other.type, type) || other.type == type)&&(identical(other.hostPosition, hostPosition) || other.hostPosition == hostPosition));
+  final _this = this as OverlayWindowEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowEvent&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.hostPosition, _this.hostPosition) || other.hostPosition == _this.hostPosition));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,type,hostPosition);
+int get hashCode {
+  final _this = this as OverlayWindowEvent;
+  return Object.hash(runtimeType,_this.type,_this.hostPosition);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowEvent(type: $type, hostPosition: $hostPosition)';
+  final _this = this as OverlayWindowEvent;
+  return 'OverlayWindowEvent(type: ${_this.type}, hostPosition: ${_this.hostPosition})';
 }
 
 
@@ -63,7 +69,7 @@ class _$OverlayWindowEventCopyWithImpl<$Res>
 /// Create a copy of OverlayWindowEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? hostPosition = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayWindowEvent(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as OverlayWindowEventType,hostPosition: freezed == hostPosition ? _self.hostPosition : hostPosition // ignore: cast_nullable_to_non_nullable
 as Offset?,
@@ -223,16 +229,18 @@ _$OverlayWindowEventCopyWith<_OverlayWindowEvent> get copyWith => __$OverlayWind
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowEvent&&(identical(other.type, type) || other.type == type)&&(identical(other.hostPosition, hostPosition) || other.hostPosition == hostPosition));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowEvent&&(identical(other.type, type) || other.type == type)&&(identical(other.hostPosition, hostPosition) || other.hostPosition == hostPosition));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,type,hostPosition);
+int get hashCode {
+    return Object.hash(runtimeType,type,hostPosition);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowEvent(type: $type, hostPosition: $hostPosition)';
+    return 'OverlayWindowEvent(type: $type, hostPosition: $hostPosition)';
 }
 
 

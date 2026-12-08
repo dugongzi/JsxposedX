@@ -1,7 +1,7 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
 
 /// 行内公式语法的占位标签，由 [AiMathInlineSyntax] 生成。

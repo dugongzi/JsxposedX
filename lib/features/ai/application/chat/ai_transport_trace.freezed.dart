@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_transport_trace.dart';
@@ -9,6 +9,7 @@ part of 'ai_transport_trace.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiTransportTraceCopyWith<AiTransportTrace> get copyWith => _$AiTransportTraceCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTransportTrace&&(identical(other.requestUrl, requestUrl) || other.requestUrl == requestUrl)&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.requestStartTime, requestStartTime) || other.requestStartTime == requestStartTime)&&(identical(other.requestEndTime, requestEndTime) || other.requestEndTime == requestEndTime)&&(identical(other.responseDuration, responseDuration) || other.responseDuration == responseDuration)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&const DeepCollectionEquality().equals(other.rawSseEvents, rawSseEvents)&&(identical(other.rawResponseText, rawResponseText) || other.rawResponseText == rawResponseText)&&(identical(other.rawErrorJson, rawErrorJson) || other.rawErrorJson == rawErrorJson));
+  final _this = this as AiTransportTrace;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTransportTrace&&(identical(other.requestUrl, _this.requestUrl) || other.requestUrl == _this.requestUrl)&&(identical(other.statusCode, _this.statusCode) || other.statusCode == _this.statusCode)&&(identical(other.contentType, _this.contentType) || other.contentType == _this.contentType)&&(identical(other.requestStartTime, _this.requestStartTime) || other.requestStartTime == _this.requestStartTime)&&(identical(other.requestEndTime, _this.requestEndTime) || other.requestEndTime == _this.requestEndTime)&&(identical(other.responseDuration, _this.responseDuration) || other.responseDuration == _this.responseDuration)&&(identical(other.providerRequestId, _this.providerRequestId) || other.providerRequestId == _this.providerRequestId)&&const DeepCollectionEquality().equals(other.rawSseEvents, _this.rawSseEvents)&&(identical(other.rawResponseText, _this.rawResponseText) || other.rawResponseText == _this.rawResponseText)&&(identical(other.rawErrorJson, _this.rawErrorJson) || other.rawErrorJson == _this.rawErrorJson));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestUrl,statusCode,contentType,requestStartTime,requestEndTime,responseDuration,providerRequestId,const DeepCollectionEquality().hash(rawSseEvents),rawResponseText,rawErrorJson);
+int get hashCode {
+  final _this = this as AiTransportTrace;
+  return Object.hash(runtimeType,_this.requestUrl,_this.statusCode,_this.contentType,_this.requestStartTime,_this.requestEndTime,_this.responseDuration,_this.providerRequestId,const DeepCollectionEquality().hash(_this.rawSseEvents),_this.rawResponseText,_this.rawErrorJson);
+}
 
 @override
 String toString() {
-  return 'AiTransportTrace(requestUrl: $requestUrl, statusCode: $statusCode, contentType: $contentType, requestStartTime: $requestStartTime, requestEndTime: $requestEndTime, responseDuration: $responseDuration, providerRequestId: $providerRequestId, rawSseEvents: $rawSseEvents, rawResponseText: $rawResponseText, rawErrorJson: $rawErrorJson)';
+  final _this = this as AiTransportTrace;
+  return 'AiTransportTrace(requestUrl: ${_this.requestUrl}, statusCode: ${_this.statusCode}, contentType: ${_this.contentType}, requestStartTime: ${_this.requestStartTime}, requestEndTime: ${_this.requestEndTime}, responseDuration: ${_this.responseDuration}, providerRequestId: ${_this.providerRequestId}, rawSseEvents: ${_this.rawSseEvents}, rawResponseText: ${_this.rawResponseText}, rawErrorJson: ${_this.rawErrorJson})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AiTransportTraceCopyWithImpl<$Res>
 /// Create a copy of AiTransportTrace
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? requestUrl = null,Object? statusCode = freezed,Object? contentType = freezed,Object? requestStartTime = freezed,Object? requestEndTime = freezed,Object? responseDuration = freezed,Object? providerRequestId = freezed,Object? rawSseEvents = null,Object? rawResponseText = freezed,Object? rawErrorJson = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiTransportTrace(
 requestUrl: null == requestUrl ? _self.requestUrl : requestUrl // ignore: cast_nullable_to_non_nullable
 as String,statusCode: freezed == statusCode ? _self.statusCode : statusCode // ignore: cast_nullable_to_non_nullable
 as int?,contentType: freezed == contentType ? _self.contentType : contentType // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.requestUrl,_that.statusCode,_that.contentType,_that.reques
 
 
 class _AiTransportTrace implements AiTransportTrace {
-  const _AiTransportTrace({required this.requestUrl, this.statusCode, this.contentType, this.requestStartTime, this.requestEndTime, this.responseDuration, this.providerRequestId, final  List<String> rawSseEvents = const [], this.rawResponseText, this.rawErrorJson}): _rawSseEvents = rawSseEvents;
+  const _AiTransportTrace({required this.requestUrl, this.statusCode, this.contentType, this.requestStartTime, this.requestEndTime, this.responseDuration, this.providerRequestId,  List<String> rawSseEvents = const [], this.rawResponseText, this.rawErrorJson}): _rawSseEvents = rawSseEvents;
   
 
 @override final  String requestUrl;
@@ -245,16 +251,18 @@ _$AiTransportTraceCopyWith<_AiTransportTrace> get copyWith => __$AiTransportTrac
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiTransportTrace&&(identical(other.requestUrl, requestUrl) || other.requestUrl == requestUrl)&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.requestStartTime, requestStartTime) || other.requestStartTime == requestStartTime)&&(identical(other.requestEndTime, requestEndTime) || other.requestEndTime == requestEndTime)&&(identical(other.responseDuration, responseDuration) || other.responseDuration == responseDuration)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&const DeepCollectionEquality().equals(other._rawSseEvents, _rawSseEvents)&&(identical(other.rawResponseText, rawResponseText) || other.rawResponseText == rawResponseText)&&(identical(other.rawErrorJson, rawErrorJson) || other.rawErrorJson == rawErrorJson));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiTransportTrace&&(identical(other.requestUrl, requestUrl) || other.requestUrl == requestUrl)&&(identical(other.statusCode, statusCode) || other.statusCode == statusCode)&&(identical(other.contentType, contentType) || other.contentType == contentType)&&(identical(other.requestStartTime, requestStartTime) || other.requestStartTime == requestStartTime)&&(identical(other.requestEndTime, requestEndTime) || other.requestEndTime == requestEndTime)&&(identical(other.responseDuration, responseDuration) || other.responseDuration == responseDuration)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId)&&const DeepCollectionEquality().equals(other.rawSseEvents, _rawSseEvents)&&(identical(other.rawResponseText, rawResponseText) || other.rawResponseText == rawResponseText)&&(identical(other.rawErrorJson, rawErrorJson) || other.rawErrorJson == rawErrorJson));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestUrl,statusCode,contentType,requestStartTime,requestEndTime,responseDuration,providerRequestId,const DeepCollectionEquality().hash(_rawSseEvents),rawResponseText,rawErrorJson);
+int get hashCode {
+    return Object.hash(runtimeType,requestUrl,statusCode,contentType,requestStartTime,requestEndTime,responseDuration,providerRequestId,const DeepCollectionEquality().hash(_rawSseEvents),rawResponseText,rawErrorJson);
+}
 
 @override
 String toString() {
-  return 'AiTransportTrace(requestUrl: $requestUrl, statusCode: $statusCode, contentType: $contentType, requestStartTime: $requestStartTime, requestEndTime: $requestEndTime, responseDuration: $responseDuration, providerRequestId: $providerRequestId, rawSseEvents: $rawSseEvents, rawResponseText: $rawResponseText, rawErrorJson: $rawErrorJson)';
+    return 'AiTransportTrace(requestUrl: $requestUrl, statusCode: $statusCode, contentType: $contentType, requestStartTime: $requestStartTime, requestEndTime: $requestEndTime, responseDuration: $responseDuration, providerRequestId: $providerRequestId, rawSseEvents: $rawSseEvents, rawResponseText: $rawResponseText, rawErrorJson: $rawErrorJson)';
 }
 
 

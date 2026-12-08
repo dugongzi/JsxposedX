@@ -10,7 +10,7 @@ part of 'app_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(appQueryDatasource)
-const appQueryDatasourceProvider = AppQueryDatasourceProvider._();
+final appQueryDatasourceProvider = AppQueryDatasourceProvider._();
 
 final class AppQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class AppQueryDatasourceProvider
           AppQueryDatasource
         >
     with $Provider<AppQueryDatasource> {
-  const AppQueryDatasourceProvider._()
+  AppQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$appQueryDatasourceHash() =>
     r'fc3c5cfeffd39ad83e22b1884314a222c0bdf135';
 
 @ProviderFor(appQueryRepository)
-const appQueryRepositoryProvider = AppQueryRepositoryProvider._();
+final appQueryRepositoryProvider = AppQueryRepositoryProvider._();
 
 final class AppQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class AppQueryRepositoryProvider
           AppQueryRepository
         >
     with $Provider<AppQueryRepository> {
-  const AppQueryRepositoryProvider._()
+  AppQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -108,7 +108,7 @@ String _$appQueryRepositoryHash() =>
 /// 获取应用列表
 
 @ProviderFor(installedApps)
-const installedAppsProvider = InstalledAppsFamily._();
+final installedAppsProvider = InstalledAppsFamily._();
 
 /// 获取应用列表
 
@@ -121,7 +121,7 @@ final class InstalledAppsProvider
         >
     with $FutureModifier<List<AppInfo>>, $FutureProvider<List<AppInfo>> {
   /// 获取应用列表
-  const InstalledAppsProvider._({
+  InstalledAppsProvider._({
     required InstalledAppsFamily super.from,
     required bool super.argument,
   }) : super(
@@ -171,7 +171,7 @@ String _$installedAppsHash() => r'4f6e355a27e5cb74ccdec91877d4bc2005d18d83';
 
 final class InstalledAppsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<AppInfo>>, bool> {
-  const InstalledAppsFamily._()
+  InstalledAppsFamily._()
     : super(
         retry: null,
         name: r'installedAppsProvider',
@@ -190,13 +190,13 @@ final class InstalledAppsFamily extends $Family
 }
 
 @ProviderFor(getAppByPackageName)
-const getAppByPackageNameProvider = GetAppByPackageNameFamily._();
+final getAppByPackageNameProvider = GetAppByPackageNameFamily._();
 
 final class GetAppByPackageNameProvider
     extends
         $FunctionalProvider<AsyncValue<AppInfo?>, AppInfo?, FutureOr<AppInfo?>>
     with $FutureModifier<AppInfo?>, $FutureProvider<AppInfo?> {
-  const GetAppByPackageNameProvider._({
+  GetAppByPackageNameProvider._({
     required GetAppByPackageNameFamily super.from,
     required String super.argument,
   }) : super(
@@ -244,7 +244,7 @@ String _$getAppByPackageNameHash() =>
 
 final class GetAppByPackageNameFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<AppInfo?>, String> {
-  const GetAppByPackageNameFamily._()
+  GetAppByPackageNameFamily._()
     : super(
         retry: null,
         name: r'getAppByPackageNameProvider',

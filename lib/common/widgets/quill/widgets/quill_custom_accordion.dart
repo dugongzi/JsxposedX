@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 折叠面板渲染组件
@@ -74,7 +74,7 @@ class _AccordionWidgetState extends State<_AccordionWidget> {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: isExpanded ? primaryColor.withOpacity(0.05) : null,
+                    color: isExpanded ? primaryColor.withValues(alpha: 0.05) : null,
                     borderRadius: BorderRadius.vertical(
                       top: const Radius.circular(7),
                       bottom: isExpanded ? Radius.zero : const Radius.circular(7),

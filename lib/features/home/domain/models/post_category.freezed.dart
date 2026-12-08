@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_category.dart';
@@ -9,6 +9,7 @@ part of 'post_category.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $PostCategoryCopyWith<PostCategory> get copyWith => _$PostCategoryCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.description, description) || other.description == description)&&(identical(other.ranking, ranking) || other.ranking == ranking));
+  final _this = this as PostCategory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostCategory&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.icon, _this.icon) || other.icon == _this.icon)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.ranking, _this.ranking) || other.ranking == _this.ranking));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,icon,description,ranking);
+int get hashCode {
+  final _this = this as PostCategory;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.icon,_this.description,_this.ranking);
+}
 
 @override
 String toString() {
-  return 'PostCategory(id: $id, name: $name, icon: $icon, description: $description, ranking: $ranking)';
+  final _this = this as PostCategory;
+  return 'PostCategory(id: ${_this.id}, name: ${_this.name}, icon: ${_this.icon}, description: ${_this.description}, ranking: ${_this.ranking})';
 }
 
 
@@ -63,7 +69,7 @@ class _$PostCategoryCopyWithImpl<$Res>
 /// Create a copy of PostCategory
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? icon = null,Object? description = null,Object? ranking = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostCategory(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,icon: null == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
@@ -229,16 +235,18 @@ _$PostCategoryCopyWith<_PostCategory> get copyWith => __$PostCategoryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.description, description) || other.description == description)&&(identical(other.ranking, ranking) || other.ranking == ranking));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.icon, icon) || other.icon == icon)&&(identical(other.description, description) || other.description == description)&&(identical(other.ranking, ranking) || other.ranking == ranking));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,icon,description,ranking);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,icon,description,ranking);
+}
 
 @override
 String toString() {
-  return 'PostCategory(id: $id, name: $name, icon: $icon, description: $description, ranking: $ranking)';
+    return 'PostCategory(id: $id, name: $name, icon: $icon, description: $description, ranking: $ranking)';
 }
 
 

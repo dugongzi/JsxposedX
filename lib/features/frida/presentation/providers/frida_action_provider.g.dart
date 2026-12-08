@@ -10,7 +10,7 @@ part of 'frida_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(fridaActionDatasource)
-const fridaActionDatasourceProvider = FridaActionDatasourceProvider._();
+final fridaActionDatasourceProvider = FridaActionDatasourceProvider._();
 
 final class FridaActionDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class FridaActionDatasourceProvider
           FridaActionDatasource
         >
     with $Provider<FridaActionDatasource> {
-  const FridaActionDatasourceProvider._()
+  FridaActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$fridaActionDatasourceHash() =>
     r'4eddbad9d761f375eaa11f301e6e1f8344cfbb36';
 
 @ProviderFor(fridaActionRepository)
-const fridaActionRepositoryProvider = FridaActionRepositoryProvider._();
+final fridaActionRepositoryProvider = FridaActionRepositoryProvider._();
 
 final class FridaActionRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class FridaActionRepositoryProvider
           FridaActionRepository
         >
     with $Provider<FridaActionRepository> {
-  const FridaActionRepositoryProvider._()
+  FridaActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,12 +106,12 @@ String _$fridaActionRepositoryHash() =>
     r'918de03b58706eda583970cc098469f7fc34e590';
 
 @ProviderFor(createFridaScript)
-const createFridaScriptProvider = CreateFridaScriptFamily._();
+final createFridaScriptProvider = CreateFridaScriptFamily._();
 
 final class CreateFridaScriptProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const CreateFridaScriptProvider._({
+  CreateFridaScriptProvider._({
     required CreateFridaScriptFamily super.from,
     required ({
       String packageName,
@@ -181,7 +181,7 @@ final class CreateFridaScriptFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath, String content, bool append})
         > {
-  const CreateFridaScriptFamily._()
+  CreateFridaScriptFamily._()
     : super(
         retry: null,
         name: r'createFridaScriptProvider',
@@ -210,12 +210,12 @@ final class CreateFridaScriptFamily extends $Family
 }
 
 @ProviderFor(deleteFridaScript)
-const deleteFridaScriptProvider = DeleteFridaScriptFamily._();
+final deleteFridaScriptProvider = DeleteFridaScriptFamily._();
 
 final class DeleteFridaScriptProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const DeleteFridaScriptProvider._({
+  DeleteFridaScriptProvider._({
     required DeleteFridaScriptFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -270,7 +270,7 @@ final class DeleteFridaScriptFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath})
         > {
-  const DeleteFridaScriptFamily._()
+  DeleteFridaScriptFamily._()
     : super(
         retry: null,
         name: r'deleteFridaScriptProvider',
@@ -292,12 +292,12 @@ final class DeleteFridaScriptFamily extends $Family
 }
 
 @ProviderFor(importFridaScripts)
-const importFridaScriptsProvider = ImportFridaScriptsFamily._();
+final importFridaScriptsProvider = ImportFridaScriptsFamily._();
 
 final class ImportFridaScriptsProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const ImportFridaScriptsProvider._({
+  ImportFridaScriptsProvider._({
     required ImportFridaScriptsFamily super.from,
     required ({String packageName, List<String> localPaths}) super.argument,
   }) : super(
@@ -354,7 +354,7 @@ final class ImportFridaScriptsFamily extends $Family
           FutureOr<void>,
           ({String packageName, List<String> localPaths})
         > {
-  const ImportFridaScriptsFamily._()
+  ImportFridaScriptsFamily._()
     : super(
         retry: null,
         name: r'importFridaScriptsProvider',
@@ -376,12 +376,12 @@ final class ImportFridaScriptsFamily extends $Family
 }
 
 @ProviderFor(setFridaScriptStatus)
-const setFridaScriptStatusProvider = SetFridaScriptStatusFamily._();
+final setFridaScriptStatusProvider = SetFridaScriptStatusFamily._();
 
 final class SetFridaScriptStatusProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const SetFridaScriptStatusProvider._({
+  SetFridaScriptStatusProvider._({
     required SetFridaScriptStatusFamily super.from,
     required ({String packageName, String localPath, bool enabled})
     super.argument,
@@ -440,7 +440,7 @@ final class SetFridaScriptStatusFamily extends $Family
           FutureOr<void>,
           ({String packageName, String localPath, bool enabled})
         > {
-  const SetFridaScriptStatusFamily._()
+  SetFridaScriptStatusFamily._()
     : super(
         retry: null,
         name: r'setFridaScriptStatusProvider',
@@ -467,12 +467,12 @@ final class SetFridaScriptStatusFamily extends $Family
 }
 
 @ProviderFor(bundleFridaHookJs)
-const bundleFridaHookJsProvider = BundleFridaHookJsFamily._();
+final bundleFridaHookJsProvider = BundleFridaHookJsFamily._();
 
 final class BundleFridaHookJsProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const BundleFridaHookJsProvider._({
+  BundleFridaHookJsProvider._({
     required BundleFridaHookJsFamily super.from,
     required String super.argument,
   }) : super(
@@ -519,7 +519,7 @@ String _$bundleFridaHookJsHash() => r'4e6b481b53fe2fb59a3564a4be33621b6e8456e0';
 
 final class BundleFridaHookJsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, String> {
-  const BundleFridaHookJsFamily._()
+  BundleFridaHookJsFamily._()
     : super(
         retry: null,
         name: r'bundleFridaHookJsProvider',
@@ -536,12 +536,12 @@ final class BundleFridaHookJsFamily extends $Family
 }
 
 @ProviderFor(getFridaTargetStatus)
-const getFridaTargetStatusProvider = GetFridaTargetStatusFamily._();
+final getFridaTargetStatusProvider = GetFridaTargetStatusFamily._();
 
 final class GetFridaTargetStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const GetFridaTargetStatusProvider._({
+  GetFridaTargetStatusProvider._({
     required GetFridaTargetStatusFamily super.from,
     required String super.argument,
   }) : super(
@@ -589,7 +589,7 @@ String _$getFridaTargetStatusHash() =>
 
 final class GetFridaTargetStatusFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, String> {
-  const GetFridaTargetStatusFamily._()
+  GetFridaTargetStatusFamily._()
     : super(
         retry: null,
         name: r'getFridaTargetStatusProvider',
@@ -606,12 +606,12 @@ final class GetFridaTargetStatusFamily extends $Family
 }
 
 @ProviderFor(setFridaTargetStatus)
-const setFridaTargetStatusProvider = SetFridaTargetStatusFamily._();
+final setFridaTargetStatusProvider = SetFridaTargetStatusFamily._();
 
 final class SetFridaTargetStatusProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const SetFridaTargetStatusProvider._({
+  SetFridaTargetStatusProvider._({
     required SetFridaTargetStatusFamily super.from,
     required ({String packageName, bool enabled}) super.argument,
   }) : super(
@@ -667,7 +667,7 @@ final class SetFridaTargetStatusFamily extends $Family
           FutureOr<void>,
           ({String packageName, bool enabled})
         > {
-  const SetFridaTargetStatusFamily._()
+  SetFridaTargetStatusFamily._()
     : super(
         retry: null,
         name: r'setFridaTargetStatusProvider',

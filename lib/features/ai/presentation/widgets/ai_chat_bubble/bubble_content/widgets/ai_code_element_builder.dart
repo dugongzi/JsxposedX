@@ -5,8 +5,8 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_method_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_permission_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_question_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_steps_card.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:re_editor/re_editor.dart';
 

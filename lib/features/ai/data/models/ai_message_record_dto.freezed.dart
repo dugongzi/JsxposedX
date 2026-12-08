@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_message_record_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_message_record_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiContentPartDtoCopyWith<AiContentPartDto> get copyWith => _$AiContentPartDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContentPartDto&&(identical(other.type, type) || other.type == type)&&(identical(other.text, text) || other.text == text)&&(identical(other.attachmentId, attachmentId) || other.attachmentId == attachmentId)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&const DeepCollectionEquality().equals(other.arguments, arguments)&&(identical(other.success, success) || other.success == success));
+  final _this = this as AiContentPartDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContentPartDto&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.attachmentId, _this.attachmentId) || other.attachmentId == _this.attachmentId)&&(identical(other.toolCallId, _this.toolCallId) || other.toolCallId == _this.toolCallId)&&(identical(other.toolName, _this.toolName) || other.toolName == _this.toolName)&&const DeepCollectionEquality().equals(other.arguments, _this.arguments)&&(identical(other.success, _this.success) || other.success == _this.success));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,type,text,attachmentId,toolCallId,toolName,const DeepCollectionEquality().hash(arguments),success);
+int get hashCode {
+  final _this = this as AiContentPartDto;
+  return Object.hash(runtimeType,_this.type,_this.text,_this.attachmentId,_this.toolCallId,_this.toolName,const DeepCollectionEquality().hash(_this.arguments),_this.success);
+}
 
 @override
 String toString() {
-  return 'AiContentPartDto(type: $type, text: $text, attachmentId: $attachmentId, toolCallId: $toolCallId, toolName: $toolName, arguments: $arguments, success: $success)';
+  final _this = this as AiContentPartDto;
+  return 'AiContentPartDto(type: ${_this.type}, text: ${_this.text}, attachmentId: ${_this.attachmentId}, toolCallId: ${_this.toolCallId}, toolName: ${_this.toolName}, arguments: ${_this.arguments}, success: ${_this.success})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiContentPartDtoCopyWithImpl<$Res>
 /// Create a copy of AiContentPartDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? text = freezed,Object? attachmentId = freezed,Object? toolCallId = freezed,Object? toolName = freezed,Object? arguments = freezed,Object? success = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiContentPartDto(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String?,attachmentId: freezed == attachmentId ? _self.attachmentId : attachmentId // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.type,_that.text,_that.attachmentId,_that.toolCallId,_that.
 @JsonSerializable()
 
 class _AiContentPartDto extends AiContentPartDto {
-  const _AiContentPartDto({required this.type, this.text, this.attachmentId, this.toolCallId, this.toolName, final  Map<String, Object?>? arguments, this.success}): _arguments = arguments,super._();
+  const _AiContentPartDto({required this.type, this.text, this.attachmentId, this.toolCallId, this.toolName,  Map<String, Object?>? arguments, this.success}): _arguments = arguments,super._();
   factory _AiContentPartDto.fromJson(Map<String, dynamic> json) => _$AiContentPartDtoFromJson(json);
 
 @override final  String type;
@@ -247,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContentPartDto&&(identical(other.type, type) || other.type == type)&&(identical(other.text, text) || other.text == text)&&(identical(other.attachmentId, attachmentId) || other.attachmentId == attachmentId)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&const DeepCollectionEquality().equals(other._arguments, _arguments)&&(identical(other.success, success) || other.success == success));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContentPartDto&&(identical(other.type, type) || other.type == type)&&(identical(other.text, text) || other.text == text)&&(identical(other.attachmentId, attachmentId) || other.attachmentId == attachmentId)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.toolName, toolName) || other.toolName == toolName)&&const DeepCollectionEquality().equals(other.arguments, _arguments)&&(identical(other.success, success) || other.success == success));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,type,text,attachmentId,toolCallId,toolName,const DeepCollectionEquality().hash(_arguments),success);
+int get hashCode {
+    return Object.hash(runtimeType,type,text,attachmentId,toolCallId,toolName,const DeepCollectionEquality().hash(_arguments),success);
+}
 
 @override
 String toString() {
-  return 'AiContentPartDto(type: $type, text: $text, attachmentId: $attachmentId, toolCallId: $toolCallId, toolName: $toolName, arguments: $arguments, success: $success)';
+    return 'AiContentPartDto(type: $type, text: $text, attachmentId: $attachmentId, toolCallId: $toolCallId, toolName: $toolName, arguments: $arguments, success: $success)';
 }
 
 
@@ -317,16 +325,21 @@ $AiUsageDtoCopyWith<AiUsageDto> get copyWith => _$AiUsageDtoCopyWithImpl<AiUsage
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsageDto&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
+  final _this = this as AiUsageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsageDto&&(identical(other.inputTokens, _this.inputTokens) || other.inputTokens == _this.inputTokens)&&(identical(other.outputTokens, _this.outputTokens) || other.outputTokens == _this.outputTokens)&&(identical(other.totalTokens, _this.totalTokens) || other.totalTokens == _this.totalTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+int get hashCode {
+  final _this = this as AiUsageDto;
+  return Object.hash(runtimeType,_this.inputTokens,_this.outputTokens,_this.totalTokens);
+}
 
 @override
 String toString() {
-  return 'AiUsageDto(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
+  final _this = this as AiUsageDto;
+  return 'AiUsageDto(inputTokens: ${_this.inputTokens}, outputTokens: ${_this.outputTokens}, totalTokens: ${_this.totalTokens})';
 }
 
 
@@ -355,7 +368,7 @@ class _$AiUsageDtoCopyWithImpl<$Res>
 /// Create a copy of AiUsageDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? inputTokens = null,Object? outputTokens = null,Object? totalTokens = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiUsageDto(
 inputTokens: null == inputTokens ? _self.inputTokens : inputTokens // ignore: cast_nullable_to_non_nullable
 as int,outputTokens: null == outputTokens ? _self.outputTokens : outputTokens // ignore: cast_nullable_to_non_nullable
 as int,totalTokens: null == totalTokens ? _self.totalTokens : totalTokens // ignore: cast_nullable_to_non_nullable
@@ -520,16 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiUsageDto&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiUsageDto&&(identical(other.inputTokens, inputTokens) || other.inputTokens == inputTokens)&&(identical(other.outputTokens, outputTokens) || other.outputTokens == outputTokens)&&(identical(other.totalTokens, totalTokens) || other.totalTokens == totalTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+int get hashCode {
+    return Object.hash(runtimeType,inputTokens,outputTokens,totalTokens);
+}
 
 @override
 String toString() {
-  return 'AiUsageDto(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
+    return 'AiUsageDto(inputTokens: $inputTokens, outputTokens: $outputTokens, totalTokens: $totalTokens)';
 }
 
 
@@ -586,16 +601,21 @@ $AiFailureDtoCopyWith<AiFailureDto> get copyWith => _$AiFailureDtoCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiFailureDto&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId));
+  final _this = this as AiFailureDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiFailureDto&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.messageKey, _this.messageKey) || other.messageKey == _this.messageKey)&&(identical(other.retryable, _this.retryable) || other.retryable == _this.retryable)&&(identical(other.httpStatus, _this.httpStatus) || other.httpStatus == _this.httpStatus)&&(identical(other.providerRequestId, _this.providerRequestId) || other.providerRequestId == _this.providerRequestId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId);
+int get hashCode {
+  final _this = this as AiFailureDto;
+  return Object.hash(runtimeType,_this.code,_this.messageKey,_this.retryable,_this.httpStatus,_this.providerRequestId);
+}
 
 @override
 String toString() {
-  return 'AiFailureDto(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId)';
+  final _this = this as AiFailureDto;
+  return 'AiFailureDto(code: ${_this.code}, messageKey: ${_this.messageKey}, retryable: ${_this.retryable}, httpStatus: ${_this.httpStatus}, providerRequestId: ${_this.providerRequestId})';
 }
 
 
@@ -624,7 +644,7 @@ class _$AiFailureDtoCopyWithImpl<$Res>
 /// Create a copy of AiFailureDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? messageKey = null,Object? retryable = null,Object? httpStatus = freezed,Object? providerRequestId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiFailureDto(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,messageKey: null == messageKey ? _self.messageKey : messageKey // ignore: cast_nullable_to_non_nullable
 as String,retryable: null == retryable ? _self.retryable : retryable // ignore: cast_nullable_to_non_nullable
@@ -793,16 +813,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiFailureDto&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiFailureDto&&(identical(other.code, code) || other.code == code)&&(identical(other.messageKey, messageKey) || other.messageKey == messageKey)&&(identical(other.retryable, retryable) || other.retryable == retryable)&&(identical(other.httpStatus, httpStatus) || other.httpStatus == httpStatus)&&(identical(other.providerRequestId, providerRequestId) || other.providerRequestId == providerRequestId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId);
+int get hashCode {
+    return Object.hash(runtimeType,code,messageKey,retryable,httpStatus,providerRequestId);
+}
 
 @override
 String toString() {
-  return 'AiFailureDto(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId)';
+    return 'AiFailureDto(code: $code, messageKey: $messageKey, retryable: $retryable, httpStatus: $httpStatus, providerRequestId: $providerRequestId)';
 }
 
 
@@ -861,16 +883,21 @@ $AiMessageRecordDtoCopyWith<AiMessageRecordDto> get copyWith => _$AiMessageRecor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessageRecordDto&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+  final _this = this as AiMessageRecordDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessageRecordDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.parts, _this.parts)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.usage, _this.usage) || other.usage == _this.usage)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(parts),status,parentId,usage,failure,createdAt,completedAt);
+int get hashCode {
+  final _this = this as AiMessageRecordDto;
+  return Object.hash(runtimeType,_this.id,_this.conversationId,_this.role,const DeepCollectionEquality().hash(_this.parts),_this.status,_this.parentId,_this.usage,_this.failure,_this.createdAt,_this.completedAt);
+}
 
 @override
 String toString() {
-  return 'AiMessageRecordDto(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, parentId: $parentId, usage: $usage, failure: $failure, createdAt: $createdAt, completedAt: $completedAt)';
+  final _this = this as AiMessageRecordDto;
+  return 'AiMessageRecordDto(id: ${_this.id}, conversationId: ${_this.conversationId}, role: ${_this.role}, parts: ${_this.parts}, status: ${_this.status}, parentId: ${_this.parentId}, usage: ${_this.usage}, failure: ${_this.failure}, createdAt: ${_this.createdAt}, completedAt: ${_this.completedAt})';
 }
 
 
@@ -899,7 +926,7 @@ class _$AiMessageRecordDtoCopyWithImpl<$Res>
 /// Create a copy of AiMessageRecordDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? status = null,Object? parentId = freezed,Object? usage = freezed,Object? failure = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiMessageRecordDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
@@ -1075,7 +1102,7 @@ return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.statu
 
 @JsonSerializable(explicitToJson: true)
 class _AiMessageRecordDto extends AiMessageRecordDto {
-  const _AiMessageRecordDto({required this.id, required this.conversationId, required this.role, required final  List<AiContentPartDto> parts, this.status = 'completed', this.parentId, this.usage, this.failure, required this.createdAt, this.completedAt}): _parts = parts,super._();
+  const _AiMessageRecordDto({required this.id, required this.conversationId, required this.role, required  List<AiContentPartDto> parts, this.status = 'completed', this.parentId, this.usage, this.failure, required this.createdAt, this.completedAt}): _parts = parts,super._();
   factory _AiMessageRecordDto.fromJson(Map<String, dynamic> json) => _$AiMessageRecordDtoFromJson(json);
 
 @override final  String id;
@@ -1108,16 +1135,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessageRecordDto&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other._parts, _parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessageRecordDto&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, _parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),status,parentId,usage,failure,createdAt,completedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),status,parentId,usage,failure,createdAt,completedAt);
+}
 
 @override
 String toString() {
-  return 'AiMessageRecordDto(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, parentId: $parentId, usage: $usage, failure: $failure, createdAt: $createdAt, completedAt: $completedAt)';
+    return 'AiMessageRecordDto(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, parentId: $parentId, usage: $usage, failure: $failure, createdAt: $createdAt, completedAt: $completedAt)';
 }
 
 

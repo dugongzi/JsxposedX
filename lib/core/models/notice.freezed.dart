@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notice.dart';
@@ -9,6 +9,7 @@ part of 'notice.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $NoticeCopyWith<Notice> get copyWith => _$NoticeCopyWithImpl<Notice>(this as Not
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Notice&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+  final _this = this as Notice;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Notice&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.msg, _this.msg) || other.msg == _this.msg)&&(identical(other.check, _this.check) || other.check == _this.check));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+  final _this = this as Notice;
+  return Object.hash(runtimeType,_this.code,_this.msg,_this.check);
+}
 
 @override
 String toString() {
-  return 'Notice(code: $code, msg: $msg, check: $check)';
+  final _this = this as Notice;
+  return 'Notice(code: ${_this.code}, msg: ${_this.msg}, check: ${_this.check})';
 }
 
 
@@ -63,7 +69,7 @@ class _$NoticeCopyWithImpl<$Res>
 /// Create a copy of Notice
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? msg = null,Object? check = null,}) {
-  return _then(_self.copyWith(
+  return _then(Notice(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as int,msg: null == msg ? _self.msg : msg // ignore: cast_nullable_to_non_nullable
 as Msg,check: null == check ? _self.check : check // ignore: cast_nullable_to_non_nullable
@@ -234,16 +240,18 @@ _$NoticeCopyWith<_Notice> get copyWith => __$NoticeCopyWithImpl<_Notice>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Notice&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Notice&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+    return Object.hash(runtimeType,code,msg,check);
+}
 
 @override
 String toString() {
-  return 'Notice(code: $code, msg: $msg, check: $check)';
+    return 'Notice(code: $code, msg: $msg, check: $check)';
 }
 
 
@@ -306,16 +314,21 @@ $MsgCopyWith<Msg> get copyWith => _$MsgCopyWithImpl<Msg>(this as Msg, _$identity
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Msg&&(identical(other.content, content) || other.content == content));
+  final _this = this as Msg;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Msg&&(identical(other.content, _this.content) || other.content == _this.content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,content);
+int get hashCode {
+  final _this = this as Msg;
+  return Object.hash(runtimeType,_this.content);
+}
 
 @override
 String toString() {
-  return 'Msg(content: $content)';
+  final _this = this as Msg;
+  return 'Msg(content: ${_this.content})';
 }
 
 
@@ -344,7 +357,7 @@ class _$MsgCopyWithImpl<$Res>
 /// Create a copy of Msg
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? content = null,}) {
-  return _then(_self.copyWith(
+  return _then(Msg(
 content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -502,16 +515,18 @@ _$MsgCopyWith<_Msg> get copyWith => __$MsgCopyWithImpl<_Msg>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Msg&&(identical(other.content, content) || other.content == content));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Msg&&(identical(other.content, content) || other.content == content));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,content);
+int get hashCode {
+    return Object.hash(runtimeType,content);
+}
 
 @override
 String toString() {
-  return 'Msg(content: $content)';
+    return 'Msg(content: $content)';
 }
 
 

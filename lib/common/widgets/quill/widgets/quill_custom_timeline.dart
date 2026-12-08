@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 时间线渲染组件
@@ -74,7 +74,7 @@ class _TimelineItem extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: primaryColor.withOpacity(0.3),
+                        color: primaryColor.withValues(alpha: 0.3),
                         blurRadius: 6,
                         spreadRadius: 2,
                       ),
@@ -92,7 +92,7 @@ class _TimelineItem extends StatelessWidget {
                           end: Alignment.bottomCenter,
                           colors: [
                             primaryColor,
-                            primaryColor.withOpacity(0.3),
+                            primaryColor.withValues(alpha: 0.3),
                           ],
                         ),
                       ),
@@ -113,7 +113,7 @@ class _TimelineItem extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: primaryColor.withOpacity(0.1),
+                        color: primaryColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
@@ -138,7 +138,7 @@ class _TimelineItem extends StatelessWidget {
                     Text(
                       desc,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                        color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7),
                       ),
                     ),
                   ],

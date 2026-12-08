@@ -31,7 +31,6 @@ class AiThinkingMarkup {
       return AiThinkingMarkupParts(answer: content);
     }
     
-    final startIndex = startMatch.start;
     final contentStartIndex = startMatch.end;
     final endIndex = content.indexOf(endTag, contentStartIndex);
     

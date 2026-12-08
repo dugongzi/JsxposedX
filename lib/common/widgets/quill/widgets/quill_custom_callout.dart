@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 提示卡片类型配置
@@ -46,7 +46,7 @@ class QuillCustomCallout extends quill.EmbedBuilder {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        color: config.color.withOpacity(0.08),
+        color: config.color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
         border: Border(
           left: BorderSide(
@@ -64,7 +64,7 @@ class QuillCustomCallout extends quill.EmbedBuilder {
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: config.color.withOpacity(0.15),
+                color: config.color.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -85,7 +85,7 @@ class QuillCustomCallout extends quill.EmbedBuilder {
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
-                        color: config.color.withOpacity(0.9),
+                        color: config.color.withValues(alpha: 0.9),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -94,7 +94,7 @@ class QuillCustomCallout extends quill.EmbedBuilder {
                     content,
                     style: TextStyle(
                       fontSize: 14,
-                      color: colorScheme.onSurface.withOpacity(0.85),
+                      color: colorScheme.onSurface.withValues(alpha: 0.85),
                       height: 1.5,
                     ),
                   ),

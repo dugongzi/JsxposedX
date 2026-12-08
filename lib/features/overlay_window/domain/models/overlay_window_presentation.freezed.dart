@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_window_presentation.dart';
@@ -9,6 +9,7 @@ part of 'overlay_window_presentation.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $OverlayWindowPresentationCopyWith<OverlayWindowPresentation> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowPresentation&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.bubbleSize, bubbleSize) || other.bubbleSize == bubbleSize)&&(identical(other.enableDrag, enableDrag) || other.enableDrag == enableDrag)&&(identical(other.notificationTitle, notificationTitle) || other.notificationTitle == notificationTitle)&&(identical(other.notificationContent, notificationContent) || other.notificationContent == notificationContent));
+  final _this = this as OverlayWindowPresentation;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowPresentation&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.bubbleSize, _this.bubbleSize) || other.bubbleSize == _this.bubbleSize)&&(identical(other.enableDrag, _this.enableDrag) || other.enableDrag == _this.enableDrag)&&(identical(other.notificationTitle, _this.notificationTitle) || other.notificationTitle == _this.notificationTitle)&&(identical(other.notificationContent, _this.notificationContent) || other.notificationContent == _this.notificationContent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,width,height,bubbleSize,enableDrag,notificationTitle,notificationContent);
+int get hashCode {
+  final _this = this as OverlayWindowPresentation;
+  return Object.hash(runtimeType,_this.width,_this.height,_this.bubbleSize,_this.enableDrag,_this.notificationTitle,_this.notificationContent);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowPresentation(width: $width, height: $height, bubbleSize: $bubbleSize, enableDrag: $enableDrag, notificationTitle: $notificationTitle, notificationContent: $notificationContent)';
+  final _this = this as OverlayWindowPresentation;
+  return 'OverlayWindowPresentation(width: ${_this.width}, height: ${_this.height}, bubbleSize: ${_this.bubbleSize}, enableDrag: ${_this.enableDrag}, notificationTitle: ${_this.notificationTitle}, notificationContent: ${_this.notificationContent})';
 }
 
 
@@ -63,7 +69,7 @@ class _$OverlayWindowPresentationCopyWithImpl<$Res>
 /// Create a copy of OverlayWindowPresentation
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? width = freezed,Object? height = freezed,Object? bubbleSize = null,Object? enableDrag = null,Object? notificationTitle = freezed,Object? notificationContent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayWindowPresentation(
 width: freezed == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as double?,height: freezed == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
 as double?,bubbleSize: null == bubbleSize ? _self.bubbleSize : bubbleSize // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ _$OverlayWindowPresentationCopyWith<_OverlayWindowPresentation> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowPresentation&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.bubbleSize, bubbleSize) || other.bubbleSize == bubbleSize)&&(identical(other.enableDrag, enableDrag) || other.enableDrag == enableDrag)&&(identical(other.notificationTitle, notificationTitle) || other.notificationTitle == notificationTitle)&&(identical(other.notificationContent, notificationContent) || other.notificationContent == notificationContent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowPresentation&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.bubbleSize, bubbleSize) || other.bubbleSize == bubbleSize)&&(identical(other.enableDrag, enableDrag) || other.enableDrag == enableDrag)&&(identical(other.notificationTitle, notificationTitle) || other.notificationTitle == notificationTitle)&&(identical(other.notificationContent, notificationContent) || other.notificationContent == notificationContent));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,width,height,bubbleSize,enableDrag,notificationTitle,notificationContent);
+int get hashCode {
+    return Object.hash(runtimeType,width,height,bubbleSize,enableDrag,notificationTitle,notificationContent);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowPresentation(width: $width, height: $height, bubbleSize: $bubbleSize, enableDrag: $enableDrag, notificationTitle: $notificationTitle, notificationContent: $notificationContent)';
+    return 'OverlayWindowPresentation(width: $width, height: $height, bubbleSize: $bubbleSize, enableDrag: $enableDrag, notificationTitle: $notificationTitle, notificationContent: $notificationContent)';
 }
 
 

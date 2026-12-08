@@ -10,12 +10,12 @@ part of 'ai_system_providers.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiDatabase)
-const aiDatabaseProvider = AiDatabaseProvider._();
+final aiDatabaseProvider = AiDatabaseProvider._();
 
 final class AiDatabaseProvider
     extends $FunctionalProvider<AiDatabase, AiDatabase, AiDatabase>
     with $Provider<AiDatabase> {
-  const AiDatabaseProvider._()
+  AiDatabaseProvider._()
     : super(
         from: null,
         argument: null,
@@ -51,7 +51,7 @@ final class AiDatabaseProvider
 String _$aiDatabaseHash() => r'8a5307bc15c135093ac394326667de9ad8508a2a';
 
 @ProviderFor(aiCatalogRepository)
-const aiCatalogRepositoryProvider = AiCatalogRepositoryProvider._();
+final aiCatalogRepositoryProvider = AiCatalogRepositoryProvider._();
 
 final class AiCatalogRepositoryProvider
     extends
@@ -61,7 +61,7 @@ final class AiCatalogRepositoryProvider
           AiCatalogRepository
         >
     with $Provider<AiCatalogRepository> {
-  const AiCatalogRepositoryProvider._()
+  AiCatalogRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -99,7 +99,7 @@ String _$aiCatalogRepositoryHash() =>
     r'5d4912e992f3a6cf022fa65562fa3de98e2ff562';
 
 @ProviderFor(aiConversationRepositoryV2)
-const aiConversationRepositoryV2Provider =
+final aiConversationRepositoryV2Provider =
     AiConversationRepositoryV2Provider._();
 
 final class AiConversationRepositoryV2Provider
@@ -110,7 +110,7 @@ final class AiConversationRepositoryV2Provider
           AiConversationRepository
         >
     with $Provider<AiConversationRepository> {
-  const AiConversationRepositoryV2Provider._()
+  AiConversationRepositoryV2Provider._()
     : super(
         from: null,
         argument: null,
@@ -148,7 +148,7 @@ String _$aiConversationRepositoryV2Hash() =>
     r'40a0537ca89501583965fd7b2e33b564cae22e94';
 
 @ProviderFor(scriptLogRepository)
-const scriptLogRepositoryProvider = ScriptLogRepositoryProvider._();
+final scriptLogRepositoryProvider = ScriptLogRepositoryProvider._();
 
 final class ScriptLogRepositoryProvider
     extends
@@ -158,7 +158,7 @@ final class ScriptLogRepositoryProvider
           ScriptLogRepository
         >
     with $Provider<ScriptLogRepository> {
-  const ScriptLogRepositoryProvider._()
+  ScriptLogRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -196,7 +196,7 @@ String _$scriptLogRepositoryHash() =>
     r'6616bbed29b5d19176b4a8a685cc2c1e1a04f648';
 
 @ProviderFor(scriptConversationBinding)
-const scriptConversationBindingProvider = ScriptConversationBindingProvider._();
+final scriptConversationBindingProvider = ScriptConversationBindingProvider._();
 
 final class ScriptConversationBindingProvider
     extends
@@ -206,7 +206,7 @@ final class ScriptConversationBindingProvider
           ScriptConversationBinding
         >
     with $Provider<ScriptConversationBinding> {
-  const ScriptConversationBindingProvider._()
+  ScriptConversationBindingProvider._()
     : super(
         from: null,
         argument: null,
@@ -244,7 +244,7 @@ String _$scriptConversationBindingHash() =>
     r'b53cf14d26b35a07434735b71971148ca4bc0fc8';
 
 @ProviderFor(aiCredentialStore)
-const aiCredentialStoreProvider = AiCredentialStoreProvider._();
+final aiCredentialStoreProvider = AiCredentialStoreProvider._();
 
 final class AiCredentialStoreProvider
     extends
@@ -254,7 +254,7 @@ final class AiCredentialStoreProvider
           AiCredentialStore
         >
     with $Provider<AiCredentialStore> {
-  const AiCredentialStoreProvider._()
+  AiCredentialStoreProvider._()
     : super(
         from: null,
         argument: null,
@@ -291,7 +291,7 @@ final class AiCredentialStoreProvider
 String _$aiCredentialStoreHash() => r'0a979b5ba3de487d74c0aeb713c63381e06339dd';
 
 @ProviderFor(aiProviderDefinitionRegistry)
-const aiProviderDefinitionRegistryProvider =
+final aiProviderDefinitionRegistryProvider =
     AiProviderDefinitionRegistryProvider._();
 
 final class AiProviderDefinitionRegistryProvider
@@ -302,7 +302,7 @@ final class AiProviderDefinitionRegistryProvider
           ProviderDefinitionRegistry
         >
     with $Provider<ProviderDefinitionRegistry> {
-  const AiProviderDefinitionRegistryProvider._()
+  AiProviderDefinitionRegistryProvider._()
     : super(
         from: null,
         argument: null,
@@ -340,7 +340,7 @@ String _$aiProviderDefinitionRegistryHash() =>
     r'84fe45b6c35526781d93eedc8ad405425a610a9b';
 
 @ProviderFor(aiProtocolAdapterRegistry)
-const aiProtocolAdapterRegistryProvider = AiProtocolAdapterRegistryProvider._();
+final aiProtocolAdapterRegistryProvider = AiProtocolAdapterRegistryProvider._();
 
 final class AiProtocolAdapterRegistryProvider
     extends
@@ -350,7 +350,7 @@ final class AiProtocolAdapterRegistryProvider
           ProtocolAdapterRegistry
         >
     with $Provider<ProtocolAdapterRegistry> {
-  const AiProtocolAdapterRegistryProvider._()
+  AiProtocolAdapterRegistryProvider._()
     : super(
         from: null,
         argument: null,
@@ -388,11 +388,11 @@ String _$aiProtocolAdapterRegistryHash() =>
     r'3e1307df7ba1ed8c18b8eb8a2cddca4cb9e37731';
 
 @ProviderFor(aiDio)
-const aiDioProvider = AiDioProvider._();
+final aiDioProvider = AiDioProvider._();
 
 final class AiDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
-  const AiDioProvider._()
+  AiDioProvider._()
     : super(
         from: null,
         argument: null,
@@ -428,12 +428,12 @@ final class AiDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
 String _$aiDioHash() => r'748c459be86f7553418867edaa816bf3798bad30';
 
 @ProviderFor(aiTransport)
-const aiTransportProvider = AiTransportProvider._();
+final aiTransportProvider = AiTransportProvider._();
 
 final class AiTransportProvider
     extends $FunctionalProvider<AiTransport, AiTransport, AiTransport>
     with $Provider<AiTransport> {
-  const AiTransportProvider._()
+  AiTransportProvider._()
     : super(
         from: null,
         argument: null,
@@ -469,7 +469,7 @@ final class AiTransportProvider
 String _$aiTransportHash() => r'19d0a6346e6d8fdf14d0efc922fa584547ba9117';
 
 @ProviderFor(aiChatOrchestrator)
-const aiChatOrchestratorProvider = AiChatOrchestratorProvider._();
+final aiChatOrchestratorProvider = AiChatOrchestratorProvider._();
 
 final class AiChatOrchestratorProvider
     extends
@@ -479,7 +479,7 @@ final class AiChatOrchestratorProvider
           AiChatOrchestrator
         >
     with $Provider<AiChatOrchestrator> {
-  const AiChatOrchestratorProvider._()
+  AiChatOrchestratorProvider._()
     : super(
         from: null,
         argument: null,
@@ -517,7 +517,7 @@ String _$aiChatOrchestratorHash() =>
     r'ee5c6758bee790d679c329e5e23ec756e26c89b3';
 
 @ProviderFor(aiSystemMigration)
-const aiSystemMigrationProvider = AiSystemMigrationProvider._();
+final aiSystemMigrationProvider = AiSystemMigrationProvider._();
 
 final class AiSystemMigrationProvider
     extends
@@ -529,7 +529,7 @@ final class AiSystemMigrationProvider
     with
         $FutureModifier<LegacyAiImportReport?>,
         $FutureProvider<LegacyAiImportReport?> {
-  const AiSystemMigrationProvider._()
+  AiSystemMigrationProvider._()
     : super(
         from: null,
         argument: null,
@@ -558,7 +558,7 @@ final class AiSystemMigrationProvider
 String _$aiSystemMigrationHash() => r'e70445f133c1d844c52ef26b7e462d9ff67e7bde';
 
 @ProviderFor(aiConnectionsV2)
-const aiConnectionsV2Provider = AiConnectionsV2Provider._();
+final aiConnectionsV2Provider = AiConnectionsV2Provider._();
 
 final class AiConnectionsV2Provider
     extends
@@ -570,7 +570,7 @@ final class AiConnectionsV2Provider
     with
         $FutureModifier<List<AiProviderConnection>>,
         $FutureProvider<List<AiProviderConnection>> {
-  const AiConnectionsV2Provider._()
+  AiConnectionsV2Provider._()
     : super(
         from: null,
         argument: null,
@@ -599,7 +599,7 @@ final class AiConnectionsV2Provider
 String _$aiConnectionsV2Hash() => r'9c8f03afe2b0decfd59f96b86049f9403385bdd5';
 
 @ProviderFor(aiAssistantsV2)
-const aiAssistantsV2Provider = AiAssistantsV2Provider._();
+final aiAssistantsV2Provider = AiAssistantsV2Provider._();
 
 final class AiAssistantsV2Provider
     extends
@@ -611,7 +611,7 @@ final class AiAssistantsV2Provider
     with
         $FutureModifier<List<AiAssistantProfile>>,
         $FutureProvider<List<AiAssistantProfile>> {
-  const AiAssistantsV2Provider._()
+  AiAssistantsV2Provider._()
     : super(
         from: null,
         argument: null,
@@ -640,7 +640,7 @@ final class AiAssistantsV2Provider
 String _$aiAssistantsV2Hash() => r'de9ab55842af8d7169450480adbd468a2d6af161';
 
 @ProviderFor(aiModelsV2)
-const aiModelsV2Provider = AiModelsV2Family._();
+final aiModelsV2Provider = AiModelsV2Family._();
 
 final class AiModelsV2Provider
     extends
@@ -652,7 +652,7 @@ final class AiModelsV2Provider
     with
         $FutureModifier<List<AiModelDefinition>>,
         $FutureProvider<List<AiModelDefinition>> {
-  const AiModelsV2Provider._({
+  AiModelsV2Provider._({
     required AiModelsV2Family super.from,
     required String super.argument,
   }) : super(
@@ -700,7 +700,7 @@ String _$aiModelsV2Hash() => r'31a19b74f53a0714b64a59dc1762677a0ed6270c';
 
 final class AiModelsV2Family extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<AiModelDefinition>>, String> {
-  const AiModelsV2Family._()
+  AiModelsV2Family._()
     : super(
         retry: null,
         name: r'aiModelsV2Provider',
@@ -717,7 +717,7 @@ final class AiModelsV2Family extends $Family
 }
 
 @ProviderFor(aiConversationsV2)
-const aiConversationsV2Provider = AiConversationsV2Family._();
+final aiConversationsV2Provider = AiConversationsV2Family._();
 
 final class AiConversationsV2Provider
     extends
@@ -729,7 +729,7 @@ final class AiConversationsV2Provider
     with
         $FutureModifier<List<AiConversation>>,
         $FutureProvider<List<AiConversation>> {
-  const AiConversationsV2Provider._({
+  AiConversationsV2Provider._({
     required AiConversationsV2Family super.from,
     required ({String environmentId, String? scopeId}) super.argument,
   }) : super(
@@ -785,7 +785,7 @@ final class AiConversationsV2Family extends $Family
           FutureOr<List<AiConversation>>,
           ({String environmentId, String? scopeId})
         > {
-  const AiConversationsV2Family._()
+  AiConversationsV2Family._()
     : super(
         retry: null,
         name: r'aiConversationsV2Provider',

@@ -92,7 +92,7 @@ class AiConfigQueryDatasource {
           await _storage.remove(_currentConfigStorageKey);
           await _storage.remove('ai_builtin_api_key_${config.id}');
           await _storage.remove('$_builtinConfigOverrideKeyPrefix${config.id}');
-          return getBuiltinConfig();
+          return await getBuiltinConfig();
         }
         if (isBuiltinAiConfigId(config.id)) {
           final builtinConfig = await getBuiltinConfig(config.id);
@@ -133,7 +133,7 @@ class AiConfigQueryDatasource {
               name: config.name.isEmpty ? '迁移配置' : config.name,
             );
           }
-          return getBuiltinConfig();
+          return await getBuiltinConfig();
         }
         return config;
       } catch (e) {

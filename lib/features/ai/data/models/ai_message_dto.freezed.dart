@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_message_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_message_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiMessageDtoCopyWith<AiMessageDto> get copyWith => _$AiMessageDtoCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessageDto&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
+  final _this = this as AiMessageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessageDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.reasoningContent, _this.reasoningContent) || other.reasoningContent == _this.reasoningContent)&&(identical(other.isThinking, _this.isThinking) || other.isThinking == _this.isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, _this.toolCalls)&&(identical(other.toolCallId, _this.toolCallId) || other.toolCallId == _this.toolCallId)&&(identical(other.isError, _this.isError) || other.isError == _this.isError)&&(identical(other.isToolResultBubble, _this.isToolResultBubble) || other.isToolResultBubble == _this.isToolResultBubble));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,role,content,reasoningContent,isThinking,const DeepCollectionEquality().hash(toolCalls),toolCallId,isError,isToolResultBubble);
+int get hashCode {
+  final _this = this as AiMessageDto;
+  return Object.hash(runtimeType,_this.id,_this.role,_this.content,_this.reasoningContent,_this.isThinking,const DeepCollectionEquality().hash(_this.toolCalls),_this.toolCallId,_this.isError,_this.isToolResultBubble);
+}
 
 @override
 String toString() {
-  return 'AiMessageDto(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isError: $isError, isToolResultBubble: $isToolResultBubble)';
+  final _this = this as AiMessageDto;
+  return 'AiMessageDto(id: ${_this.id}, role: ${_this.role}, content: ${_this.content}, reasoningContent: ${_this.reasoningContent}, isThinking: ${_this.isThinking}, toolCalls: ${_this.toolCalls}, toolCallId: ${_this.toolCallId}, isError: ${_this.isError}, isToolResultBubble: ${_this.isToolResultBubble})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiMessageDtoCopyWithImpl<$Res>
 /// Create a copy of AiMessageDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? role = null,Object? content = null,Object? reasoningContent = freezed,Object? isThinking = null,Object? toolCalls = freezed,Object? toolCallId = freezed,Object? isError = null,Object? isToolResultBubble = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiMessageDto(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
@@ -217,7 +223,7 @@ return $default(_that.id,_that.role,_that.content,_that.reasoningContent,_that.i
 @JsonSerializable()
 
 class _AiMessageDto extends AiMessageDto {
-  const _AiMessageDto({@JsonKey(includeFromJson: false, includeToJson: false) this.id, this.role = "user", this.content = "", @JsonKey(name: 'reasoning_content', includeIfNull: false) this.reasoningContent, @JsonKey(includeFromJson: false, includeToJson: false) this.isThinking = false, @JsonKey(name: 'tool_calls', includeIfNull: false) final  List<Map<String, dynamic>>? toolCalls, @JsonKey(name: 'tool_call_id', includeIfNull: false) this.toolCallId, @JsonKey(includeFromJson: false, includeToJson: false) this.isError = false, @JsonKey(includeFromJson: false, includeToJson: false) this.isToolResultBubble = false}): _toolCalls = toolCalls,super._();
+  const _AiMessageDto({@JsonKey(includeFromJson: false, includeToJson: false) this.id, this.role = "user", this.content = "", @JsonKey(name: 'reasoning_content', includeIfNull: false) this.reasoningContent, @JsonKey(includeFromJson: false, includeToJson: false) this.isThinking = false, @JsonKey(name: 'tool_calls', includeIfNull: false)  List<Map<String, dynamic>>? toolCalls, @JsonKey(name: 'tool_call_id', includeIfNull: false) this.toolCallId, @JsonKey(includeFromJson: false, includeToJson: false) this.isError = false, @JsonKey(includeFromJson: false, includeToJson: false) this.isToolResultBubble = false}): _toolCalls = toolCalls,super._();
   factory _AiMessageDto.fromJson(Map<String, dynamic> json) => _$AiMessageDtoFromJson(json);
 
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  String? id;
@@ -251,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessageDto&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other._toolCalls, _toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessageDto&&(identical(other.id, id) || other.id == id)&&(identical(other.role, role) || other.role == role)&&(identical(other.content, content) || other.content == content)&&(identical(other.reasoningContent, reasoningContent) || other.reasoningContent == reasoningContent)&&(identical(other.isThinking, isThinking) || other.isThinking == isThinking)&&const DeepCollectionEquality().equals(other.toolCalls, _toolCalls)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.isError, isError) || other.isError == isError)&&(identical(other.isToolResultBubble, isToolResultBubble) || other.isToolResultBubble == isToolResultBubble));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,role,content,reasoningContent,isThinking,const DeepCollectionEquality().hash(_toolCalls),toolCallId,isError,isToolResultBubble);
+int get hashCode {
+    return Object.hash(runtimeType,id,role,content,reasoningContent,isThinking,const DeepCollectionEquality().hash(_toolCalls),toolCallId,isError,isToolResultBubble);
+}
 
 @override
 String toString() {
-  return 'AiMessageDto(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isError: $isError, isToolResultBubble: $isToolResultBubble)';
+    return 'AiMessageDto(id: $id, role: $role, content: $content, reasoningContent: $reasoningContent, isThinking: $isThinking, toolCalls: $toolCalls, toolCallId: $toolCallId, isError: $isError, isToolResultBubble: $isToolResultBubble)';
 }
 
 

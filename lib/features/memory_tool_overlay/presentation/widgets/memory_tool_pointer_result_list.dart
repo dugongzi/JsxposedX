@@ -8,7 +8,7 @@ import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memo
 import 'package:JsxposedX/features/memory_tool_overlay/presentation/widgets/memory_tool_search_result_action_dialog.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart'
     show PointerScanRequest, PointerScanResult;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,6 +43,7 @@ class MemoryToolPointerResultList extends HookConsumerWidget {
     final activeActionDialog = useState<PointerScanResult?>(null);
     Future<void> copyText(String value) async {
       final copied = await FlutterOverlayWindow.setClipboardData(value);
+      if (!context.mounted) return;
       ref.read(overlayWindowHostRuntimeProvider.notifier).showToast(
         copied ? context.l10n.codeCopied : context.l10n.error,
       );

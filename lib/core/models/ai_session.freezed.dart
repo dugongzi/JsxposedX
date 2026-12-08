@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_session.dart';
@@ -9,6 +9,7 @@ part of 'ai_session.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiSessionCopyWith<AiSession> get copyWith => _$AiSessionCopyWithImpl<AiSession>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiSession&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.lastUpdateTime, lastUpdateTime) || other.lastUpdateTime == lastUpdateTime)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage));
+  final _this = this as AiSession;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.packageName, _this.packageName) || other.packageName == _this.packageName)&&(identical(other.lastUpdateTime, _this.lastUpdateTime) || other.lastUpdateTime == _this.lastUpdateTime)&&(identical(other.lastMessage, _this.lastMessage) || other.lastMessage == _this.lastMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,packageName,lastUpdateTime,lastMessage);
+int get hashCode {
+  final _this = this as AiSession;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.packageName,_this.lastUpdateTime,_this.lastMessage);
+}
 
 @override
 String toString() {
-  return 'AiSession(id: $id, name: $name, packageName: $packageName, lastUpdateTime: $lastUpdateTime, lastMessage: $lastMessage)';
+  final _this = this as AiSession;
+  return 'AiSession(id: ${_this.id}, name: ${_this.name}, packageName: ${_this.packageName}, lastUpdateTime: ${_this.lastUpdateTime}, lastMessage: ${_this.lastMessage})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AiSessionCopyWithImpl<$Res>
 /// Create a copy of AiSession
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? packageName = null,Object? lastUpdateTime = null,Object? lastMessage = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,packageName: null == packageName ? _self.packageName : packageName // ignore: cast_nullable_to_non_nullable
@@ -229,16 +235,18 @@ _$AiSessionCopyWith<_AiSession> get copyWith => __$AiSessionCopyWithImpl<_AiSess
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiSession&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.lastUpdateTime, lastUpdateTime) || other.lastUpdateTime == lastUpdateTime)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiSession&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.lastUpdateTime, lastUpdateTime) || other.lastUpdateTime == lastUpdateTime)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,packageName,lastUpdateTime,lastMessage);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,packageName,lastUpdateTime,lastMessage);
+}
 
 @override
 String toString() {
-  return 'AiSession(id: $id, name: $name, packageName: $packageName, lastUpdateTime: $lastUpdateTime, lastMessage: $lastMessage)';
+    return 'AiSession(id: $id, name: $name, packageName: $packageName, lastUpdateTime: $lastUpdateTime, lastMessage: $lastMessage)';
 }
 
 

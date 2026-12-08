@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_detail.dart';
@@ -9,6 +9,7 @@ part of 'user_detail.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $UserDetailCopyWith<UserDetail> get copyWith => _$UserDetailCopyWithImpl<UserDet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.vipEndTime, vipEndTime) || other.vipEndTime == vipEndTime)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.email, email) || other.email == email)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isFollowing, isFollowing) || other.isFollowing == isFollowing)&&const DeepCollectionEquality().equals(other.group, group));
+  final _this = this as UserDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.mxid, _this.mxid) || other.mxid == _this.mxid)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&(identical(other.isVip, _this.isVip) || other.isVip == _this.isVip)&&(identical(other.vipEndTime, _this.vipEndTime) || other.vipEndTime == _this.vipEndTime)&&(identical(other.isCert, _this.isCert) || other.isCert == _this.isCert)&&(identical(other.exp, _this.exp) || other.exp == _this.exp)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.isOnline, _this.isOnline) || other.isOnline == _this.isOnline)&&(identical(other.isFollowing, _this.isFollowing) || other.isFollowing == _this.isFollowing)&&const DeepCollectionEquality().equals(other.group, _this.group));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,cover,isVip,vipEndTime,isCert,exp,gender,email,isOnline,isFollowing,const DeepCollectionEquality().hash(group));
+int get hashCode {
+  final _this = this as UserDetail;
+  return Object.hash(runtimeType,_this.id,_this.mxid,_this.nickname,_this.avatarUrl,_this.description,_this.cover,_this.isVip,_this.vipEndTime,_this.isCert,_this.exp,_this.gender,_this.email,_this.isOnline,_this.isFollowing,const DeepCollectionEquality().hash(_this.group));
+}
 
 @override
 String toString() {
-  return 'UserDetail(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, cover: $cover, isVip: $isVip, vipEndTime: $vipEndTime, isCert: $isCert, exp: $exp, gender: $gender, email: $email, isOnline: $isOnline, isFollowing: $isFollowing, group: $group)';
+  final _this = this as UserDetail;
+  return 'UserDetail(id: ${_this.id}, mxid: ${_this.mxid}, nickname: ${_this.nickname}, avatarUrl: ${_this.avatarUrl}, description: ${_this.description}, cover: ${_this.cover}, isVip: ${_this.isVip}, vipEndTime: ${_this.vipEndTime}, isCert: ${_this.isCert}, exp: ${_this.exp}, gender: ${_this.gender}, email: ${_this.email}, isOnline: ${_this.isOnline}, isFollowing: ${_this.isFollowing}, group: ${_this.group})';
 }
 
 
@@ -63,7 +69,7 @@ class _$UserDetailCopyWithImpl<$Res>
 /// Create a copy of UserDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? mxid = null,Object? nickname = null,Object? avatarUrl = null,Object? description = null,Object? cover = null,Object? isVip = null,Object? vipEndTime = null,Object? isCert = null,Object? exp = null,Object? gender = null,Object? email = null,Object? isOnline = null,Object? isFollowing = null,Object? group = null,}) {
-  return _then(_self.copyWith(
+  return _then(UserDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,mxid: null == mxid ? _self.mxid : mxid // ignore: cast_nullable_to_non_nullable
 as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
@@ -220,7 +226,7 @@ return $default(_that.id,_that.mxid,_that.nickname,_that.avatarUrl,_that.descrip
 
 
 class _UserDetail extends UserDetail {
-  const _UserDetail({required this.id, required this.mxid, required this.nickname, required this.avatarUrl, required this.description, required this.cover, required this.isVip, required this.vipEndTime, required this.isCert, required this.exp, required this.gender, required this.email, required this.isOnline, required this.isFollowing, required final  List<int> group}): _group = group,super._();
+  const _UserDetail({required this.id, required this.mxid, required this.nickname, required this.avatarUrl, required this.description, required this.cover, required this.isVip, required this.vipEndTime, required this.isCert, required this.exp, required this.gender, required this.email, required this.isOnline, required this.isFollowing, required  List<int> group}): _group = group,super._();
   
 
 @override final  int id;
@@ -255,16 +261,18 @@ _$UserDetailCopyWith<_UserDetail> get copyWith => __$UserDetailCopyWithImpl<_Use
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.vipEndTime, vipEndTime) || other.vipEndTime == vipEndTime)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.email, email) || other.email == email)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isFollowing, isFollowing) || other.isFollowing == isFollowing)&&const DeepCollectionEquality().equals(other._group, _group));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.mxid, mxid) || other.mxid == mxid)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.description, description) || other.description == description)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.isVip, isVip) || other.isVip == isVip)&&(identical(other.vipEndTime, vipEndTime) || other.vipEndTime == vipEndTime)&&(identical(other.isCert, isCert) || other.isCert == isCert)&&(identical(other.exp, exp) || other.exp == exp)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.email, email) || other.email == email)&&(identical(other.isOnline, isOnline) || other.isOnline == isOnline)&&(identical(other.isFollowing, isFollowing) || other.isFollowing == isFollowing)&&const DeepCollectionEquality().equals(other.group, _group));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,cover,isVip,vipEndTime,isCert,exp,gender,email,isOnline,isFollowing,const DeepCollectionEquality().hash(_group));
+int get hashCode {
+    return Object.hash(runtimeType,id,mxid,nickname,avatarUrl,description,cover,isVip,vipEndTime,isCert,exp,gender,email,isOnline,isFollowing,const DeepCollectionEquality().hash(_group));
+}
 
 @override
 String toString() {
-  return 'UserDetail(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, cover: $cover, isVip: $isVip, vipEndTime: $vipEndTime, isCert: $isCert, exp: $exp, gender: $gender, email: $email, isOnline: $isOnline, isFollowing: $isFollowing, group: $group)';
+    return 'UserDetail(id: $id, mxid: $mxid, nickname: $nickname, avatarUrl: $avatarUrl, description: $description, cover: $cover, isVip: $isVip, vipEndTime: $vipEndTime, isCert: $isCert, exp: $exp, gender: $gender, email: $email, isOnline: $isOnline, isFollowing: $isFollowing, group: $group)';
 }
 
 

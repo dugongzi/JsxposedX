@@ -10,7 +10,7 @@ part of 'ai_chat_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiChatQueryDatasource)
-const aiChatQueryDatasourceProvider = AiChatQueryDatasourceProvider._();
+final aiChatQueryDatasourceProvider = AiChatQueryDatasourceProvider._();
 
 final class AiChatQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class AiChatQueryDatasourceProvider
           AiChatQueryDatasource
         >
     with $Provider<AiChatQueryDatasource> {
-  const AiChatQueryDatasourceProvider._()
+  AiChatQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$aiChatQueryDatasourceHash() =>
     r'c7b5dc4c7327fbc27da24febb554a77c9c24d0f8';
 
 @ProviderFor(aiChatQueryRepository)
-const aiChatQueryRepositoryProvider = AiChatQueryRepositoryProvider._();
+final aiChatQueryRepositoryProvider = AiChatQueryRepositoryProvider._();
 
 final class AiChatQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class AiChatQueryRepositoryProvider
           AiChatQueryRepository
         >
     with $Provider<AiChatQueryRepository> {
-  const AiChatQueryRepositoryProvider._()
+  AiChatQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,

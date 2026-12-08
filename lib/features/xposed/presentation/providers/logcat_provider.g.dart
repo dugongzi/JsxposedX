@@ -10,11 +10,11 @@ part of 'logcat_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(Logcat)
-const logcatProvider = LogcatProvider._();
+final logcatProvider = LogcatProvider._();
 
 final class LogcatProvider
     extends $NotifierProvider<Logcat, List<LogcatEntry>> {
-  const LogcatProvider._()
+  LogcatProvider._()
     : super(
         from: null,
         argument: null,
@@ -47,8 +47,7 @@ abstract class _$Logcat extends $Notifier<List<LogcatEntry>> {
   List<LogcatEntry> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<List<LogcatEntry>, List<LogcatEntry>>;
     final element =
         ref.element
@@ -58,6 +57,6 @@ abstract class _$Logcat extends $Notifier<List<LogcatEntry>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

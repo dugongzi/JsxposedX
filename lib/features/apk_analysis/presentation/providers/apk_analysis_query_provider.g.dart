@@ -10,7 +10,7 @@ part of 'apk_analysis_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(apkAnalysisQueryDatasource)
-const apkAnalysisQueryDatasourceProvider =
+final apkAnalysisQueryDatasourceProvider =
     ApkAnalysisQueryDatasourceProvider._();
 
 final class ApkAnalysisQueryDatasourceProvider
@@ -21,7 +21,7 @@ final class ApkAnalysisQueryDatasourceProvider
           ApkAnalysisQueryDatasource
         >
     with $Provider<ApkAnalysisQueryDatasource> {
-  const ApkAnalysisQueryDatasourceProvider._()
+  ApkAnalysisQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -59,7 +59,7 @@ String _$apkAnalysisQueryDatasourceHash() =>
     r'82a59010773fdc82f875302b8a6a271cd85d9367';
 
 @ProviderFor(apkAnalysisQueryRepository)
-const apkAnalysisQueryRepositoryProvider =
+final apkAnalysisQueryRepositoryProvider =
     ApkAnalysisQueryRepositoryProvider._();
 
 final class ApkAnalysisQueryRepositoryProvider
@@ -70,7 +70,7 @@ final class ApkAnalysisQueryRepositoryProvider
           ApkAnalysisQueryRepository
         >
     with $Provider<ApkAnalysisQueryRepository> {
-  const ApkAnalysisQueryRepositoryProvider._()
+  ApkAnalysisQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -108,7 +108,7 @@ String _$apkAnalysisQueryRepositoryHash() =>
     r'0642b325c9ccf80aac3693b5d1550c411adbed34';
 
 @ProviderFor(getApkAssets)
-const getApkAssetsProvider = GetApkAssetsFamily._();
+final getApkAssetsProvider = GetApkAssetsFamily._();
 
 final class GetApkAssetsProvider
     extends
@@ -118,7 +118,7 @@ final class GetApkAssetsProvider
           FutureOr<List<ApkAsset>>
         >
     with $FutureModifier<List<ApkAsset>>, $FutureProvider<List<ApkAsset>> {
-  const GetApkAssetsProvider._({
+  GetApkAssetsProvider._({
     required GetApkAssetsFamily super.from,
     required String super.argument,
   }) : super(
@@ -166,7 +166,7 @@ String _$getApkAssetsHash() => r'178a2042d5946bb2e83ff519196af4031c4fb897';
 
 final class GetApkAssetsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<ApkAsset>>, String> {
-  const GetApkAssetsFamily._()
+  GetApkAssetsFamily._()
     : super(
         retry: null,
         name: r'getApkAssetsProvider',
@@ -183,7 +183,7 @@ final class GetApkAssetsFamily extends $Family
 }
 
 @ProviderFor(getApkAssetsAt)
-const getApkAssetsAtProvider = GetApkAssetsAtFamily._();
+final getApkAssetsAtProvider = GetApkAssetsAtFamily._();
 
 final class GetApkAssetsAtProvider
     extends
@@ -193,7 +193,7 @@ final class GetApkAssetsAtProvider
           FutureOr<List<ApkAsset>>
         >
     with $FutureModifier<List<ApkAsset>>, $FutureProvider<List<ApkAsset>> {
-  const GetApkAssetsAtProvider._({
+  GetApkAssetsAtProvider._({
     required GetApkAssetsAtFamily super.from,
     required ({String sessionId, String path}) super.argument,
   }) : super(
@@ -249,7 +249,7 @@ final class GetApkAssetsAtFamily extends $Family
           FutureOr<List<ApkAsset>>,
           ({String sessionId, String path})
         > {
-  const GetApkAssetsAtFamily._()
+  GetApkAssetsAtFamily._()
     : super(
         retry: null,
         name: r'getApkAssetsAtProvider',
@@ -271,7 +271,7 @@ final class GetApkAssetsAtFamily extends $Family
 }
 
 @ProviderFor(parseManifest)
-const parseManifestProvider = ParseManifestFamily._();
+final parseManifestProvider = ParseManifestFamily._();
 
 final class ParseManifestProvider
     extends
@@ -281,7 +281,7 @@ final class ParseManifestProvider
           FutureOr<ApkManifest>
         >
     with $FutureModifier<ApkManifest>, $FutureProvider<ApkManifest> {
-  const ParseManifestProvider._({
+  ParseManifestProvider._({
     required ParseManifestFamily super.from,
     required String super.argument,
   }) : super(
@@ -329,7 +329,7 @@ String _$parseManifestHash() => r'c4b07488d823d0e42de9e69ffde036263d7292a9';
 
 final class ParseManifestFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ApkManifest>, String> {
-  const ParseManifestFamily._()
+  ParseManifestFamily._()
     : super(
         retry: null,
         name: r'parseManifestProvider',
@@ -346,7 +346,7 @@ final class ParseManifestFamily extends $Family
 }
 
 @ProviderFor(getDexPackages)
-const getDexPackagesProvider = GetDexPackagesFamily._();
+final getDexPackagesProvider = GetDexPackagesFamily._();
 
 final class GetDexPackagesProvider
     extends
@@ -356,7 +356,7 @@ final class GetDexPackagesProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  const GetDexPackagesProvider._({
+  GetDexPackagesProvider._({
     required GetDexPackagesFamily super.from,
     required ({String sessionId, List<String> dexPaths, String packagePrefix})
     super.argument,
@@ -420,7 +420,7 @@ final class GetDexPackagesFamily extends $Family
           FutureOr<List<String>>,
           ({String sessionId, List<String> dexPaths, String packagePrefix})
         > {
-  const GetDexPackagesFamily._()
+  GetDexPackagesFamily._()
     : super(
         retry: null,
         name: r'getDexPackagesProvider',
@@ -447,7 +447,7 @@ final class GetDexPackagesFamily extends $Family
 }
 
 @ProviderFor(getDexClasses)
-const getDexClassesProvider = GetDexClassesFamily._();
+final getDexClassesProvider = GetDexClassesFamily._();
 
 final class GetDexClassesProvider
     extends
@@ -457,7 +457,7 @@ final class GetDexClassesProvider
           FutureOr<List<DexClass>>
         >
     with $FutureModifier<List<DexClass>>, $FutureProvider<List<DexClass>> {
-  const GetDexClassesProvider._({
+  GetDexClassesProvider._({
     required GetDexClassesFamily super.from,
     required ({String sessionId, List<String> dexPaths, String packageName})
     super.argument,
@@ -517,7 +517,7 @@ final class GetDexClassesFamily extends $Family
           FutureOr<List<DexClass>>,
           ({String sessionId, List<String> dexPaths, String packageName})
         > {
-  const GetDexClassesFamily._()
+  GetDexClassesFamily._()
     : super(
         retry: null,
         name: r'getDexClassesProvider',
@@ -544,12 +544,12 @@ final class GetDexClassesFamily extends $Family
 }
 
 @ProviderFor(getClassSmali)
-const getClassSmaliProvider = GetClassSmaliFamily._();
+final getClassSmaliProvider = GetClassSmaliFamily._();
 
 final class GetClassSmaliProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const GetClassSmaliProvider._({
+  GetClassSmaliProvider._({
     required GetClassSmaliFamily super.from,
     required ({String sessionId, List<String> dexPaths, String className})
     super.argument,
@@ -608,7 +608,7 @@ final class GetClassSmaliFamily extends $Family
           FutureOr<String>,
           ({String sessionId, List<String> dexPaths, String className})
         > {
-  const GetClassSmaliFamily._()
+  GetClassSmaliFamily._()
     : super(
         retry: null,
         name: r'getClassSmaliProvider',
@@ -631,12 +631,12 @@ final class GetClassSmaliFamily extends $Family
 }
 
 @ProviderFor(decompileClass)
-const decompileClassProvider = DecompileClassFamily._();
+final decompileClassProvider = DecompileClassFamily._();
 
 final class DecompileClassProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const DecompileClassProvider._({
+  DecompileClassProvider._({
     required DecompileClassFamily super.from,
     required ({String sessionId, List<String> dexPaths, String className})
     super.argument,
@@ -695,7 +695,7 @@ final class DecompileClassFamily extends $Family
           FutureOr<String>,
           ({String sessionId, List<String> dexPaths, String className})
         > {
-  const DecompileClassFamily._()
+  DecompileClassFamily._()
     : super(
         retry: null,
         name: r'decompileClassProvider',
@@ -718,7 +718,7 @@ final class DecompileClassFamily extends $Family
 }
 
 @ProviderFor(searchDexClasses)
-const searchDexClassesProvider = SearchDexClassesFamily._();
+final searchDexClassesProvider = SearchDexClassesFamily._();
 
 final class SearchDexClassesProvider
     extends
@@ -728,7 +728,7 @@ final class SearchDexClassesProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  const SearchDexClassesProvider._({
+  SearchDexClassesProvider._({
     required SearchDexClassesFamily super.from,
     required ({String sessionId, List<String> dexPaths, String keyword})
     super.argument,
@@ -788,7 +788,7 @@ final class SearchDexClassesFamily extends $Family
           FutureOr<List<String>>,
           ({String sessionId, List<String> dexPaths, String keyword})
         > {
-  const SearchDexClassesFamily._()
+  SearchDexClassesFamily._()
     : super(
         retry: null,
         name: r'searchDexClassesProvider',

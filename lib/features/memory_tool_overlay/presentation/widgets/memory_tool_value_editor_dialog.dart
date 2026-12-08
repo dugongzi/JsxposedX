@@ -3,7 +3,7 @@ import 'package:JsxposedX/common/widgets/overlay_window/overlay_text_input_conte
 import 'package:JsxposedX/common/widgets/overlay_window/overlay_panel_dialog.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/generated/memory_tool.g.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 typedef MemoryToolTypeLabelBuilder = String Function(SearchValueType type);

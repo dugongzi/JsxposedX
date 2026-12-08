@@ -1,6 +1,6 @@
-﻿import 'package:JsxposedX/core/extensions/context_extensions.dart';
+import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// 方法签名卡片

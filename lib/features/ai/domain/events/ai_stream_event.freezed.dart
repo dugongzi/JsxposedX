@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_stream_event.dart';
@@ -9,6 +9,7 @@ part of 'ai_stream_event.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiStreamEventCopyWith<AiStreamEvent> get copyWith => _$AiStreamEventCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiStreamEvent&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence));
+  final _this = this as AiStreamEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiStreamEvent&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence);
+int get hashCode {
+  final _this = this as AiStreamEvent;
+  return Object.hash(runtimeType,_this.requestId,_this.sequence);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent(requestId: $requestId, sequence: $sequence)';
+  final _this = this as AiStreamEvent;
+  return 'AiStreamEvent(requestId: ${_this.requestId}, sequence: ${_this.sequence})';
 }
 
 
@@ -253,16 +259,18 @@ $AiResponseStartedCopyWith<AiResponseStarted> get copyWith => _$AiResponseStarte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseStarted&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseStarted&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.started(requestId: $requestId, sequence: $sequence)';
+    return 'AiStreamEvent.started(requestId: $requestId, sequence: $sequence)';
 }
 
 
@@ -323,16 +331,18 @@ $AiTextDeltaCopyWith<AiTextDelta> get copyWith => _$AiTextDeltaCopyWithImpl<AiTe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTextDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.delta, delta) || other.delta == delta));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiTextDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.delta, delta) || other.delta == delta));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,itemId,delta);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,itemId,delta);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.textDelta(requestId: $requestId, sequence: $sequence, itemId: $itemId, delta: $delta)';
+    return 'AiStreamEvent.textDelta(requestId: $requestId, sequence: $sequence, itemId: $itemId, delta: $delta)';
 }
 
 
@@ -395,16 +405,18 @@ $AiReasoningDeltaCopyWith<AiReasoningDelta> get copyWith => _$AiReasoningDeltaCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiReasoningDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.delta, delta) || other.delta == delta));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiReasoningDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.delta, delta) || other.delta == delta));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,itemId,delta);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,itemId,delta);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.reasoningDelta(requestId: $requestId, sequence: $sequence, itemId: $itemId, delta: $delta)';
+    return 'AiStreamEvent.reasoningDelta(requestId: $requestId, sequence: $sequence, itemId: $itemId, delta: $delta)';
 }
 
 
@@ -469,16 +481,18 @@ $AiToolCallDeltaCopyWith<AiToolCallDelta> get copyWith => _$AiToolCallDeltaCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.index, index) || other.index == index)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.name, name) || other.name == name)&&(identical(other.argumentsDelta, argumentsDelta) || other.argumentsDelta == argumentsDelta));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallDelta&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.index, index) || other.index == index)&&(identical(other.toolCallId, toolCallId) || other.toolCallId == toolCallId)&&(identical(other.name, name) || other.name == name)&&(identical(other.argumentsDelta, argumentsDelta) || other.argumentsDelta == argumentsDelta));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,index,toolCallId,name,argumentsDelta);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,index,toolCallId,name,argumentsDelta);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.toolCallDelta(requestId: $requestId, sequence: $sequence, index: $index, toolCallId: $toolCallId, name: $name, argumentsDelta: $argumentsDelta)';
+    return 'AiStreamEvent.toolCallDelta(requestId: $requestId, sequence: $sequence, index: $index, toolCallId: $toolCallId, name: $name, argumentsDelta: $argumentsDelta)';
 }
 
 
@@ -542,16 +556,18 @@ $AiUsageUpdatedCopyWith<AiUsageUpdated> get copyWith => _$AiUsageUpdatedCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsageUpdated&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiUsageUpdated&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,value);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,value);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.usage(requestId: $requestId, sequence: $sequence, value: $value)';
+    return 'AiStreamEvent.usage(requestId: $requestId, sequence: $sequence, value: $value)';
 }
 
 
@@ -621,16 +637,18 @@ $AiResponseCompletedCopyWith<AiResponseCompleted> get copyWith => _$AiResponseCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseCompleted&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.reason, reason) || other.reason == reason));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseCompleted&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.reason, reason) || other.reason == reason));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,reason);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,reason);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.completed(requestId: $requestId, sequence: $sequence, reason: $reason)';
+    return 'AiStreamEvent.completed(requestId: $requestId, sequence: $sequence, reason: $reason)';
 }
 
 
@@ -691,16 +709,18 @@ $AiResponseFailedCopyWith<AiResponseFailed> get copyWith => _$AiResponseFailedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseFailed&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AiResponseFailed&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,failure);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,failure);
+}
 
 @override
 String toString() {
-  return 'AiStreamEvent.failed(requestId: $requestId, sequence: $sequence, failure: $failure)';
+    return 'AiStreamEvent.failed(requestId: $requestId, sequence: $sequence, failure: $failure)';
 }
 
 

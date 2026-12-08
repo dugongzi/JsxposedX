@@ -1,5 +1,5 @@
-﻿import 'package:JsxposedX/core/providers/pinia_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:JsxposedX/core/providers/pinia_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

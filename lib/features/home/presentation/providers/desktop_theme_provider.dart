@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:JsxposedX/core/themes/app_colors.dart';
 import 'package:JsxposedX/core/themes/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

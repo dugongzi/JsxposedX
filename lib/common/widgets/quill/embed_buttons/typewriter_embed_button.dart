@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:JsxposedX/common/widgets/custom_text_field.dart';
@@ -109,7 +109,7 @@ class TypewriterEmbedButton extends QuillEmbed {
               ? Border.all(color: Colors.white, width: 2)
               : null,
           boxShadow: [
-            BoxShadow(color: color.withOpacity(0.5), blurRadius: 6),
+            BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 6),
           ],
         ),
         child: Center(

@@ -11,7 +11,7 @@ part of 'status_management_provider.dart';
 /// 状态管理原生接口 Provider
 
 @ProviderFor(statusManagementNative)
-const statusManagementNativeProvider = StatusManagementNativeProvider._();
+final statusManagementNativeProvider = StatusManagementNativeProvider._();
 
 /// 状态管理原生接口 Provider
 
@@ -24,7 +24,7 @@ final class StatusManagementNativeProvider
         >
     with $Provider<StatusManagementNative> {
   /// 状态管理原生接口 Provider
-  const StatusManagementNativeProvider._()
+  StatusManagementNativeProvider._()
     : super(
         from: null,
         argument: null,
@@ -64,7 +64,7 @@ String _$statusManagementNativeHash() =>
 /// Hook 状态 Provider
 
 @ProviderFor(isHook)
-const isHookProvider = IsHookProvider._();
+final isHookProvider = IsHookProvider._();
 
 /// Hook 状态 Provider
 
@@ -72,7 +72,7 @@ final class IsHookProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
   /// Hook 状态 Provider
-  const IsHookProvider._()
+  IsHookProvider._()
     : super(
         from: null,
         argument: null,
@@ -102,12 +102,12 @@ String _$isHookHash() => r'c0d301b359a17e9236325dae601804d9776e2613';
 /// Root 状态 Provider（轮询检测）
 
 @ProviderFor(IsRoot)
-const isRootProvider = IsRootProvider._();
+final isRootProvider = IsRootProvider._();
 
 /// Root 状态 Provider（轮询检测）
 final class IsRootProvider extends $AsyncNotifierProvider<IsRoot, bool> {
   /// Root 状态 Provider（轮询检测）
-  const IsRootProvider._()
+  IsRootProvider._()
     : super(
         from: null,
         argument: null,
@@ -134,8 +134,7 @@ abstract class _$IsRoot extends $AsyncNotifier<bool> {
   FutureOr<bool> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
     final element =
         ref.element
@@ -145,20 +144,20 @@ abstract class _$IsRoot extends $AsyncNotifier<bool> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 /// Frida 状态 Provider（异步检测，不轮询）
 
 @ProviderFor(IsFrida)
-const isFridaProvider = IsFridaProvider._();
+final isFridaProvider = IsFridaProvider._();
 
 /// Frida 状态 Provider（异步检测，不轮询）
 final class IsFridaProvider
     extends $AsyncNotifierProvider<IsFrida, FridaStatusData> {
   /// Frida 状态 Provider（异步检测，不轮询）
-  const IsFridaProvider._()
+  IsFridaProvider._()
     : super(
         from: null,
         argument: null,
@@ -185,8 +184,7 @@ abstract class _$IsFrida extends $AsyncNotifier<FridaStatusData> {
   FutureOr<FridaStatusData> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<FridaStatusData>, FridaStatusData>;
     final element =
         ref.element
@@ -196,6 +194,6 @@ abstract class _$IsFrida extends $AsyncNotifier<FridaStatusData> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

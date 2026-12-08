@@ -10,7 +10,7 @@ part of 'so_analysis_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(soAnalysisDatasource)
-const soAnalysisDatasourceProvider = SoAnalysisDatasourceProvider._();
+final soAnalysisDatasourceProvider = SoAnalysisDatasourceProvider._();
 
 final class SoAnalysisDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class SoAnalysisDatasourceProvider
           SoAnalysisDatasource
         >
     with $Provider<SoAnalysisDatasource> {
-  const SoAnalysisDatasourceProvider._()
+  SoAnalysisDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$soAnalysisDatasourceHash() =>
     r'87e31044613763c3edd56ef5897b8ae54576fbe5';
 
 @ProviderFor(parseSoHeader)
-const parseSoHeaderProvider = ParseSoHeaderFamily._();
+final parseSoHeaderProvider = ParseSoHeaderFamily._();
 
 final class ParseSoHeaderProvider
     extends
@@ -68,7 +68,7 @@ final class ParseSoHeaderProvider
           FutureOr<SoElfHeader>
         >
     with $FutureModifier<SoElfHeader>, $FutureProvider<SoElfHeader> {
-  const ParseSoHeaderProvider._({
+  ParseSoHeaderProvider._({
     required ParseSoHeaderFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -124,7 +124,7 @@ final class ParseSoHeaderFamily extends $Family
           FutureOr<SoElfHeader>,
           ({String sessionId, String soPath})
         > {
-  const ParseSoHeaderFamily._()
+  ParseSoHeaderFamily._()
     : super(
         retry: null,
         name: r'parseSoHeaderProvider',
@@ -146,7 +146,7 @@ final class ParseSoHeaderFamily extends $Family
 }
 
 @ProviderFor(getSoSections)
-const getSoSectionsProvider = GetSoSectionsFamily._();
+final getSoSectionsProvider = GetSoSectionsFamily._();
 
 final class GetSoSectionsProvider
     extends
@@ -156,7 +156,7 @@ final class GetSoSectionsProvider
           FutureOr<List<SoSection>>
         >
     with $FutureModifier<List<SoSection>>, $FutureProvider<List<SoSection>> {
-  const GetSoSectionsProvider._({
+  GetSoSectionsProvider._({
     required GetSoSectionsFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -212,7 +212,7 @@ final class GetSoSectionsFamily extends $Family
           FutureOr<List<SoSection>>,
           ({String sessionId, String soPath})
         > {
-  const GetSoSectionsFamily._()
+  GetSoSectionsFamily._()
     : super(
         retry: null,
         name: r'getSoSectionsProvider',
@@ -234,7 +234,7 @@ final class GetSoSectionsFamily extends $Family
 }
 
 @ProviderFor(getExportedSymbols)
-const getExportedSymbolsProvider = GetExportedSymbolsFamily._();
+final getExportedSymbolsProvider = GetExportedSymbolsFamily._();
 
 final class GetExportedSymbolsProvider
     extends
@@ -244,7 +244,7 @@ final class GetExportedSymbolsProvider
           FutureOr<List<SoSymbol>>
         >
     with $FutureModifier<List<SoSymbol>>, $FutureProvider<List<SoSymbol>> {
-  const GetExportedSymbolsProvider._({
+  GetExportedSymbolsProvider._({
     required GetExportedSymbolsFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -301,7 +301,7 @@ final class GetExportedSymbolsFamily extends $Family
           FutureOr<List<SoSymbol>>,
           ({String sessionId, String soPath})
         > {
-  const GetExportedSymbolsFamily._()
+  GetExportedSymbolsFamily._()
     : super(
         retry: null,
         name: r'getExportedSymbolsProvider',
@@ -323,7 +323,7 @@ final class GetExportedSymbolsFamily extends $Family
 }
 
 @ProviderFor(getImportedSymbols)
-const getImportedSymbolsProvider = GetImportedSymbolsFamily._();
+final getImportedSymbolsProvider = GetImportedSymbolsFamily._();
 
 final class GetImportedSymbolsProvider
     extends
@@ -333,7 +333,7 @@ final class GetImportedSymbolsProvider
           FutureOr<List<SoSymbol>>
         >
     with $FutureModifier<List<SoSymbol>>, $FutureProvider<List<SoSymbol>> {
-  const GetImportedSymbolsProvider._({
+  GetImportedSymbolsProvider._({
     required GetImportedSymbolsFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -390,7 +390,7 @@ final class GetImportedSymbolsFamily extends $Family
           FutureOr<List<SoSymbol>>,
           ({String sessionId, String soPath})
         > {
-  const GetImportedSymbolsFamily._()
+  GetImportedSymbolsFamily._()
     : super(
         retry: null,
         name: r'getImportedSymbolsProvider',
@@ -412,7 +412,7 @@ final class GetImportedSymbolsFamily extends $Family
 }
 
 @ProviderFor(getDependencies)
-const getDependenciesProvider = GetDependenciesFamily._();
+final getDependenciesProvider = GetDependenciesFamily._();
 
 final class GetDependenciesProvider
     extends
@@ -424,7 +424,7 @@ final class GetDependenciesProvider
     with
         $FutureModifier<List<SoDependency>>,
         $FutureProvider<List<SoDependency>> {
-  const GetDependenciesProvider._({
+  GetDependenciesProvider._({
     required GetDependenciesFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -480,7 +480,7 @@ final class GetDependenciesFamily extends $Family
           FutureOr<List<SoDependency>>,
           ({String sessionId, String soPath})
         > {
-  const GetDependenciesFamily._()
+  GetDependenciesFamily._()
     : super(
         retry: null,
         name: r'getDependenciesProvider',
@@ -502,7 +502,7 @@ final class GetDependenciesFamily extends $Family
 }
 
 @ProviderFor(getJniFunctions)
-const getJniFunctionsProvider = GetJniFunctionsFamily._();
+final getJniFunctionsProvider = GetJniFunctionsFamily._();
 
 final class GetJniFunctionsProvider
     extends
@@ -514,7 +514,7 @@ final class GetJniFunctionsProvider
     with
         $FutureModifier<List<SoJniFunction>>,
         $FutureProvider<List<SoJniFunction>> {
-  const GetJniFunctionsProvider._({
+  GetJniFunctionsProvider._({
     required GetJniFunctionsFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -570,7 +570,7 @@ final class GetJniFunctionsFamily extends $Family
           FutureOr<List<SoJniFunction>>,
           ({String sessionId, String soPath})
         > {
-  const GetJniFunctionsFamily._()
+  GetJniFunctionsFamily._()
     : super(
         retry: null,
         name: r'getJniFunctionsProvider',
@@ -592,7 +592,7 @@ final class GetJniFunctionsFamily extends $Family
 }
 
 @ProviderFor(getSoStrings)
-const getSoStringsProvider = GetSoStringsFamily._();
+final getSoStringsProvider = GetSoStringsFamily._();
 
 final class GetSoStringsProvider
     extends
@@ -602,7 +602,7 @@ final class GetSoStringsProvider
           FutureOr<List<SoString>>
         >
     with $FutureModifier<List<SoString>>, $FutureProvider<List<SoString>> {
-  const GetSoStringsProvider._({
+  GetSoStringsProvider._({
     required GetSoStringsFamily super.from,
     required ({String sessionId, String soPath}) super.argument,
   }) : super(
@@ -658,7 +658,7 @@ final class GetSoStringsFamily extends $Family
           FutureOr<List<SoString>>,
           ({String sessionId, String soPath})
         > {
-  const GetSoStringsFamily._()
+  GetSoStringsFamily._()
     : super(
         retry: null,
         name: r'getSoStringsProvider',
@@ -680,12 +680,12 @@ final class GetSoStringsFamily extends $Family
 }
 
 @ProviderFor(generateFridaHook)
-const generateFridaHookProvider = GenerateFridaHookFamily._();
+final generateFridaHookProvider = GenerateFridaHookFamily._();
 
 final class GenerateFridaHookProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const GenerateFridaHookProvider._({
+  GenerateFridaHookProvider._({
     required GenerateFridaHookFamily super.from,
     required ({String sessionId, String soPath, String symbolName, int address})
     super.argument,
@@ -750,7 +750,7 @@ final class GenerateFridaHookFamily extends $Family
           FutureOr<String>,
           ({String sessionId, String soPath, String symbolName, int address})
         > {
-  const GenerateFridaHookFamily._()
+  GenerateFridaHookFamily._()
     : super(
         retry: null,
         name: r'generateFridaHookProvider',

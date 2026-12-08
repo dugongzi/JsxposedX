@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 标签云组件 - 彩色标签展示
@@ -112,13 +112,13 @@ class _TagChipState extends State<_TagChip>
                   end: Alignment.bottomRight,
                   colors: [
                     widget.color,
-                    widget.color.withOpacity(0.7),
+                    widget.color.withValues(alpha: 0.7),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.color.withOpacity(_isPressed ? 0.1 : 0.3),
+                    color: widget.color.withValues(alpha: _isPressed ? 0.1 : 0.3),
                     blurRadius: _isPressed ? 2 : 6,
                     offset: Offset(0, _isPressed ? 1 : 3),
                   ),
@@ -130,7 +130,7 @@ class _TagChipState extends State<_TagChip>
                   Icon(
                     Icons.tag,
                     size: 14,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                   const SizedBox(width: 4),
                   Text(

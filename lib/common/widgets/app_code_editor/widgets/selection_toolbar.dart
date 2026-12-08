@@ -1,5 +1,5 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:re_editor/re_editor.dart';
 
@@ -43,6 +43,7 @@ class SystemSelectionToolbarController implements SelectionToolbarController {
         },
         onPaste: () async {
           final data = await Clipboard.getData(Clipboard.kTextPlain);
+          if (!context.mounted) return;
           if (data?.text != null) {
             controller.replaceSelection(data!.text!);
           }

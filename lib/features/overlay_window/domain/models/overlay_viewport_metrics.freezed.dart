@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_viewport_metrics.dart';
@@ -9,6 +9,7 @@ part of 'overlay_viewport_metrics.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $OverlayViewportMetricsCopyWith<OverlayViewportMetrics> get copyWith => _$Overla
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayViewportMetrics&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safePadding, safePadding) || other.safePadding == safePadding));
+  final _this = this as OverlayViewportMetrics;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayViewportMetrics&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.safePadding, _this.safePadding) || other.safePadding == _this.safePadding));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,width,height,safePadding);
+int get hashCode {
+  final _this = this as OverlayViewportMetrics;
+  return Object.hash(runtimeType,_this.width,_this.height,_this.safePadding);
+}
 
 @override
 String toString() {
-  return 'OverlayViewportMetrics(width: $width, height: $height, safePadding: $safePadding)';
+  final _this = this as OverlayViewportMetrics;
+  return 'OverlayViewportMetrics(width: ${_this.width}, height: ${_this.height}, safePadding: ${_this.safePadding})';
 }
 
 
@@ -63,7 +69,7 @@ class _$OverlayViewportMetricsCopyWithImpl<$Res>
 /// Create a copy of OverlayViewportMetrics
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? width = null,Object? height = null,Object? safePadding = null,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayViewportMetrics(
 width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
 as double,safePadding: null == safePadding ? _self.safePadding : safePadding // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ _$OverlayViewportMetricsCopyWith<_OverlayViewportMetrics> get copyWith => __$Ove
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayViewportMetrics&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safePadding, safePadding) || other.safePadding == safePadding));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayViewportMetrics&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safePadding, safePadding) || other.safePadding == safePadding));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,width,height,safePadding);
+int get hashCode {
+    return Object.hash(runtimeType,width,height,safePadding);
+}
 
 @override
 String toString() {
-  return 'OverlayViewportMetrics(width: $width, height: $height, safePadding: $safePadding)';
+    return 'OverlayViewportMetrics(width: $width, height: $height, safePadding: $safePadding)';
 }
 
 

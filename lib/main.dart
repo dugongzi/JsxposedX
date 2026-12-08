@@ -13,7 +13,7 @@ import 'package:JsxposedX/features/home/presentation/pages/desktop_app.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/pages/overlay_sub_app.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay_window_action_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';

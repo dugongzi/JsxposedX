@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'post_stats_dto.dart';
@@ -9,6 +9,7 @@ part of 'post_stats_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PostStatsDtoCopyWith<PostStatsDto> get copyWith => _$PostStatsDtoCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostStatsDto&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.commentCount, commentCount) || other.commentCount == commentCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.shareCount, shareCount) || other.shareCount == shareCount)&&(identical(other.rewardCount, rewardCount) || other.rewardCount == rewardCount));
+  final _this = this as PostStatsDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PostStatsDto&&(identical(other.viewCount, _this.viewCount) || other.viewCount == _this.viewCount)&&(identical(other.likeCount, _this.likeCount) || other.likeCount == _this.likeCount)&&(identical(other.commentCount, _this.commentCount) || other.commentCount == _this.commentCount)&&(identical(other.favoriteCount, _this.favoriteCount) || other.favoriteCount == _this.favoriteCount)&&(identical(other.shareCount, _this.shareCount) || other.shareCount == _this.shareCount)&&(identical(other.rewardCount, _this.rewardCount) || other.rewardCount == _this.rewardCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,viewCount,likeCount,commentCount,favoriteCount,shareCount,rewardCount);
+int get hashCode {
+  final _this = this as PostStatsDto;
+  return Object.hash(runtimeType,_this.viewCount,_this.likeCount,_this.commentCount,_this.favoriteCount,_this.shareCount,_this.rewardCount);
+}
 
 @override
 String toString() {
-  return 'PostStatsDto(viewCount: $viewCount, likeCount: $likeCount, commentCount: $commentCount, favoriteCount: $favoriteCount, shareCount: $shareCount, rewardCount: $rewardCount)';
+  final _this = this as PostStatsDto;
+  return 'PostStatsDto(viewCount: ${_this.viewCount}, likeCount: ${_this.likeCount}, commentCount: ${_this.commentCount}, favoriteCount: ${_this.favoriteCount}, shareCount: ${_this.shareCount}, rewardCount: ${_this.rewardCount})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PostStatsDtoCopyWithImpl<$Res>
 /// Create a copy of PostStatsDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? viewCount = null,Object? likeCount = null,Object? commentCount = null,Object? favoriteCount = null,Object? shareCount = null,Object? rewardCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(PostStatsDto(
 viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
 as int,likeCount: null == likeCount ? _self.likeCount : likeCount // ignore: cast_nullable_to_non_nullable
 as int,commentCount: null == commentCount ? _self.commentCount : commentCount // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostStatsDto&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.commentCount, commentCount) || other.commentCount == commentCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.shareCount, shareCount) || other.shareCount == shareCount)&&(identical(other.rewardCount, rewardCount) || other.rewardCount == rewardCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PostStatsDto&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.likeCount, likeCount) || other.likeCount == likeCount)&&(identical(other.commentCount, commentCount) || other.commentCount == commentCount)&&(identical(other.favoriteCount, favoriteCount) || other.favoriteCount == favoriteCount)&&(identical(other.shareCount, shareCount) || other.shareCount == shareCount)&&(identical(other.rewardCount, rewardCount) || other.rewardCount == rewardCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,viewCount,likeCount,commentCount,favoriteCount,shareCount,rewardCount);
+int get hashCode {
+    return Object.hash(runtimeType,viewCount,likeCount,commentCount,favoriteCount,shareCount,rewardCount);
+}
 
 @override
 String toString() {
-  return 'PostStatsDto(viewCount: $viewCount, likeCount: $likeCount, commentCount: $commentCount, favoriteCount: $favoriteCount, shareCount: $shareCount, rewardCount: $rewardCount)';
+    return 'PostStatsDto(viewCount: $viewCount, likeCount: $likeCount, commentCount: $commentCount, favoriteCount: $favoriteCount, shareCount: $shareCount, rewardCount: $rewardCount)';
 }
 
 

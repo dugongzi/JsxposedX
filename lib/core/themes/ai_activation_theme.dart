@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const List<Color> aiActivationGradientColors = <Color>[
   Color(0xFF70D7F9),

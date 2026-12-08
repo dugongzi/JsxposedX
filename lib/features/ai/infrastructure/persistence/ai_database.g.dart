@@ -3382,7 +3382,19 @@ class $$AiProviderConnectionsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AiProviderConnectionsTable,
+                    AiProviderConnection
+                  >(table),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiProviderConnectionsTable,
+                    AiProviderConnection
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3580,7 +3592,18 @@ class $$AiModelDefinitionsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AiModelDefinitionsTable, AiModelDefinition>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiModelDefinitionsTable,
+                    AiModelDefinition
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3800,7 +3823,18 @@ class $$AiAssistantProfilesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AiAssistantProfilesTable, AiAssistantProfile>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiAssistantProfilesTable,
+                    AiAssistantProfile
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4050,7 +4084,16 @@ class $$AiConversationsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AiConversationsTable, AiConversation>(table),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiConversationsTable,
+                    AiConversation
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4260,7 +4303,16 @@ class $$AiMessageRecordsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AiMessageRecordsTable, AiMessageRecord>(table),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiMessageRecordsTable,
+                    AiMessageRecord
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4462,7 +4514,19 @@ class $$AiConversationContextsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AiConversationContextsTable,
+                    AiConversationContext
+                  >(table),
+                  BaseReferences<
+                    _$AiDatabase,
+                    $AiConversationContextsTable,
+                    AiConversationContext
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4710,7 +4774,16 @@ class $$ScriptRunsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ScriptRunsTable, ScriptRun>(table),
+                  BaseReferences<_$AiDatabase, $ScriptRunsTable, ScriptRun>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4983,7 +5056,16 @@ class $$ScriptLogsTableTableManager
                 timestamp: timestamp,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ScriptLogsTable, ScriptLog>(table),
+                  BaseReferences<_$AiDatabase, $ScriptLogsTable, ScriptLog>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

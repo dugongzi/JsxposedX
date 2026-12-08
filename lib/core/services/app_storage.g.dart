@@ -10,7 +10,7 @@ part of 'app_storage.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(sharedPreferences)
-const sharedPreferencesProvider = SharedPreferencesProvider._();
+final sharedPreferencesProvider = SharedPreferencesProvider._();
 
 final class SharedPreferencesProvider
     extends
@@ -22,7 +22,7 @@ final class SharedPreferencesProvider
     with
         $FutureModifier<SharedPreferences>,
         $FutureProvider<SharedPreferences> {
-  const SharedPreferencesProvider._()
+  SharedPreferencesProvider._()
     : super(
         from: null,
         argument: null,
@@ -54,7 +54,7 @@ String _$sharedPreferencesHash() => r'f04ae52b39f02c2fb9c884b17023fd6113b8f67a';
 /// 区别于 PiniaNative (专用于 Xposed 跨进程配置)
 
 @ProviderFor(AppStorage)
-const appStorageProvider = AppStorageProvider._();
+final appStorageProvider = AppStorageProvider._();
 
 /// 通用存储服务，用于存放 UI 层持久化数据（如聊天记录）
 /// 区别于 PiniaNative (专用于 Xposed 跨进程配置)
@@ -62,7 +62,7 @@ final class AppStorageProvider
     extends $AsyncNotifierProvider<AppStorage, void> {
   /// 通用存储服务，用于存放 UI 层持久化数据（如聊天记录）
   /// 区别于 PiniaNative (专用于 Xposed 跨进程配置)
-  const AppStorageProvider._()
+  AppStorageProvider._()
     : super(
         from: null,
         argument: null,
@@ -90,8 +90,7 @@ abstract class _$AppStorage extends $AsyncNotifier<void> {
   FutureOr<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element =
         ref.element
@@ -101,6 +100,6 @@ abstract class _$AppStorage extends $AsyncNotifier<void> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, null);
+    return element.handleCreate(ref, build);
   }
 }

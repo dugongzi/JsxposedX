@@ -10,7 +10,7 @@ part of 'api_manual_chat_environment_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(apiManualChatEnvironment)
-const apiManualChatEnvironmentProvider = ApiManualChatEnvironmentFamily._();
+final apiManualChatEnvironmentProvider = ApiManualChatEnvironmentFamily._();
 
 final class ApiManualChatEnvironmentProvider
     extends
@@ -20,7 +20,7 @@ final class ApiManualChatEnvironmentProvider
           ApiManualChatEnvironmentAdapter
         >
     with $Provider<ApiManualChatEnvironmentAdapter> {
-  const ApiManualChatEnvironmentProvider._({
+  ApiManualChatEnvironmentProvider._({
     required ApiManualChatEnvironmentFamily super.from,
     required ApiManualChatEnvironmentArgs super.argument,
   }) : super(
@@ -84,7 +84,7 @@ final class ApiManualChatEnvironmentFamily extends $Family
           ApiManualChatEnvironmentAdapter,
           ApiManualChatEnvironmentArgs
         > {
-  const ApiManualChatEnvironmentFamily._()
+  ApiManualChatEnvironmentFamily._()
     : super(
         retry: null,
         name: r'apiManualChatEnvironmentProvider',

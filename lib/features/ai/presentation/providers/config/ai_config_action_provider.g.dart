@@ -10,7 +10,7 @@ part of 'ai_config_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiConfigActionRepository)
-const aiConfigActionRepositoryProvider = AiConfigActionRepositoryProvider._();
+final aiConfigActionRepositoryProvider = AiConfigActionRepositoryProvider._();
 
 final class AiConfigActionRepositoryProvider
     extends
@@ -20,7 +20,7 @@ final class AiConfigActionRepositoryProvider
           AiConfigActionRepository
         >
     with $Provider<AiConfigActionRepository> {
-  const AiConfigActionRepositoryProvider._()
+  AiConfigActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -60,13 +60,13 @@ String _$aiConfigActionRepositoryHash() =>
 /// 保存 AI 配置 Action Provider
 
 @ProviderFor(AiConfigAction)
-const aiConfigActionProvider = AiConfigActionProvider._();
+final aiConfigActionProvider = AiConfigActionProvider._();
 
 /// 保存 AI 配置 Action Provider
 final class AiConfigActionProvider
     extends $NotifierProvider<AiConfigAction, AsyncValue<void>> {
   /// 保存 AI 配置 Action Provider
-  const AiConfigActionProvider._()
+  AiConfigActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -101,8 +101,7 @@ abstract class _$AiConfigAction extends $Notifier<AsyncValue<void>> {
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -112,6 +111,6 @@ abstract class _$AiConfigAction extends $Notifier<AsyncValue<void>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

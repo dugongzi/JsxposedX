@@ -10,7 +10,7 @@ part of 'check_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(checkQueryDatasource)
-const checkQueryDatasourceProvider = CheckQueryDatasourceProvider._();
+final checkQueryDatasourceProvider = CheckQueryDatasourceProvider._();
 
 final class CheckQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class CheckQueryDatasourceProvider
           CheckQueryDatasource
         >
     with $Provider<CheckQueryDatasource> {
-  const CheckQueryDatasourceProvider._()
+  CheckQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$checkQueryDatasourceHash() =>
     r'abe3811a41e4e2a476e778b76fde5b0316e3eff1';
 
 @ProviderFor(checkQueryRepository)
-const checkQueryRepositoryProvider = CheckQueryRepositoryProvider._();
+final checkQueryRepositoryProvider = CheckQueryRepositoryProvider._();
 
 final class CheckQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class CheckQueryRepositoryProvider
           CheckQueryRepository
         >
     with $Provider<CheckQueryRepository> {
-  const CheckQueryRepositoryProvider._()
+  CheckQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,12 +106,12 @@ String _$checkQueryRepositoryHash() =>
     r'8661610ee12ffb36f0611105af44cfb630f70096';
 
 @ProviderFor(updateInfo)
-const updateInfoProvider = UpdateInfoProvider._();
+final updateInfoProvider = UpdateInfoProvider._();
 
 final class UpdateInfoProvider
     extends $FunctionalProvider<AsyncValue<Update>, Update, FutureOr<Update>>
     with $FutureModifier<Update>, $FutureProvider<Update> {
-  const UpdateInfoProvider._()
+  UpdateInfoProvider._()
     : super(
         from: null,
         argument: null,
@@ -139,12 +139,12 @@ final class UpdateInfoProvider
 String _$updateInfoHash() => r'32c553148d5cc45fb85d79f904998445e3e052d6';
 
 @ProviderFor(noticeInfo)
-const noticeInfoProvider = NoticeInfoProvider._();
+final noticeInfoProvider = NoticeInfoProvider._();
 
 final class NoticeInfoProvider
     extends $FunctionalProvider<AsyncValue<Notice>, Notice, FutureOr<Notice>>
     with $FutureModifier<Notice>, $FutureProvider<Notice> {
-  const NoticeInfoProvider._()
+  NoticeInfoProvider._()
     : super(
         from: null,
         argument: null,

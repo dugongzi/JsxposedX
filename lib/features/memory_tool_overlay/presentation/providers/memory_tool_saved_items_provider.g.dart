@@ -10,7 +10,7 @@ part of 'memory_tool_saved_items_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(savedItemsForSelectedProcess)
-const savedItemsForSelectedProcessProvider =
+final savedItemsForSelectedProcessProvider =
     SavedItemsForSelectedProcessProvider._();
 
 final class SavedItemsForSelectedProcessProvider
@@ -21,7 +21,7 @@ final class SavedItemsForSelectedProcessProvider
           List<MemoryToolSavedItem>
         >
     with $Provider<List<MemoryToolSavedItem>> {
-  const SavedItemsForSelectedProcessProvider._()
+  SavedItemsForSelectedProcessProvider._()
     : super(
         from: null,
         argument: null,
@@ -59,7 +59,7 @@ String _$savedItemsForSelectedProcessHash() =>
     r'c0bd46039b343b787ebaea7bcc84f98b38e5d6fe';
 
 @ProviderFor(currentSavedItemLivePreviews)
-const currentSavedItemLivePreviewsProvider =
+final currentSavedItemLivePreviewsProvider =
     CurrentSavedItemLivePreviewsProvider._();
 
 final class CurrentSavedItemLivePreviewsProvider
@@ -72,7 +72,7 @@ final class CurrentSavedItemLivePreviewsProvider
     with
         $FutureModifier<Map<int, MemoryValuePreview>>,
         $FutureProvider<Map<int, MemoryValuePreview>> {
-  const CurrentSavedItemLivePreviewsProvider._()
+  CurrentSavedItemLivePreviewsProvider._()
     : super(
         from: null,
         argument: null,
@@ -102,11 +102,11 @@ String _$currentSavedItemLivePreviewsHash() =>
     r'5d8263c70a8cc7c21721d81a1639ce49c47406e0';
 
 @ProviderFor(MemoryToolSavedItems)
-const memoryToolSavedItemsProvider = MemoryToolSavedItemsProvider._();
+final memoryToolSavedItemsProvider = MemoryToolSavedItemsProvider._();
 
 final class MemoryToolSavedItemsProvider
     extends $NotifierProvider<MemoryToolSavedItems, MemoryToolSavedItemsState> {
-  const MemoryToolSavedItemsProvider._()
+  MemoryToolSavedItemsProvider._()
     : super(
         from: null,
         argument: null,
@@ -141,8 +141,7 @@ abstract class _$MemoryToolSavedItems
   MemoryToolSavedItemsState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<MemoryToolSavedItemsState, MemoryToolSavedItemsState>;
     final element =
@@ -153,12 +152,12 @@ abstract class _$MemoryToolSavedItems
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryToolSavedItemSelection)
-const memoryToolSavedItemSelectionProvider =
+final memoryToolSavedItemSelectionProvider =
     MemoryToolSavedItemSelectionProvider._();
 
 final class MemoryToolSavedItemSelectionProvider
@@ -167,7 +166,7 @@ final class MemoryToolSavedItemSelectionProvider
           MemoryToolSavedItemSelection,
           MemoryToolSavedItemSelectionState
         > {
-  const MemoryToolSavedItemSelectionProvider._()
+  MemoryToolSavedItemSelectionProvider._()
     : super(
         from: null,
         argument: null,
@@ -204,8 +203,7 @@ abstract class _$MemoryToolSavedItemSelection
   MemoryToolSavedItemSelectionState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -223,6 +221,6 @@ abstract class _$MemoryToolSavedItemSelection
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

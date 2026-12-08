@@ -24,36 +24,11 @@ import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_pr
 import 'package:JsxposedX/features/xposed/presentation/providers/logcat_provider.dart';
 
 import 'package:JsxposedX/features/apk_analysis/presentation/pages/apk_analysis_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-
-DateTime _logcatTimestamp(String value) {
-  final parsed = DateTime.tryParse(value);
-  if (parsed != null) return parsed.toUtc();
-  final match = RegExp(r'^(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d+)$')
-      .firstMatch(value);
-  if (match == null) return DateTime.now().toUtc();
-  final now = DateTime.now();
-  final fraction = match.group(6)!.padRight(6, '0').substring(0, 6);
-  final candidates = [now.year - 1, now.year, now.year + 1].map(
-    (year) => DateTime(
-      year,
-      int.parse(match.group(1)!),
-      int.parse(match.group(2)!),
-      int.parse(match.group(3)!),
-      int.parse(match.group(4)!),
-      int.parse(match.group(5)!),
-      int.parse(fraction.substring(0, 3)),
-      int.parse(fraction.substring(3, 6)),
-    ),
-  );
-  return candidates
-      .reduce((a, b) => a.difference(now).abs() <= b.difference(now).abs() ? a : b)
-      .toUtc();
-}
 
 class AiReversePage extends HookConsumerWidget {
   const AiReversePage({super.key, required this.packageName});
@@ -291,7 +266,7 @@ class AiReversePage extends HookConsumerWidget {
               ? context.colorScheme.surfaceContainerHigh
               : context.colorScheme.surface,
           elevation: 4,
-          shadowColor: Colors.black.withOpacity(0.05),
+          shadowColor: Colors.black.withValues(alpha: 0.05),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(24.r),

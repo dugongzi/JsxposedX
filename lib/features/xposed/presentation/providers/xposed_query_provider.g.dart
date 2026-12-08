@@ -10,7 +10,7 @@ part of 'xposed_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(xposedQueryDatasource)
-const xposedQueryDatasourceProvider = XposedQueryDatasourceProvider._();
+final xposedQueryDatasourceProvider = XposedQueryDatasourceProvider._();
 
 final class XposedQueryDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class XposedQueryDatasourceProvider
           XposedQueryDatasource
         >
     with $Provider<XposedQueryDatasource> {
-  const XposedQueryDatasourceProvider._()
+  XposedQueryDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$xposedQueryDatasourceHash() =>
     r'b8ec256827e2317fde04b54e986db28fba2317a5';
 
 @ProviderFor(xposedQueryRepository)
-const xposedQueryRepositoryProvider = XposedQueryRepositoryProvider._();
+final xposedQueryRepositoryProvider = XposedQueryRepositoryProvider._();
 
 final class XposedQueryRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class XposedQueryRepositoryProvider
           XposedQueryRepository
         >
     with $Provider<XposedQueryRepository> {
-  const XposedQueryRepositoryProvider._()
+  XposedQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,7 +106,7 @@ String _$xposedQueryRepositoryHash() =>
     r'd210f2e45aed7a67d1c122f35d1f04e526960e6d';
 
 @ProviderFor(jsScripts)
-const jsScriptsProvider = JsScriptsFamily._();
+final jsScriptsProvider = JsScriptsFamily._();
 
 final class JsScriptsProvider
     extends
@@ -116,7 +116,7 @@ final class JsScriptsProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  const JsScriptsProvider._({
+  JsScriptsProvider._({
     required JsScriptsFamily super.from,
     required String super.argument,
   }) : super(
@@ -164,7 +164,7 @@ String _$jsScriptsHash() => r'75179ebe611f69eb7d097f923d864032370a9a64';
 
 final class JsScriptsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<String>>, String> {
-  const JsScriptsFamily._()
+  JsScriptsFamily._()
     : super(
         retry: null,
         name: r'jsScriptsProvider',
@@ -181,12 +181,12 @@ final class JsScriptsFamily extends $Family
 }
 
 @ProviderFor(readJsScript)
-const readJsScriptProvider = ReadJsScriptFamily._();
+final readJsScriptProvider = ReadJsScriptFamily._();
 
 final class ReadJsScriptProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const ReadJsScriptProvider._({
+  ReadJsScriptProvider._({
     required ReadJsScriptFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -241,7 +241,7 @@ final class ReadJsScriptFamily extends $Family
           FutureOr<String>,
           ({String packageName, String localPath})
         > {
-  const ReadJsScriptFamily._()
+  ReadJsScriptFamily._()
     : super(
         retry: null,
         name: r'readJsScriptProvider',
@@ -263,12 +263,12 @@ final class ReadJsScriptFamily extends $Family
 }
 
 @ProviderFor(getJsScriptStatus)
-const getJsScriptStatusProvider = GetJsScriptStatusFamily._();
+final getJsScriptStatusProvider = GetJsScriptStatusFamily._();
 
 final class GetJsScriptStatusProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const GetJsScriptStatusProvider._({
+  GetJsScriptStatusProvider._({
     required GetJsScriptStatusFamily super.from,
     required ({String packageName, String localPath}) super.argument,
   }) : super(
@@ -323,7 +323,7 @@ final class GetJsScriptStatusFamily extends $Family
           FutureOr<bool>,
           ({String packageName, String localPath})
         > {
-  const GetJsScriptStatusFamily._()
+  GetJsScriptStatusFamily._()
     : super(
         retry: null,
         name: r'getJsScriptStatusProvider',

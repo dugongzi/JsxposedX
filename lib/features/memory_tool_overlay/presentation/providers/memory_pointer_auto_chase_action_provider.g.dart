@@ -10,7 +10,7 @@ part of 'memory_pointer_auto_chase_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryPointerAutoChaseActionDatasource)
-const memoryPointerAutoChaseActionDatasourceProvider =
+final memoryPointerAutoChaseActionDatasourceProvider =
     MemoryPointerAutoChaseActionDatasourceProvider._();
 
 final class MemoryPointerAutoChaseActionDatasourceProvider
@@ -21,7 +21,7 @@ final class MemoryPointerAutoChaseActionDatasourceProvider
           MemoryPointerAutoChaseActionDatasource
         >
     with $Provider<MemoryPointerAutoChaseActionDatasource> {
-  const MemoryPointerAutoChaseActionDatasourceProvider._()
+  MemoryPointerAutoChaseActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -61,7 +61,7 @@ String _$memoryPointerAutoChaseActionDatasourceHash() =>
     r'c42bc56030bd4cbdd3014d5d41097c68c5c049f8';
 
 @ProviderFor(memoryPointerAutoChaseActionRepository)
-const memoryPointerAutoChaseActionRepositoryProvider =
+final memoryPointerAutoChaseActionRepositoryProvider =
     MemoryPointerAutoChaseActionRepositoryProvider._();
 
 final class MemoryPointerAutoChaseActionRepositoryProvider
@@ -72,7 +72,7 @@ final class MemoryPointerAutoChaseActionRepositoryProvider
           MemoryPointerAutoChaseActionRepository
         >
     with $Provider<MemoryPointerAutoChaseActionRepository> {
-  const MemoryPointerAutoChaseActionRepositoryProvider._()
+  MemoryPointerAutoChaseActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -112,12 +112,12 @@ String _$memoryPointerAutoChaseActionRepositoryHash() =>
     r'd1bd3b6c3121cf241e2ea89db5fcabbab83887c5';
 
 @ProviderFor(MemoryPointerAutoChaseAction)
-const memoryPointerAutoChaseActionProvider =
+final memoryPointerAutoChaseActionProvider =
     MemoryPointerAutoChaseActionProvider._();
 
 final class MemoryPointerAutoChaseActionProvider
     extends $NotifierProvider<MemoryPointerAutoChaseAction, AsyncValue<void>> {
-  const MemoryPointerAutoChaseActionProvider._()
+  MemoryPointerAutoChaseActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -152,8 +152,7 @@ abstract class _$MemoryPointerAutoChaseAction
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -163,6 +162,6 @@ abstract class _$MemoryPointerAutoChaseAction
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

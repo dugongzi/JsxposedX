@@ -12,7 +12,7 @@ part of 'pinia_provider.dart';
 /// 使用 Android 原生 SharedPreferences 实现持久化存储
 
 @ProviderFor(pinia)
-const piniaProvider = PiniaProvider._();
+final piniaProvider = PiniaProvider._();
 
 /// Pinia 存储服务 Provider
 /// 使用 Android 原生 SharedPreferences 实现持久化存储
@@ -22,7 +22,7 @@ final class PiniaProvider
     with $Provider<PiniaNative> {
   /// Pinia 存储服务 Provider
   /// 使用 Android 原生 SharedPreferences 实现持久化存储
-  const PiniaProvider._()
+  PiniaProvider._()
     : super(
         from: null,
         argument: null,
@@ -60,7 +60,7 @@ String _$piniaHash() => r'b5f7ee46491daf195fdf393b0ffc17cc8a8b02fb';
 /// 默认 Provider (type=2, RemotePreferences)
 
 @ProviderFor(piniaStorage)
-const piniaStorageProvider = PiniaStorageProvider._();
+final piniaStorageProvider = PiniaStorageProvider._();
 
 /// 默认 Provider (type=2, RemotePreferences)
 
@@ -68,7 +68,7 @@ final class PiniaStorageProvider
     extends $FunctionalProvider<PiniaStorage, PiniaStorage, PiniaStorage>
     with $Provider<PiniaStorage> {
   /// 默认 Provider (type=2, RemotePreferences)
-  const PiniaStorageProvider._()
+  PiniaStorageProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,7 +106,7 @@ String _$piniaStorageHash() => r'55a11df581f61f7abf7a8bf9efcba02fe0813eb2';
 /// 传统本地存储 Provider (type=1)
 
 @ProviderFor(piniaStorageLocal)
-const piniaStorageLocalProvider = PiniaStorageLocalProvider._();
+final piniaStorageLocalProvider = PiniaStorageLocalProvider._();
 
 /// 传统本地存储 Provider (type=1)
 
@@ -114,7 +114,7 @@ final class PiniaStorageLocalProvider
     extends $FunctionalProvider<PiniaStorage, PiniaStorage, PiniaStorage>
     with $Provider<PiniaStorage> {
   /// 传统本地存储 Provider (type=1)
-  const PiniaStorageLocalProvider._()
+  PiniaStorageLocalProvider._()
     : super(
         from: null,
         argument: null,

@@ -1,6 +1,6 @@
-﻿import 'package:JsxposedX/common/widgets/cache_image.dart';
+import 'package:JsxposedX/common/widgets/cache_image.dart';
 import 'package:JsxposedX/core/constants/assets_constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 
 class Loading extends StatelessWidget {

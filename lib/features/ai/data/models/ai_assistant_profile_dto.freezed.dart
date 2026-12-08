@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_assistant_profile_dto.dart';
@@ -9,6 +9,7 @@ part of 'ai_assistant_profile_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AiGenerationOptionsDtoCopyWith<AiGenerationOptionsDto> get copyWith => _$AiGene
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiGenerationOptionsDto&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
+  final _this = this as AiGenerationOptionsDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiGenerationOptionsDto&&(identical(other.maxOutputTokens, _this.maxOutputTokens) || other.maxOutputTokens == _this.maxOutputTokens)&&(identical(other.temperature, _this.temperature) || other.temperature == _this.temperature)&&(identical(other.topP, _this.topP) || other.topP == _this.topP)&&(identical(other.presencePenalty, _this.presencePenalty) || other.presencePenalty == _this.presencePenalty)&&(identical(other.frequencyPenalty, _this.frequencyPenalty) || other.frequencyPenalty == _this.frequencyPenalty)&&(identical(other.reasoningEffort, _this.reasoningEffort) || other.reasoningEffort == _this.reasoningEffort)&&(identical(other.stream, _this.stream) || other.stream == _this.stream));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+int get hashCode {
+  final _this = this as AiGenerationOptionsDto;
+  return Object.hash(runtimeType,_this.maxOutputTokens,_this.temperature,_this.topP,_this.presencePenalty,_this.frequencyPenalty,_this.reasoningEffort,_this.stream);
+}
 
 @override
 String toString() {
-  return 'AiGenerationOptionsDto(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
+  final _this = this as AiGenerationOptionsDto;
+  return 'AiGenerationOptionsDto(maxOutputTokens: ${_this.maxOutputTokens}, temperature: ${_this.temperature}, topP: ${_this.topP}, presencePenalty: ${_this.presencePenalty}, frequencyPenalty: ${_this.frequencyPenalty}, reasoningEffort: ${_this.reasoningEffort}, stream: ${_this.stream})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AiGenerationOptionsDtoCopyWithImpl<$Res>
 /// Create a copy of AiGenerationOptionsDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? maxOutputTokens = freezed,Object? temperature = freezed,Object? topP = freezed,Object? presencePenalty = freezed,Object? frequencyPenalty = freezed,Object? reasoningEffort = freezed,Object? stream = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiGenerationOptionsDto(
 maxOutputTokens: freezed == maxOutputTokens ? _self.maxOutputTokens : maxOutputTokens // ignore: cast_nullable_to_non_nullable
 as int?,temperature: freezed == temperature ? _self.temperature : temperature // ignore: cast_nullable_to_non_nullable
 as double?,topP: freezed == topP ? _self.topP : topP // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiGenerationOptionsDto&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiGenerationOptionsDto&&(identical(other.maxOutputTokens, maxOutputTokens) || other.maxOutputTokens == maxOutputTokens)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.topP, topP) || other.topP == topP)&&(identical(other.presencePenalty, presencePenalty) || other.presencePenalty == presencePenalty)&&(identical(other.frequencyPenalty, frequencyPenalty) || other.frequencyPenalty == frequencyPenalty)&&(identical(other.reasoningEffort, reasoningEffort) || other.reasoningEffort == reasoningEffort)&&(identical(other.stream, stream) || other.stream == stream));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+int get hashCode {
+    return Object.hash(runtimeType,maxOutputTokens,temperature,topP,presencePenalty,frequencyPenalty,reasoningEffort,stream);
+}
 
 @override
 String toString() {
-  return 'AiGenerationOptionsDto(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
+    return 'AiGenerationOptionsDto(maxOutputTokens: $maxOutputTokens, temperature: $temperature, topP: $topP, presencePenalty: $presencePenalty, frequencyPenalty: $frequencyPenalty, reasoningEffort: $reasoningEffort, stream: $stream)';
 }
 
 
@@ -309,16 +317,21 @@ $AiContextPolicyDtoCopyWith<AiContextPolicyDto> get copyWith => _$AiContextPolic
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContextPolicyDto&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
+  final _this = this as AiContextPolicyDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiContextPolicyDto&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.reservedOutputTokens, _this.reservedOutputTokens) || other.reservedOutputTokens == _this.reservedOutputTokens)&&(identical(other.recentMessageMinimum, _this.recentMessageMinimum) || other.recentMessageMinimum == _this.recentMessageMinimum)&&(identical(other.recentMessageLimit, _this.recentMessageLimit) || other.recentMessageLimit == _this.recentMessageLimit)&&(identical(other.includeToolResults, _this.includeToolResults) || other.includeToolResults == _this.includeToolResults)&&(identical(other.enableSummarization, _this.enableSummarization) || other.enableSummarization == _this.enableSummarization)&&(identical(other.fallbackContextTokens, _this.fallbackContextTokens) || other.fallbackContextTokens == _this.fallbackContextTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+int get hashCode {
+  final _this = this as AiContextPolicyDto;
+  return Object.hash(runtimeType,_this.mode,_this.reservedOutputTokens,_this.recentMessageMinimum,_this.recentMessageLimit,_this.includeToolResults,_this.enableSummarization,_this.fallbackContextTokens);
+}
 
 @override
 String toString() {
-  return 'AiContextPolicyDto(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
+  final _this = this as AiContextPolicyDto;
+  return 'AiContextPolicyDto(mode: ${_this.mode}, reservedOutputTokens: ${_this.reservedOutputTokens}, recentMessageMinimum: ${_this.recentMessageMinimum}, recentMessageLimit: ${_this.recentMessageLimit}, includeToolResults: ${_this.includeToolResults}, enableSummarization: ${_this.enableSummarization}, fallbackContextTokens: ${_this.fallbackContextTokens})';
 }
 
 
@@ -347,7 +360,7 @@ class _$AiContextPolicyDtoCopyWithImpl<$Res>
 /// Create a copy of AiContextPolicyDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? reservedOutputTokens = null,Object? recentMessageMinimum = null,Object? recentMessageLimit = freezed,Object? includeToolResults = null,Object? enableSummarization = null,Object? fallbackContextTokens = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiContextPolicyDto(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as String,reservedOutputTokens: null == reservedOutputTokens ? _self.reservedOutputTokens : reservedOutputTokens // ignore: cast_nullable_to_non_nullable
 as int,recentMessageMinimum: null == recentMessageMinimum ? _self.recentMessageMinimum : recentMessageMinimum // ignore: cast_nullable_to_non_nullable
@@ -520,16 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContextPolicyDto&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiContextPolicyDto&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.reservedOutputTokens, reservedOutputTokens) || other.reservedOutputTokens == reservedOutputTokens)&&(identical(other.recentMessageMinimum, recentMessageMinimum) || other.recentMessageMinimum == recentMessageMinimum)&&(identical(other.recentMessageLimit, recentMessageLimit) || other.recentMessageLimit == recentMessageLimit)&&(identical(other.includeToolResults, includeToolResults) || other.includeToolResults == includeToolResults)&&(identical(other.enableSummarization, enableSummarization) || other.enableSummarization == enableSummarization)&&(identical(other.fallbackContextTokens, fallbackContextTokens) || other.fallbackContextTokens == fallbackContextTokens));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+int get hashCode {
+    return Object.hash(runtimeType,mode,reservedOutputTokens,recentMessageMinimum,recentMessageLimit,includeToolResults,enableSummarization,fallbackContextTokens);
+}
 
 @override
 String toString() {
-  return 'AiContextPolicyDto(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
+    return 'AiContextPolicyDto(mode: $mode, reservedOutputTokens: $reservedOutputTokens, recentMessageMinimum: $recentMessageMinimum, recentMessageLimit: $recentMessageLimit, includeToolResults: $includeToolResults, enableSummarization: $enableSummarization, fallbackContextTokens: $fallbackContextTokens)';
 }
 
 
@@ -590,16 +605,21 @@ $AiToolPolicyDtoCopyWith<AiToolPolicyDto> get copyWith => _$AiToolPolicyDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolPolicyDto&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
+  final _this = this as AiToolPolicyDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolPolicyDto&&(identical(other.approvalMode, _this.approvalMode) || other.approvalMode == _this.approvalMode)&&(identical(other.maxRounds, _this.maxRounds) || other.maxRounds == _this.maxRounds)&&(identical(other.maxResultBytes, _this.maxResultBytes) || other.maxResultBytes == _this.maxResultBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+int get hashCode {
+  final _this = this as AiToolPolicyDto;
+  return Object.hash(runtimeType,_this.approvalMode,_this.maxRounds,_this.maxResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiToolPolicyDto(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
+  final _this = this as AiToolPolicyDto;
+  return 'AiToolPolicyDto(approvalMode: ${_this.approvalMode}, maxRounds: ${_this.maxRounds}, maxResultBytes: ${_this.maxResultBytes})';
 }
 
 
@@ -628,7 +648,7 @@ class _$AiToolPolicyDtoCopyWithImpl<$Res>
 /// Create a copy of AiToolPolicyDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? approvalMode = null,Object? maxRounds = null,Object? maxResultBytes = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolPolicyDto(
 approvalMode: null == approvalMode ? _self.approvalMode : approvalMode // ignore: cast_nullable_to_non_nullable
 as String,maxRounds: null == maxRounds ? _self.maxRounds : maxRounds // ignore: cast_nullable_to_non_nullable
 as int,maxResultBytes: null == maxResultBytes ? _self.maxResultBytes : maxResultBytes // ignore: cast_nullable_to_non_nullable
@@ -793,16 +813,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolPolicyDto&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolPolicyDto&&(identical(other.approvalMode, approvalMode) || other.approvalMode == approvalMode)&&(identical(other.maxRounds, maxRounds) || other.maxRounds == maxRounds)&&(identical(other.maxResultBytes, maxResultBytes) || other.maxResultBytes == maxResultBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+int get hashCode {
+    return Object.hash(runtimeType,approvalMode,maxRounds,maxResultBytes);
+}
 
 @override
 String toString() {
-  return 'AiToolPolicyDto(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
+    return 'AiToolPolicyDto(approvalMode: $approvalMode, maxRounds: $maxRounds, maxResultBytes: $maxResultBytes)';
 }
 
 
@@ -859,16 +881,21 @@ $AiAssistantProfileDtoCopyWith<AiAssistantProfileDto> get copyWith => _$AiAssist
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiAssistantProfileDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as AiAssistantProfileDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiAssistantProfileDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.connectionId, _this.connectionId) || other.connectionId == _this.connectionId)&&(identical(other.modelId, _this.modelId) || other.modelId == _this.modelId)&&(identical(other.systemPrompt, _this.systemPrompt) || other.systemPrompt == _this.systemPrompt)&&(identical(other.generation, _this.generation) || other.generation == _this.generation)&&(identical(other.contextPolicy, _this.contextPolicy) || other.contextPolicy == _this.contextPolicy)&&(identical(other.toolPolicy, _this.toolPolicy) || other.toolPolicy == _this.toolPolicy)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as AiAssistantProfileDto;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.connectionId,_this.modelId,_this.systemPrompt,_this.generation,_this.contextPolicy,_this.toolPolicy,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'AiAssistantProfileDto(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as AiAssistantProfileDto;
+  return 'AiAssistantProfileDto(id: ${_this.id}, name: ${_this.name}, connectionId: ${_this.connectionId}, modelId: ${_this.modelId}, systemPrompt: ${_this.systemPrompt}, generation: ${_this.generation}, contextPolicy: ${_this.contextPolicy}, toolPolicy: ${_this.toolPolicy}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -897,7 +924,7 @@ class _$AiAssistantProfileDtoCopyWithImpl<$Res>
 /// Create a copy of AiAssistantProfileDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? connectionId = null,Object? modelId = null,Object? systemPrompt = freezed,Object? generation = null,Object? contextPolicy = null,Object? toolPolicy = null,Object? createdAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiAssistantProfileDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,connectionId: null == connectionId ? _self.connectionId : connectionId // ignore: cast_nullable_to_non_nullable
@@ -1103,16 +1130,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiAssistantProfileDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiAssistantProfileDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.modelId, modelId) || other.modelId == modelId)&&(identical(other.systemPrompt, systemPrompt) || other.systemPrompt == systemPrompt)&&(identical(other.generation, generation) || other.generation == generation)&&(identical(other.contextPolicy, contextPolicy) || other.contextPolicy == contextPolicy)&&(identical(other.toolPolicy, toolPolicy) || other.toolPolicy == toolPolicy)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,connectionId,modelId,systemPrompt,generation,contextPolicy,toolPolicy,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'AiAssistantProfileDto(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'AiAssistantProfileDto(id: $id, name: $name, connectionId: $connectionId, modelId: $modelId, systemPrompt: $systemPrompt, generation: $generation, contextPolicy: $contextPolicy, toolPolicy: $toolPolicy, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

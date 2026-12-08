@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 分割线渲染组件
@@ -157,7 +157,7 @@ class QuillCustomDivider extends quill.EmbedBuilder {
           width: 6,
           height: 6,
           decoration: BoxDecoration(
-            color: primaryColor.withOpacity(0.5 + index * 0.2),
+            color: primaryColor.withValues(alpha: 0.5 + index * 0.2),
             shape: BoxShape.circle,
           ),
         );
@@ -174,7 +174,7 @@ class QuillCustomDivider extends quill.EmbedBuilder {
             height: 1,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.transparent, primaryColor.withOpacity(0.3)],
+                colors: [Colors.transparent, primaryColor.withValues(alpha: 0.3)],
               ),
             ),
           ),
@@ -193,7 +193,7 @@ class QuillCustomDivider extends quill.EmbedBuilder {
             height: 1,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [primaryColor.withOpacity(0.3), Colors.transparent],
+                colors: [primaryColor.withValues(alpha: 0.3), Colors.transparent],
               ),
             ),
           ),

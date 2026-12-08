@@ -12,7 +12,7 @@ part of 'theme_provider.dart';
 /// 管理应用的主题模式（亮色/暗色），支持本地存储
 
 @ProviderFor(ThemeNotifier)
-const themeProvider = ThemeNotifierProvider._();
+final themeProvider = ThemeNotifierProvider._();
 
 /// 主题设置 Provider
 /// 管理应用的主题模式（亮色/暗色），支持本地存储
@@ -20,7 +20,7 @@ final class ThemeNotifierProvider
     extends $NotifierProvider<ThemeNotifier, ThemeData> {
   /// 主题设置 Provider
   /// 管理应用的主题模式（亮色/暗色），支持本地存储
-  const ThemeNotifierProvider._()
+  ThemeNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -47,7 +47,7 @@ final class ThemeNotifierProvider
   }
 }
 
-String _$themeNotifierHash() => r'abebf1da7a11818e4e7ac3d5f5f30fa5bcf45959';
+String _$themeNotifierHash() => r'cdbc1fba8c8d5ea6ce000187cb9a5c0ea84b2b42';
 
 /// 主题设置 Provider
 /// 管理应用的主题模式（亮色/暗色），支持本地存储
@@ -56,8 +56,7 @@ abstract class _$ThemeNotifier extends $Notifier<ThemeData> {
   ThemeData build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ThemeData, ThemeData>;
     final element =
         ref.element
@@ -67,14 +66,14 @@ abstract class _$ThemeNotifier extends $Notifier<ThemeData> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 /// 主题模式 Provider（只读）
 
 @ProviderFor(themeMode)
-const themeModeProvider = ThemeModeProvider._();
+final themeModeProvider = ThemeModeProvider._();
 
 /// 主题模式 Provider（只读）
 
@@ -82,7 +81,7 @@ final class ThemeModeProvider
     extends $FunctionalProvider<String, String, String>
     with $Provider<String> {
   /// 主题模式 Provider（只读）
-  const ThemeModeProvider._()
+  ThemeModeProvider._()
     : super(
         from: null,
         argument: null,
@@ -120,14 +119,14 @@ String _$themeModeHash() => r'789c19ba838212d1efe514310170ea8cdb5e899c';
 /// 是否为暗色模式 Provider（只读）
 
 @ProviderFor(isDarkMode)
-const isDarkModeProvider = IsDarkModeProvider._();
+final isDarkModeProvider = IsDarkModeProvider._();
 
 /// 是否为暗色模式 Provider（只读）
 
 final class IsDarkModeProvider extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
   /// 是否为暗色模式 Provider（只读）
-  const IsDarkModeProvider._()
+  IsDarkModeProvider._()
     : super(
         from: null,
         argument: null,

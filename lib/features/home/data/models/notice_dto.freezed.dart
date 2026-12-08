@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notice_dto.dart';
@@ -9,6 +9,7 @@ part of 'notice_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $NoticeDtoCopyWith<NoticeDto> get copyWith => _$NoticeDtoCopyWithImpl<NoticeDto>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+  final _this = this as NoticeDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticeDto&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.msg, _this.msg) || other.msg == _this.msg)&&(identical(other.check, _this.check) || other.check == _this.check));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+  final _this = this as NoticeDto;
+  return Object.hash(runtimeType,_this.code,_this.msg,_this.check);
+}
 
 @override
 String toString() {
-  return 'NoticeDto(code: $code, msg: $msg, check: $check)';
+  final _this = this as NoticeDto;
+  return 'NoticeDto(code: ${_this.code}, msg: ${_this.msg}, check: ${_this.check})';
 }
 
 
@@ -66,7 +72,7 @@ class _$NoticeDtoCopyWithImpl<$Res>
 /// Create a copy of NoticeDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? msg = null,Object? check = null,}) {
-  return _then(_self.copyWith(
+  return _then(NoticeDto(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as int,msg: null == msg ? _self.msg : msg // ignore: cast_nullable_to_non_nullable
 as MsgDto,check: null == check ? _self.check : check // ignore: cast_nullable_to_non_nullable
@@ -240,16 +246,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticeDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+    return Object.hash(runtimeType,code,msg,check);
+}
 
 @override
 String toString() {
-  return 'NoticeDto(code: $code, msg: $msg, check: $check)';
+    return 'NoticeDto(code: $code, msg: $msg, check: $check)';
 }
 
 
@@ -315,16 +323,21 @@ $MsgDtoCopyWith<MsgDto> get copyWith => _$MsgDtoCopyWithImpl<MsgDto>(this as Msg
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MsgDto&&(identical(other.content, content) || other.content == content));
+  final _this = this as MsgDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MsgDto&&(identical(other.content, _this.content) || other.content == _this.content));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,content);
+int get hashCode {
+  final _this = this as MsgDto;
+  return Object.hash(runtimeType,_this.content);
+}
 
 @override
 String toString() {
-  return 'MsgDto(content: $content)';
+  final _this = this as MsgDto;
+  return 'MsgDto(content: ${_this.content})';
 }
 
 
@@ -353,7 +366,7 @@ class _$MsgDtoCopyWithImpl<$Res>
 /// Create a copy of MsgDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? content = null,}) {
-  return _then(_self.copyWith(
+  return _then(MsgDto(
 content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -514,16 +527,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MsgDto&&(identical(other.content, content) || other.content == content));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MsgDto&&(identical(other.content, content) || other.content == content));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,content);
+int get hashCode {
+    return Object.hash(runtimeType,content);
+}
 
 @override
 String toString() {
-  return 'MsgDto(content: $content)';
+    return 'MsgDto(content: $content)';
 }
 
 

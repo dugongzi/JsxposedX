@@ -4,7 +4,7 @@ import 'package:JsxposedX/common/widgets/loading.dart';
 import 'package:JsxposedX/common/widgets/ref_error.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/apk_analysis/presentation/providers/apk_class_map_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -272,12 +272,12 @@ class _FlowPainter extends CustomPainter {
     canvas.drawRect(Offset.zero & size, bgPaint);
 
     final edgePaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withOpacity(0.25)
+      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.25)
       ..strokeWidth = 1.5 * scale
       ..style = PaintingStyle.stroke;
 
     final arrowPaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withOpacity(0.35)
+      ..color = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.35)
       ..style = PaintingStyle.fill;
 
     for (final edge in edges) {
@@ -315,10 +315,10 @@ class _FlowPainter extends CustomPainter {
       final color = _nodeColor(node.type);
 
       final fillPaint = Paint()
-        ..color = color.withOpacity(isDark ? 0.18 : 0.12)
+        ..color = color.withValues(alpha: isDark ? 0.18 : 0.12)
         ..style = PaintingStyle.fill;
       final strokePaint = Paint()
-        ..color = color.withOpacity(0.7)
+        ..color = color.withValues(alpha: 0.7)
         ..strokeWidth = 1.5 * scale
         ..style = PaintingStyle.stroke;
 

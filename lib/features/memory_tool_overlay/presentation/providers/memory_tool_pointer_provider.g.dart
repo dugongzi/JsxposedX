@@ -10,12 +10,12 @@ part of 'memory_tool_pointer_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(hasRunningPointerTask)
-const hasRunningPointerTaskProvider = HasRunningPointerTaskProvider._();
+final hasRunningPointerTaskProvider = HasRunningPointerTaskProvider._();
 
 final class HasRunningPointerTaskProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
-  const HasRunningPointerTaskProvider._()
+  HasRunningPointerTaskProvider._()
     : super(
         from: null,
         argument: null,
@@ -52,7 +52,7 @@ String _$hasRunningPointerTaskHash() =>
     r'6ff861d72a29ad427538714c5d808197e9978e84';
 
 @ProviderFor(currentPointerResults)
-const currentPointerResultsProvider = CurrentPointerResultsProvider._();
+final currentPointerResultsProvider = CurrentPointerResultsProvider._();
 
 final class CurrentPointerResultsProvider
     extends
@@ -62,7 +62,7 @@ final class CurrentPointerResultsProvider
           List<PointerScanResult>
         >
     with $Provider<List<PointerScanResult>> {
-  const CurrentPointerResultsProvider._()
+  CurrentPointerResultsProvider._()
     : super(
         from: null,
         argument: null,
@@ -100,7 +100,7 @@ String _$currentPointerResultsHash() =>
     r'135dc2be69074234402bdef7e475476c41aa4674';
 
 @ProviderFor(MemoryToolPointerSearchForm)
-const memoryToolPointerSearchFormProvider =
+final memoryToolPointerSearchFormProvider =
     MemoryToolPointerSearchFormProvider._();
 
 final class MemoryToolPointerSearchFormProvider
@@ -109,7 +109,7 @@ final class MemoryToolPointerSearchFormProvider
           MemoryToolPointerSearchForm,
           MemoryToolPointerFormState
         > {
-  const MemoryToolPointerSearchFormProvider._()
+  MemoryToolPointerSearchFormProvider._()
     : super(
         from: null,
         argument: null,
@@ -144,8 +144,7 @@ abstract class _$MemoryToolPointerSearchForm
   MemoryToolPointerFormState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<MemoryToolPointerFormState, MemoryToolPointerFormState>;
@@ -160,18 +159,18 @@ abstract class _$MemoryToolPointerSearchForm
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryToolPointerController)
-const memoryToolPointerControllerProvider =
+final memoryToolPointerControllerProvider =
     MemoryToolPointerControllerProvider._();
 
 final class MemoryToolPointerControllerProvider
     extends
         $NotifierProvider<MemoryToolPointerController, MemoryToolPointerState> {
-  const MemoryToolPointerControllerProvider._()
+  MemoryToolPointerControllerProvider._()
     : super(
         from: null,
         argument: null,
@@ -206,8 +205,7 @@ abstract class _$MemoryToolPointerController
   MemoryToolPointerState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<MemoryToolPointerState, MemoryToolPointerState>;
     final element =
@@ -218,6 +216,6 @@ abstract class _$MemoryToolPointerController
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

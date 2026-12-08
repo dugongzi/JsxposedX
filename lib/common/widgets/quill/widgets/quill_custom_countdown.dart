@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 倒计时组件 - 实时倒计时显示
@@ -98,19 +98,19 @@ class _CountdownCardState extends State<_CountdownCard> {
                   colorScheme.surfaceContainerLow,
                 ]
               : [
-                  colorScheme.primaryContainer.withOpacity(0.5),
-                  colorScheme.secondaryContainer.withOpacity(0.3),
+                  colorScheme.primaryContainer.withValues(alpha: 0.5),
+                  colorScheme.secondaryContainer.withValues(alpha: 0.3),
                 ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: _isExpired
-              ? colorScheme.outline.withOpacity(0.3)
-              : colorScheme.primary.withOpacity(0.3),
+              ? colorScheme.outline.withValues(alpha: 0.3)
+              : colorScheme.primary.withValues(alpha: 0.3),
         ),
         boxShadow: [
           BoxShadow(
-            color: colorScheme.shadow.withOpacity(0.05),
+            color: colorScheme.shadow.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -187,7 +187,7 @@ class _CountdownCardState extends State<_CountdownCard> {
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: colorScheme.shadow.withOpacity(0.08),
+                color: colorScheme.shadow.withValues(alpha: 0.08),
                 blurRadius: 4,
                 offset: const Offset(0, 2),
               ),
@@ -225,7 +225,7 @@ class _CountdownCardState extends State<_CountdownCard> {
         style: TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.bold,
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
         ),
       ),
     );

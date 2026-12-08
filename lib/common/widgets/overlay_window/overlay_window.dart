@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/models/overlay_scene_definition.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OverlayWindowPanelControls {

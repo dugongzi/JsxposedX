@@ -8,9 +8,9 @@ import 'package:JsxposedX/features/ai/domain/models/ai_thinking_markup.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_multimodal_message_codec.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_plan_parser.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_states/bubble_state.dart';
@@ -262,7 +262,7 @@ abstract class BaseBubbleContentPart {
   ) {
     final isCompact = AiChatCompactScope.of(context);
     final scale = AiChatCompactScope.scaleOf(context);
-    return MarkdownStyleSheet.fromTheme(context.theme).copyWith(
+    return MarkdownStyleSheet(
       p: TextStyle(
         color: state.isUser
             ? Colors.white

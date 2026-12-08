@@ -1,8 +1,8 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -215,7 +215,7 @@ class _ChapterDetailPage extends HookWidget {
 MarkdownStyleSheet _mdStyle(BuildContext context) {
   final cs = context.colorScheme;
   final tt = context.textTheme;
-  return MarkdownStyleSheet.fromTheme(context.theme).copyWith(
+  return MarkdownStyleSheet(
     h2: tt.titleMedium?.copyWith(color: cs.primary),
     h3: tt.titleSmall?.copyWith(color: cs.secondary),
     p: tt.bodyMedium?.copyWith(height: 1.6),

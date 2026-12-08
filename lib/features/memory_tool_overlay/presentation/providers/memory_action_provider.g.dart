@@ -10,7 +10,7 @@ part of 'memory_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryActionDatasource)
-const memoryActionDatasourceProvider = MemoryActionDatasourceProvider._();
+final memoryActionDatasourceProvider = MemoryActionDatasourceProvider._();
 
 final class MemoryActionDatasourceProvider
     extends
@@ -20,7 +20,7 @@ final class MemoryActionDatasourceProvider
           MemoryActionDatasource
         >
     with $Provider<MemoryActionDatasource> {
-  const MemoryActionDatasourceProvider._()
+  MemoryActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -58,7 +58,7 @@ String _$memoryActionDatasourceHash() =>
     r'706720e91a37ed105232560556c9a5e985f9fcf7';
 
 @ProviderFor(memoryActionRepository)
-const memoryActionRepositoryProvider = MemoryActionRepositoryProvider._();
+final memoryActionRepositoryProvider = MemoryActionRepositoryProvider._();
 
 final class MemoryActionRepositoryProvider
     extends
@@ -68,7 +68,7 @@ final class MemoryActionRepositoryProvider
           MemoryActionRepository
         >
     with $Provider<MemoryActionRepository> {
-  const MemoryActionRepositoryProvider._()
+  MemoryActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -106,7 +106,7 @@ String _$memoryActionRepositoryHash() =>
     r'8a4a775f3c3eacc458ab76ea3b35db05325edcb9';
 
 @ProviderFor(currentFrozenMemoryValues)
-const currentFrozenMemoryValuesProvider = CurrentFrozenMemoryValuesProvider._();
+final currentFrozenMemoryValuesProvider = CurrentFrozenMemoryValuesProvider._();
 
 final class CurrentFrozenMemoryValuesProvider
     extends
@@ -118,7 +118,7 @@ final class CurrentFrozenMemoryValuesProvider
     with
         $FutureModifier<List<FrozenMemoryValue>>,
         $FutureProvider<List<FrozenMemoryValue>> {
-  const CurrentFrozenMemoryValuesProvider._()
+  CurrentFrozenMemoryValuesProvider._()
     : super(
         from: null,
         argument: null,
@@ -148,12 +148,12 @@ String _$currentFrozenMemoryValuesHash() =>
     r'39fd747ea7d8cbe965820acd8676c7b396fc8077';
 
 @ProviderFor(processPaused)
-const processPausedProvider = ProcessPausedFamily._();
+final processPausedProvider = ProcessPausedFamily._();
 
 final class ProcessPausedProvider
     extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
     with $FutureModifier<bool>, $FutureProvider<bool> {
-  const ProcessPausedProvider._({
+  ProcessPausedProvider._({
     required ProcessPausedFamily super.from,
     required int super.argument,
   }) : super(
@@ -200,7 +200,7 @@ String _$processPausedHash() => r'ac507b4cfc299b9fc62d5cfd01700952bbd170f0';
 
 final class ProcessPausedFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<bool>, int> {
-  const ProcessPausedFamily._()
+  ProcessPausedFamily._()
     : super(
         retry: null,
         name: r'processPausedProvider',
@@ -217,7 +217,7 @@ final class ProcessPausedFamily extends $Family
 }
 
 @ProviderFor(MemoryValueHistory)
-const memoryValueHistoryProvider = MemoryValueHistoryProvider._();
+final memoryValueHistoryProvider = MemoryValueHistoryProvider._();
 
 final class MemoryValueHistoryProvider
     extends
@@ -225,7 +225,7 @@ final class MemoryValueHistoryProvider
           MemoryValueHistory,
           Map<int, MemoryToolValueHistoryEntryState>
         > {
-  const MemoryValueHistoryProvider._()
+  MemoryValueHistoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -261,8 +261,7 @@ abstract class _$MemoryValueHistory
   Map<int, MemoryToolValueHistoryEntryState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -280,16 +279,16 @@ abstract class _$MemoryValueHistory
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemorySearchAction)
-const memorySearchActionProvider = MemorySearchActionProvider._();
+final memorySearchActionProvider = MemorySearchActionProvider._();
 
 final class MemorySearchActionProvider
     extends $NotifierProvider<MemorySearchAction, AsyncValue<void>> {
-  const MemorySearchActionProvider._()
+  MemorySearchActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -323,8 +322,7 @@ abstract class _$MemorySearchAction extends $Notifier<AsyncValue<void>> {
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -334,16 +332,16 @@ abstract class _$MemorySearchAction extends $Notifier<AsyncValue<void>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryValueAction)
-const memoryValueActionProvider = MemoryValueActionProvider._();
+final memoryValueActionProvider = MemoryValueActionProvider._();
 
 final class MemoryValueActionProvider
     extends $NotifierProvider<MemoryValueAction, AsyncValue<void>> {
-  const MemoryValueActionProvider._()
+  MemoryValueActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -376,8 +374,7 @@ abstract class _$MemoryValueAction extends $Notifier<AsyncValue<void>> {
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -387,17 +384,17 @@ abstract class _$MemoryValueAction extends $Notifier<AsyncValue<void>> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryProcessControlAction)
-const memoryProcessControlActionProvider =
+final memoryProcessControlActionProvider =
     MemoryProcessControlActionProvider._();
 
 final class MemoryProcessControlActionProvider
     extends $NotifierProvider<MemoryProcessControlAction, AsyncValue<void>> {
-  const MemoryProcessControlActionProvider._()
+  MemoryProcessControlActionProvider._()
     : super(
         from: null,
         argument: null,
@@ -432,8 +429,7 @@ abstract class _$MemoryProcessControlAction
   AsyncValue<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, AsyncValue<void>>;
     final element =
         ref.element
@@ -443,6 +439,6 @@ abstract class _$MemoryProcessControlAction
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_stream_snapshot.dart';
@@ -9,6 +9,7 @@ part of 'ai_stream_snapshot.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiToolCallSnapshotCopyWith<AiToolCallSnapshot> get copyWith => _$AiToolCallSnap
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallSnapshot&&(identical(other.index, index) || other.index == index)&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.argumentsJson, argumentsJson) || other.argumentsJson == argumentsJson));
+  final _this = this as AiToolCallSnapshot;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiToolCallSnapshot&&(identical(other.index, _this.index) || other.index == _this.index)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.argumentsJson, _this.argumentsJson) || other.argumentsJson == _this.argumentsJson));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,index,id,name,argumentsJson);
+int get hashCode {
+  final _this = this as AiToolCallSnapshot;
+  return Object.hash(runtimeType,_this.index,_this.id,_this.name,_this.argumentsJson);
+}
 
 @override
 String toString() {
-  return 'AiToolCallSnapshot(index: $index, id: $id, name: $name, argumentsJson: $argumentsJson)';
+  final _this = this as AiToolCallSnapshot;
+  return 'AiToolCallSnapshot(index: ${_this.index}, id: ${_this.id}, name: ${_this.name}, argumentsJson: ${_this.argumentsJson})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AiToolCallSnapshotCopyWithImpl<$Res>
 /// Create a copy of AiToolCallSnapshot
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? index = null,Object? id = freezed,Object? name = null,Object? argumentsJson = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiToolCallSnapshot(
 index: null == index ? _self.index : index // ignore: cast_nullable_to_non_nullable
 as int,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$AiToolCallSnapshotCopyWith<_AiToolCallSnapshot> get copyWith => __$AiToolCallS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolCallSnapshot&&(identical(other.index, index) || other.index == index)&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.argumentsJson, argumentsJson) || other.argumentsJson == argumentsJson));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiToolCallSnapshot&&(identical(other.index, index) || other.index == index)&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.argumentsJson, argumentsJson) || other.argumentsJson == argumentsJson));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,index,id,name,argumentsJson);
+int get hashCode {
+    return Object.hash(runtimeType,index,id,name,argumentsJson);
+}
 
 @override
 String toString() {
-  return 'AiToolCallSnapshot(index: $index, id: $id, name: $name, argumentsJson: $argumentsJson)';
+    return 'AiToolCallSnapshot(index: $index, id: $id, name: $name, argumentsJson: $argumentsJson)';
 }
 
 
@@ -291,16 +299,21 @@ $AiStreamSnapshotCopyWith<AiStreamSnapshot> get copyWith => _$AiStreamSnapshotCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiStreamSnapshot&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.status, status) || other.status == status)&&(identical(other.text, text) || other.text == text)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.reasoningDuration, reasoningDuration) || other.reasoningDuration == reasoningDuration)&&const DeepCollectionEquality().equals(other.toolCalls, toolCalls)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.finishReason, finishReason) || other.finishReason == finishReason)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace));
+  final _this = this as AiStreamSnapshot;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiStreamSnapshot&&(identical(other.requestId, _this.requestId) || other.requestId == _this.requestId)&&(identical(other.sequence, _this.sequence) || other.sequence == _this.sequence)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.reasoning, _this.reasoning) || other.reasoning == _this.reasoning)&&(identical(other.reasoningDuration, _this.reasoningDuration) || other.reasoningDuration == _this.reasoningDuration)&&const DeepCollectionEquality().equals(other.toolCalls, _this.toolCalls)&&(identical(other.usage, _this.usage) || other.usage == _this.usage)&&(identical(other.finishReason, _this.finishReason) || other.finishReason == _this.finishReason)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.transportTrace, _this.transportTrace) || other.transportTrace == _this.transportTrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,status,text,reasoning,reasoningDuration,const DeepCollectionEquality().hash(toolCalls),usage,finishReason,failure,transportTrace);
+int get hashCode {
+  final _this = this as AiStreamSnapshot;
+  return Object.hash(runtimeType,_this.requestId,_this.sequence,_this.status,_this.text,_this.reasoning,_this.reasoningDuration,const DeepCollectionEquality().hash(_this.toolCalls),_this.usage,_this.finishReason,_this.failure,_this.transportTrace);
+}
 
 @override
 String toString() {
-  return 'AiStreamSnapshot(requestId: $requestId, sequence: $sequence, status: $status, text: $text, reasoning: $reasoning, reasoningDuration: $reasoningDuration, toolCalls: $toolCalls, usage: $usage, finishReason: $finishReason, failure: $failure, transportTrace: $transportTrace)';
+  final _this = this as AiStreamSnapshot;
+  return 'AiStreamSnapshot(requestId: ${_this.requestId}, sequence: ${_this.sequence}, status: ${_this.status}, text: ${_this.text}, reasoning: ${_this.reasoning}, reasoningDuration: ${_this.reasoningDuration}, toolCalls: ${_this.toolCalls}, usage: ${_this.usage}, finishReason: ${_this.finishReason}, failure: ${_this.failure}, transportTrace: ${_this.transportTrace})';
 }
 
 
@@ -329,7 +342,7 @@ class _$AiStreamSnapshotCopyWithImpl<$Res>
 /// Create a copy of AiStreamSnapshot
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? requestId = null,Object? sequence = null,Object? status = null,Object? text = null,Object? reasoning = null,Object? reasoningDuration = freezed,Object? toolCalls = null,Object? usage = freezed,Object? finishReason = freezed,Object? failure = freezed,Object? transportTrace = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AiStreamSnapshot(
 requestId: null == requestId ? _self.requestId : requestId // ignore: cast_nullable_to_non_nullable
 as String,sequence: null == sequence ? _self.sequence : sequence // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -518,7 +531,7 @@ return $default(_that.requestId,_that.sequence,_that.status,_that.text,_that.rea
 
 
 class _AiStreamSnapshot implements AiStreamSnapshot {
-  const _AiStreamSnapshot({required this.requestId, this.sequence = -1, this.status = AiStreamStatus.idle, this.text = '', this.reasoning = '', this.reasoningDuration, final  List<AiToolCallSnapshot> toolCalls = const <AiToolCallSnapshot>[], this.usage, this.finishReason, this.failure, this.transportTrace}): _toolCalls = toolCalls;
+  const _AiStreamSnapshot({required this.requestId, this.sequence = -1, this.status = AiStreamStatus.idle, this.text = '', this.reasoning = '', this.reasoningDuration,  List<AiToolCallSnapshot> toolCalls = const <AiToolCallSnapshot>[], this.usage, this.finishReason, this.failure, this.transportTrace}): _toolCalls = toolCalls;
   
 
 @override final  String requestId;
@@ -549,16 +562,18 @@ _$AiStreamSnapshotCopyWith<_AiStreamSnapshot> get copyWith => __$AiStreamSnapsho
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiStreamSnapshot&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.status, status) || other.status == status)&&(identical(other.text, text) || other.text == text)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.reasoningDuration, reasoningDuration) || other.reasoningDuration == reasoningDuration)&&const DeepCollectionEquality().equals(other._toolCalls, _toolCalls)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.finishReason, finishReason) || other.finishReason == finishReason)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiStreamSnapshot&&(identical(other.requestId, requestId) || other.requestId == requestId)&&(identical(other.sequence, sequence) || other.sequence == sequence)&&(identical(other.status, status) || other.status == status)&&(identical(other.text, text) || other.text == text)&&(identical(other.reasoning, reasoning) || other.reasoning == reasoning)&&(identical(other.reasoningDuration, reasoningDuration) || other.reasoningDuration == reasoningDuration)&&const DeepCollectionEquality().equals(other.toolCalls, _toolCalls)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.finishReason, finishReason) || other.finishReason == finishReason)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,requestId,sequence,status,text,reasoning,reasoningDuration,const DeepCollectionEquality().hash(_toolCalls),usage,finishReason,failure,transportTrace);
+int get hashCode {
+    return Object.hash(runtimeType,requestId,sequence,status,text,reasoning,reasoningDuration,const DeepCollectionEquality().hash(_toolCalls),usage,finishReason,failure,transportTrace);
+}
 
 @override
 String toString() {
-  return 'AiStreamSnapshot(requestId: $requestId, sequence: $sequence, status: $status, text: $text, reasoning: $reasoning, reasoningDuration: $reasoningDuration, toolCalls: $toolCalls, usage: $usage, finishReason: $finishReason, failure: $failure, transportTrace: $transportTrace)';
+    return 'AiStreamSnapshot(requestId: $requestId, sequence: $sequence, status: $status, text: $text, reasoning: $reasoning, reasoningDuration: $reasoningDuration, toolCalls: $toolCalls, usage: $usage, finishReason: $finishReason, failure: $failure, transportTrace: $transportTrace)';
 }
 
 

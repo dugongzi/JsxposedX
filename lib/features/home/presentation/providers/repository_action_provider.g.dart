@@ -10,7 +10,7 @@ part of 'repository_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(repositoryActionRepository)
-const repositoryActionRepositoryProvider =
+final repositoryActionRepositoryProvider =
     RepositoryActionRepositoryProvider._();
 
 final class RepositoryActionRepositoryProvider
@@ -21,7 +21,7 @@ final class RepositoryActionRepositoryProvider
           RepositoryActionRepository
         >
     with $Provider<RepositoryActionRepository> {
-  const RepositoryActionRepositoryProvider._()
+  RepositoryActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,

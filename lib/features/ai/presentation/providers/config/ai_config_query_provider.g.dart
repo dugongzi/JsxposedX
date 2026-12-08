@@ -10,7 +10,7 @@ part of 'ai_config_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(aiConfigQueryRepository)
-const aiConfigQueryRepositoryProvider = AiConfigQueryRepositoryProvider._();
+final aiConfigQueryRepositoryProvider = AiConfigQueryRepositoryProvider._();
 
 final class AiConfigQueryRepositoryProvider
     extends
@@ -20,7 +20,7 @@ final class AiConfigQueryRepositoryProvider
           AiConfigQueryRepository
         >
     with $Provider<AiConfigQueryRepository> {
-  const AiConfigQueryRepositoryProvider._()
+  AiConfigQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -60,7 +60,7 @@ String _$aiConfigQueryRepositoryHash() =>
 /// 获取 AI 配置
 
 @ProviderFor(aiModels)
-const aiModelsProvider = AiModelsProvider._();
+final aiModelsProvider = AiModelsProvider._();
 
 /// 获取 AI 配置
 
@@ -73,7 +73,7 @@ final class AiModelsProvider
         >
     with $FutureModifier<List<AiModel>>, $FutureProvider<List<AiModel>> {
   /// 获取 AI 配置
-  const AiModelsProvider._()
+  AiModelsProvider._()
     : super(
         from: null,
         argument: null,
@@ -104,7 +104,7 @@ String _$aiModelsHash() => r'519384ba039dfd659a6816bae7a50b070c25e03e';
 /// 获取 AI 配置
 
 @ProviderFor(aiConfig)
-const aiConfigProvider = AiConfigProvider._();
+final aiConfigProvider = AiConfigProvider._();
 
 /// 获取 AI 配置
 
@@ -113,7 +113,7 @@ final class AiConfigProvider
         $FunctionalProvider<AsyncValue<AiConfig>, AiConfig, FutureOr<AiConfig>>
     with $FutureModifier<AiConfig>, $FutureProvider<AiConfig> {
   /// 获取 AI 配置
-  const AiConfigProvider._()
+  AiConfigProvider._()
     : super(
         from: null,
         argument: null,
@@ -143,7 +143,7 @@ String _$aiConfigHash() => r'd995c18765bdcfd24a5d23105fd893ae53468374';
 /// 获取 AI 配置列表
 
 @ProviderFor(aiConfigList)
-const aiConfigListProvider = AiConfigListProvider._();
+final aiConfigListProvider = AiConfigListProvider._();
 
 /// 获取 AI 配置列表
 
@@ -156,7 +156,7 @@ final class AiConfigListProvider
         >
     with $FutureModifier<List<AiConfig>>, $FutureProvider<List<AiConfig>> {
   /// 获取 AI 配置列表
-  const AiConfigListProvider._()
+  AiConfigListProvider._()
     : super(
         from: null,
         argument: null,

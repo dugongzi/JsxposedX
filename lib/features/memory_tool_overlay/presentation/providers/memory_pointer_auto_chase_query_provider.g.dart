@@ -10,7 +10,7 @@ part of 'memory_pointer_auto_chase_query_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(memoryPointerAutoChaseQueryRepository)
-const memoryPointerAutoChaseQueryRepositoryProvider =
+final memoryPointerAutoChaseQueryRepositoryProvider =
     MemoryPointerAutoChaseQueryRepositoryProvider._();
 
 final class MemoryPointerAutoChaseQueryRepositoryProvider
@@ -21,7 +21,7 @@ final class MemoryPointerAutoChaseQueryRepositoryProvider
           MemoryPointerAutoChaseQueryRepository
         >
     with $Provider<MemoryPointerAutoChaseQueryRepository> {
-  const MemoryPointerAutoChaseQueryRepositoryProvider._()
+  MemoryPointerAutoChaseQueryRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -61,7 +61,7 @@ String _$memoryPointerAutoChaseQueryRepositoryHash() =>
     r'4e50217989134f578986b671986e5eb05eaeec6b';
 
 @ProviderFor(getPointerAutoChaseState)
-const getPointerAutoChaseStateProvider = GetPointerAutoChaseStateProvider._();
+final getPointerAutoChaseStateProvider = GetPointerAutoChaseStateProvider._();
 
 final class GetPointerAutoChaseStateProvider
     extends
@@ -73,7 +73,7 @@ final class GetPointerAutoChaseStateProvider
     with
         $FutureModifier<PointerAutoChaseState>,
         $FutureProvider<PointerAutoChaseState> {
-  const GetPointerAutoChaseStateProvider._()
+  GetPointerAutoChaseStateProvider._()
     : super(
         from: null,
         argument: null,
@@ -103,7 +103,7 @@ String _$getPointerAutoChaseStateHash() =>
     r'fc68a401fc599326208fe278ea8a607a03b22963';
 
 @ProviderFor(getPointerAutoChaseLayerResults)
-const getPointerAutoChaseLayerResultsProvider =
+final getPointerAutoChaseLayerResultsProvider =
     GetPointerAutoChaseLayerResultsFamily._();
 
 final class GetPointerAutoChaseLayerResultsProvider
@@ -116,7 +116,7 @@ final class GetPointerAutoChaseLayerResultsProvider
     with
         $FutureModifier<List<PointerScanResult>>,
         $FutureProvider<List<PointerScanResult>> {
-  const GetPointerAutoChaseLayerResultsProvider._({
+  GetPointerAutoChaseLayerResultsProvider._({
     required GetPointerAutoChaseLayerResultsFamily super.from,
     required ({int layerIndex, int offset, int limit}) super.argument,
   }) : super(
@@ -175,7 +175,7 @@ final class GetPointerAutoChaseLayerResultsFamily extends $Family
           FutureOr<List<PointerScanResult>>,
           ({int layerIndex, int offset, int limit})
         > {
-  const GetPointerAutoChaseLayerResultsFamily._()
+  GetPointerAutoChaseLayerResultsFamily._()
     : super(
         retry: null,
         name: r'getPointerAutoChaseLayerResultsProvider',

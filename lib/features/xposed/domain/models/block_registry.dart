@@ -1,5 +1,5 @@
 import 'package:JsxposedX/features/xposed/domain/models/block_node.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 参数输入类型
 enum ParamInputType { text, number, dropdown, bool, multiline }

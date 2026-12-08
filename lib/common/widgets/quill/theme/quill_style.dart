@@ -1,5 +1,5 @@
-﻿import 'package:JsxposedX/core/themes/app_fonts.dart';
-import 'package:flutter/material.dart';
+import 'package:JsxposedX/core/themes/app_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 quill.DefaultStyles buildCustomStyles(

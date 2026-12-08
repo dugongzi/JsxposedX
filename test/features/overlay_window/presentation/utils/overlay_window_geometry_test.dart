@@ -1,4 +1,3 @@
-import 'dart:ui';
 
 import 'package:JsxposedX/features/overlay_window/domain/models/overlay_viewport_metrics.dart';
 import 'package:JsxposedX/features/overlay_window/presentation/utils/overlay_window_geometry.dart';

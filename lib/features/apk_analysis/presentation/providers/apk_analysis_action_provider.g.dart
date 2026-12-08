@@ -10,7 +10,7 @@ part of 'apk_analysis_action_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(apkAnalysisActionDatasource)
-const apkAnalysisActionDatasourceProvider =
+final apkAnalysisActionDatasourceProvider =
     ApkAnalysisActionDatasourceProvider._();
 
 final class ApkAnalysisActionDatasourceProvider
@@ -21,7 +21,7 @@ final class ApkAnalysisActionDatasourceProvider
           ApkAnalysisActionDatasource
         >
     with $Provider<ApkAnalysisActionDatasource> {
-  const ApkAnalysisActionDatasourceProvider._()
+  ApkAnalysisActionDatasourceProvider._()
     : super(
         from: null,
         argument: null,
@@ -59,7 +59,7 @@ String _$apkAnalysisActionDatasourceHash() =>
     r'b3ab31fb2b32f709799175e1860b980be87ac8d2';
 
 @ProviderFor(apkAnalysisActionRepository)
-const apkAnalysisActionRepositoryProvider =
+final apkAnalysisActionRepositoryProvider =
     ApkAnalysisActionRepositoryProvider._();
 
 final class ApkAnalysisActionRepositoryProvider
@@ -70,7 +70,7 @@ final class ApkAnalysisActionRepositoryProvider
           ApkAnalysisActionRepository
         >
     with $Provider<ApkAnalysisActionRepository> {
-  const ApkAnalysisActionRepositoryProvider._()
+  ApkAnalysisActionRepositoryProvider._()
     : super(
         from: null,
         argument: null,
@@ -108,12 +108,12 @@ String _$apkAnalysisActionRepositoryHash() =>
     r'c7cf6b5b0b337eaa17f91ecde5d70a248de3a66a';
 
 @ProviderFor(openApkSession)
-const openApkSessionProvider = OpenApkSessionFamily._();
+final openApkSessionProvider = OpenApkSessionFamily._();
 
 final class OpenApkSessionProvider
     extends $FunctionalProvider<AsyncValue<String>, String, FutureOr<String>>
     with $FutureModifier<String>, $FutureProvider<String> {
-  const OpenApkSessionProvider._({
+  OpenApkSessionProvider._({
     required OpenApkSessionFamily super.from,
     required String super.argument,
   }) : super(
@@ -160,7 +160,7 @@ String _$openApkSessionHash() => r'8f05be6f85a32245070c46023fb934a40cfba607';
 
 final class OpenApkSessionFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<String>, String> {
-  const OpenApkSessionFamily._()
+  OpenApkSessionFamily._()
     : super(
         retry: null,
         name: r'openApkSessionProvider',
@@ -177,12 +177,12 @@ final class OpenApkSessionFamily extends $Family
 }
 
 @ProviderFor(closeApkSession)
-const closeApkSessionProvider = CloseApkSessionFamily._();
+final closeApkSessionProvider = CloseApkSessionFamily._();
 
 final class CloseApkSessionProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  const CloseApkSessionProvider._({
+  CloseApkSessionProvider._({
     required CloseApkSessionFamily super.from,
     required String super.argument,
   }) : super(
@@ -229,7 +229,7 @@ String _$closeApkSessionHash() => r'718cd7417fc43bb38b27861440572f432672eae2';
 
 final class CloseApkSessionFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, String> {
-  const CloseApkSessionFamily._()
+  CloseApkSessionFamily._()
     : super(
         retry: null,
         name: r'closeApkSessionProvider',

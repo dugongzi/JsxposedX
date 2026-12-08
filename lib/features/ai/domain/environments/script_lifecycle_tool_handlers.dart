@@ -1151,7 +1151,7 @@ class ReadScriptHandler extends ScriptLifecycleToolHandler {
     );
     if (_findScriptPath(scripts, fileName) == null) {
       throw ArgumentError(
-        '${_isZh ? "脚本 $fileName 不存在" : "Script $fileName not found"}',
+        _isZh ? "脚本 $fileName 不存在" : "Script $fileName not found",
       );
     }
 
@@ -1209,7 +1209,7 @@ class DeleteScriptHandler extends ScriptLifecycleToolHandler {
     );
     if (_findScriptPath(scripts, fileName) == null) {
       throw ArgumentError(
-        '${_isZh ? "脚本 $fileName 不存在" : "Script $fileName not found"}',
+        _isZh ? "脚本 $fileName 不存在" : "Script $fileName not found",
       );
     }
 

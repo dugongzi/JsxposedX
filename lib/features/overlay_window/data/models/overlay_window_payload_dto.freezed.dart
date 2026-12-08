@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_window_payload_dto.dart';
@@ -9,6 +9,7 @@ part of 'overlay_window_payload_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $OverlayWindowPayloadDtoCopyWith<OverlayWindowPayloadDto> get copyWith => _$Over
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowPayloadDto&&(identical(other.sceneId, sceneId) || other.sceneId == sceneId)&&(identical(other.displayMode, displayMode) || other.displayMode == displayMode)&&(identical(other.localeLanguageCode, localeLanguageCode) || other.localeLanguageCode == localeLanguageCode)&&(identical(other.localeCountryCode, localeCountryCode) || other.localeCountryCode == localeCountryCode)&&(identical(other.isDarkTheme, isDarkTheme) || other.isDarkTheme == isDarkTheme)&&(identical(other.primaryColorValue, primaryColorValue) || other.primaryColorValue == primaryColorValue));
+  final _this = this as OverlayWindowPayloadDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowPayloadDto&&(identical(other.sceneId, _this.sceneId) || other.sceneId == _this.sceneId)&&(identical(other.displayMode, _this.displayMode) || other.displayMode == _this.displayMode)&&(identical(other.localeLanguageCode, _this.localeLanguageCode) || other.localeLanguageCode == _this.localeLanguageCode)&&(identical(other.localeCountryCode, _this.localeCountryCode) || other.localeCountryCode == _this.localeCountryCode)&&(identical(other.isDarkTheme, _this.isDarkTheme) || other.isDarkTheme == _this.isDarkTheme)&&(identical(other.primaryColorValue, _this.primaryColorValue) || other.primaryColorValue == _this.primaryColorValue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sceneId,displayMode,localeLanguageCode,localeCountryCode,isDarkTheme,primaryColorValue);
+int get hashCode {
+  final _this = this as OverlayWindowPayloadDto;
+  return Object.hash(runtimeType,_this.sceneId,_this.displayMode,_this.localeLanguageCode,_this.localeCountryCode,_this.isDarkTheme,_this.primaryColorValue);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowPayloadDto(sceneId: $sceneId, displayMode: $displayMode, localeLanguageCode: $localeLanguageCode, localeCountryCode: $localeCountryCode, isDarkTheme: $isDarkTheme, primaryColorValue: $primaryColorValue)';
+  final _this = this as OverlayWindowPayloadDto;
+  return 'OverlayWindowPayloadDto(sceneId: ${_this.sceneId}, displayMode: ${_this.displayMode}, localeLanguageCode: ${_this.localeLanguageCode}, localeCountryCode: ${_this.localeCountryCode}, isDarkTheme: ${_this.isDarkTheme}, primaryColorValue: ${_this.primaryColorValue})';
 }
 
 
@@ -66,7 +72,7 @@ class _$OverlayWindowPayloadDtoCopyWithImpl<$Res>
 /// Create a copy of OverlayWindowPayloadDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sceneId = null,Object? displayMode = null,Object? localeLanguageCode = null,Object? localeCountryCode = null,Object? isDarkTheme = null,Object? primaryColorValue = null,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayWindowPayloadDto(
 sceneId: null == sceneId ? _self.sceneId : sceneId // ignore: cast_nullable_to_non_nullable
 as int,displayMode: null == displayMode ? _self.displayMode : displayMode // ignore: cast_nullable_to_non_nullable
 as OverlayWindowDisplayMode,localeLanguageCode: null == localeLanguageCode ? _self.localeLanguageCode : localeLanguageCode // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowPayloadDto&&(identical(other.sceneId, sceneId) || other.sceneId == sceneId)&&(identical(other.displayMode, displayMode) || other.displayMode == displayMode)&&(identical(other.localeLanguageCode, localeLanguageCode) || other.localeLanguageCode == localeLanguageCode)&&(identical(other.localeCountryCode, localeCountryCode) || other.localeCountryCode == localeCountryCode)&&(identical(other.isDarkTheme, isDarkTheme) || other.isDarkTheme == isDarkTheme)&&(identical(other.primaryColorValue, primaryColorValue) || other.primaryColorValue == primaryColorValue));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowPayloadDto&&(identical(other.sceneId, sceneId) || other.sceneId == sceneId)&&(identical(other.displayMode, displayMode) || other.displayMode == displayMode)&&(identical(other.localeLanguageCode, localeLanguageCode) || other.localeLanguageCode == localeLanguageCode)&&(identical(other.localeCountryCode, localeCountryCode) || other.localeCountryCode == localeCountryCode)&&(identical(other.isDarkTheme, isDarkTheme) || other.isDarkTheme == isDarkTheme)&&(identical(other.primaryColorValue, primaryColorValue) || other.primaryColorValue == primaryColorValue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sceneId,displayMode,localeLanguageCode,localeCountryCode,isDarkTheme,primaryColorValue);
+int get hashCode {
+    return Object.hash(runtimeType,sceneId,displayMode,localeLanguageCode,localeCountryCode,isDarkTheme,primaryColorValue);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowPayloadDto(sceneId: $sceneId, displayMode: $displayMode, localeLanguageCode: $localeLanguageCode, localeCountryCode: $localeCountryCode, isDarkTheme: $isDarkTheme, primaryColorValue: $primaryColorValue)';
+    return 'OverlayWindowPayloadDto(sceneId: $sceneId, displayMode: $displayMode, localeLanguageCode: $localeLanguageCode, localeCountryCode: $localeCountryCode, isDarkTheme: $isDarkTheme, primaryColorValue: $primaryColorValue)';
 }
 
 

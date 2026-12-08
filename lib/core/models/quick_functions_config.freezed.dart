@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quick_functions_config.dart';
@@ -9,6 +9,7 @@ part of 'quick_functions_config.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $QuickFunctionsConfigCopyWith<QuickFunctionsConfig> get copyWith => _$QuickFunct
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfig&&const DeepCollectionEquality().equals(other.items, items));
+  final _this = this as QuickFunctionsConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfig&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items));
+int get hashCode {
+  final _this = this as QuickFunctionsConfig;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items));
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfig(items: $items)';
+  final _this = this as QuickFunctionsConfig;
+  return 'QuickFunctionsConfig(items: ${_this.items})';
 }
 
 
@@ -63,7 +69,7 @@ class _$QuickFunctionsConfigCopyWithImpl<$Res>
 /// Create a copy of QuickFunctionsConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuickFunctionsConfig(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<QuickFunctionsConfigItem>,
   ));
@@ -206,7 +212,7 @@ return $default(_that.items);case _:
 
 
 class _QuickFunctionsConfig extends QuickFunctionsConfig {
-  const _QuickFunctionsConfig({required final  List<QuickFunctionsConfigItem> items}): _items = items,super._();
+  const _QuickFunctionsConfig({required  List<QuickFunctionsConfigItem> items}): _items = items,super._();
   
 
  final  List<QuickFunctionsConfigItem> _items;
@@ -227,16 +233,18 @@ _$QuickFunctionsConfigCopyWith<_QuickFunctionsConfig> get copyWith => __$QuickFu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfig&&const DeepCollectionEquality().equals(other._items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfig&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items));
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfig(items: $items)';
+    return 'QuickFunctionsConfig(items: $items)';
 }
 
 
@@ -288,16 +296,21 @@ $QuickFunctionsConfigItemCopyWith<QuickFunctionsConfigItem> get copyWith => _$Qu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigItem&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
+  final _this = this as QuickFunctionsConfigItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuickFunctionsConfigItem&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,status);
+int get hashCode {
+  final _this = this as QuickFunctionsConfigItem;
+  return Object.hash(runtimeType,_this.name,_this.status);
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigItem(name: $name, status: $status)';
+  final _this = this as QuickFunctionsConfigItem;
+  return 'QuickFunctionsConfigItem(name: ${_this.name}, status: ${_this.status})';
 }
 
 
@@ -326,7 +339,7 @@ class _$QuickFunctionsConfigItemCopyWithImpl<$Res>
 /// Create a copy of QuickFunctionsConfigItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuickFunctionsConfigItem(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -486,16 +499,18 @@ _$QuickFunctionsConfigItemCopyWith<_QuickFunctionsConfigItem> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigItem&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuickFunctionsConfigItem&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,status);
+int get hashCode {
+    return Object.hash(runtimeType,name,status);
+}
 
 @override
 String toString() {
-  return 'QuickFunctionsConfigItem(name: $name, status: $status)';
+    return 'QuickFunctionsConfigItem(name: $name, status: $status)';
 }
 
 

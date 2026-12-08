@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_viewport_metrics_dto.dart';
@@ -9,6 +9,7 @@ part of 'overlay_viewport_metrics_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $OverlayViewportMetricsDtoCopyWith<OverlayViewportMetricsDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayViewportMetricsDto&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safeLeft, safeLeft) || other.safeLeft == safeLeft)&&(identical(other.safeTop, safeTop) || other.safeTop == safeTop)&&(identical(other.safeRight, safeRight) || other.safeRight == safeRight)&&(identical(other.safeBottom, safeBottom) || other.safeBottom == safeBottom));
+  final _this = this as OverlayViewportMetricsDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayViewportMetricsDto&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.safeLeft, _this.safeLeft) || other.safeLeft == _this.safeLeft)&&(identical(other.safeTop, _this.safeTop) || other.safeTop == _this.safeTop)&&(identical(other.safeRight, _this.safeRight) || other.safeRight == _this.safeRight)&&(identical(other.safeBottom, _this.safeBottom) || other.safeBottom == _this.safeBottom));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,width,height,safeLeft,safeTop,safeRight,safeBottom);
+int get hashCode {
+  final _this = this as OverlayViewportMetricsDto;
+  return Object.hash(runtimeType,_this.width,_this.height,_this.safeLeft,_this.safeTop,_this.safeRight,_this.safeBottom);
+}
 
 @override
 String toString() {
-  return 'OverlayViewportMetricsDto(width: $width, height: $height, safeLeft: $safeLeft, safeTop: $safeTop, safeRight: $safeRight, safeBottom: $safeBottom)';
+  final _this = this as OverlayViewportMetricsDto;
+  return 'OverlayViewportMetricsDto(width: ${_this.width}, height: ${_this.height}, safeLeft: ${_this.safeLeft}, safeTop: ${_this.safeTop}, safeRight: ${_this.safeRight}, safeBottom: ${_this.safeBottom})';
 }
 
 
@@ -66,7 +72,7 @@ class _$OverlayViewportMetricsDtoCopyWithImpl<$Res>
 /// Create a copy of OverlayViewportMetricsDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? width = null,Object? height = null,Object? safeLeft = null,Object? safeTop = null,Object? safeRight = null,Object? safeBottom = null,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayViewportMetricsDto(
 width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
 as double,safeLeft: null == safeLeft ? _self.safeLeft : safeLeft // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayViewportMetricsDto&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safeLeft, safeLeft) || other.safeLeft == safeLeft)&&(identical(other.safeTop, safeTop) || other.safeTop == safeTop)&&(identical(other.safeRight, safeRight) || other.safeRight == safeRight)&&(identical(other.safeBottom, safeBottom) || other.safeBottom == safeBottom));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayViewportMetricsDto&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.safeLeft, safeLeft) || other.safeLeft == safeLeft)&&(identical(other.safeTop, safeTop) || other.safeTop == safeTop)&&(identical(other.safeRight, safeRight) || other.safeRight == safeRight)&&(identical(other.safeBottom, safeBottom) || other.safeBottom == safeBottom));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,width,height,safeLeft,safeTop,safeRight,safeBottom);
+int get hashCode {
+    return Object.hash(runtimeType,width,height,safeLeft,safeTop,safeRight,safeBottom);
+}
 
 @override
 String toString() {
-  return 'OverlayViewportMetricsDto(width: $width, height: $height, safeLeft: $safeLeft, safeTop: $safeTop, safeRight: $safeRight, safeBottom: $safeBottom)';
+    return 'OverlayViewportMetricsDto(width: $width, height: $height, safeLeft: $safeLeft, safeTop: $safeTop, safeRight: $safeRight, safeBottom: $safeBottom)';
 }
 
 

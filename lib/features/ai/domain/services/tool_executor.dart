@@ -64,15 +64,11 @@ class ToolExecutor implements AiChatToolExecutorContract {
         sw.stop();
         return _error(call, AiToolErrorCode.eParam, _truncateMsg(e.toString()),
             durationMs: sw.elapsedMilliseconds, retryCount: retryCount);
-      } on RangeError catch (e) {
-        sw.stop();
-        return _error(call, AiToolErrorCode.eParam, _truncateMsg(e.toString()),
-            durationMs: sw.elapsedMilliseconds, retryCount: retryCount);
       } on FormatException catch (e) {
         sw.stop();
         return _error(call, AiToolErrorCode.eParam, _truncateMsg(e.toString()),
             durationMs: sw.elapsedMilliseconds, retryCount: retryCount);
-      } catch (e, st) {
+      } catch (e) {
         // 非超时/非参数异常：判断是否可重试
         final isNativeError =
             _isNativeError(e); // E_NATIVE = native 层原始异常
@@ -99,7 +95,7 @@ class ToolExecutor implements AiChatToolExecutorContract {
     sw.stop();
 
     // ---- 成功：24K 截断检查 ----
-    if (content!.length > _maxOutputChars) {
+    if (content.length > _maxOutputChars) {
       final totalSize = content.length;
       final truncated = content.substring(0, _maxOutputChars);
       final pct = ((totalSize - _maxOutputChars) / totalSize * 100).round();

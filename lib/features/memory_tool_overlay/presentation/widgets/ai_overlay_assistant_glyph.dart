@@ -1,6 +1,6 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/themes/ai_activation_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AiOverlayAssistantGlyph extends StatelessWidget {
   const AiOverlayAssistantGlyph({

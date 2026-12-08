@@ -314,9 +314,9 @@ class AndroidDesktopBridgeServer {
   /// 项目即手机端以包名命名的脚本目录，脚本本体与启停状态都由手机端维护
   Future<Map<String, dynamic>> _listProjects() async {
     final projects = await _projectNative.getProjects();
-    print('📦 Projects count: ${projects.length}');
+    debugPrint('📦 Projects count: ${projects.length}');
     for (final project in projects) {
-      print('📱 ${project.name}: icon=${project.icon?.length ?? 0} bytes');
+      debugPrint('📱 ${project.name}: icon=${project.icon?.length ?? 0} bytes');
     }
     return {
       'projects': [

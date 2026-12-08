@@ -2,7 +2,7 @@ import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/utils/block_l10n.dart';
 import 'package:JsxposedX/features/xposed/domain/models/block_node.dart';
 import 'package:JsxposedX/features/xposed/domain/models/block_registry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 积木面板上下文，用于推荐相关积木

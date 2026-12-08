@@ -19,7 +19,7 @@ import 'package:JsxposedX/features/xposed/presentation/widgets/editor_tab_button
 import 'package:JsxposedX/features/xposed/presentation/widgets/logcat_panel_view.dart';
 import 'package:JsxposedX/generated/app.g.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -180,6 +180,7 @@ class FridaEditorPage extends HookConsumerWidget {
             tooltip: context.l10n.saveScript,
             onPressed: () async {
               await _saveScript(ref, controller.text);
+              if (!context.mounted) return;
               ToastMessage.show(context.l10n.scriptSaved);
             },
           ),
@@ -192,6 +193,7 @@ class FridaEditorPage extends HookConsumerWidget {
                 fileName: scriptFileName,
                 bytes: utf8.encode(controller.text),
               );
+              if (!context.mounted) return;
               ToastMessage.show(context.l10n.scriptExported);
             },
           ),

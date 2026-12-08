@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overlay_window_status.dart';
@@ -9,6 +9,7 @@ part of 'overlay_window_status.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $OverlayWindowStatusCopyWith<OverlayWindowStatus> get copyWith => _$OverlayWindo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowStatus&&(identical(other.isSupported, isSupported) || other.isSupported == isSupported)&&(identical(other.hasPermission, hasPermission) || other.hasPermission == hasPermission)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+  final _this = this as OverlayWindowStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverlayWindowStatus&&(identical(other.isSupported, _this.isSupported) || other.isSupported == _this.isSupported)&&(identical(other.hasPermission, _this.hasPermission) || other.hasPermission == _this.hasPermission)&&(identical(other.isActive, _this.isActive) || other.isActive == _this.isActive));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSupported,hasPermission,isActive);
+int get hashCode {
+  final _this = this as OverlayWindowStatus;
+  return Object.hash(runtimeType,_this.isSupported,_this.hasPermission,_this.isActive);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowStatus(isSupported: $isSupported, hasPermission: $hasPermission, isActive: $isActive)';
+  final _this = this as OverlayWindowStatus;
+  return 'OverlayWindowStatus(isSupported: ${_this.isSupported}, hasPermission: ${_this.hasPermission}, isActive: ${_this.isActive})';
 }
 
 
@@ -63,7 +69,7 @@ class _$OverlayWindowStatusCopyWithImpl<$Res>
 /// Create a copy of OverlayWindowStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? isSupported = null,Object? hasPermission = null,Object? isActive = null,}) {
-  return _then(_self.copyWith(
+  return _then(OverlayWindowStatus(
 isSupported: null == isSupported ? _self.isSupported : isSupported // ignore: cast_nullable_to_non_nullable
 as bool,hasPermission: null == hasPermission ? _self.hasPermission : hasPermission // ignore: cast_nullable_to_non_nullable
 as bool,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ _$OverlayWindowStatusCopyWith<_OverlayWindowStatus> get copyWith => __$OverlayWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowStatus&&(identical(other.isSupported, isSupported) || other.isSupported == isSupported)&&(identical(other.hasPermission, hasPermission) || other.hasPermission == hasPermission)&&(identical(other.isActive, isActive) || other.isActive == isActive));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverlayWindowStatus&&(identical(other.isSupported, isSupported) || other.isSupported == isSupported)&&(identical(other.hasPermission, hasPermission) || other.hasPermission == hasPermission)&&(identical(other.isActive, isActive) || other.isActive == isActive));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSupported,hasPermission,isActive);
+int get hashCode {
+    return Object.hash(runtimeType,isSupported,hasPermission,isActive);
+}
 
 @override
 String toString() {
-  return 'OverlayWindowStatus(isSupported: $isSupported, hasPermission: $hasPermission, isActive: $isActive)';
+    return 'OverlayWindowStatus(isSupported: $isSupported, hasPermission: $hasPermission, isActive: $isActive)';
 }
 
 

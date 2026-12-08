@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'app_info.dart';
@@ -9,6 +9,7 @@ part of 'app_info.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AppInfoCopyWith<AppInfo> get copyWith => _$AppInfoCopyWithImpl<AppInfo>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInfo&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.versionCode, versionCode) || other.versionCode == versionCode)&&(identical(other.isSystemApp, isSystemApp) || other.isSystemApp == isSystemApp)&&const DeepCollectionEquality().equals(other.icon, icon));
+  final _this = this as AppInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppInfo&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.packageName, _this.packageName) || other.packageName == _this.packageName)&&(identical(other.versionName, _this.versionName) || other.versionName == _this.versionName)&&(identical(other.versionCode, _this.versionCode) || other.versionCode == _this.versionCode)&&(identical(other.isSystemApp, _this.isSystemApp) || other.isSystemApp == _this.isSystemApp)&&const DeepCollectionEquality().equals(other.icon, _this.icon));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,packageName,versionName,versionCode,isSystemApp,const DeepCollectionEquality().hash(icon));
+int get hashCode {
+  final _this = this as AppInfo;
+  return Object.hash(runtimeType,_this.name,_this.packageName,_this.versionName,_this.versionCode,_this.isSystemApp,const DeepCollectionEquality().hash(_this.icon));
+}
 
 @override
 String toString() {
-  return 'AppInfo(name: $name, packageName: $packageName, versionName: $versionName, versionCode: $versionCode, isSystemApp: $isSystemApp, icon: $icon)';
+  final _this = this as AppInfo;
+  return 'AppInfo(name: ${_this.name}, packageName: ${_this.packageName}, versionName: ${_this.versionName}, versionCode: ${_this.versionCode}, isSystemApp: ${_this.isSystemApp}, icon: ${_this.icon})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AppInfoCopyWithImpl<$Res>
 /// Create a copy of AppInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? packageName = null,Object? versionName = null,Object? versionCode = null,Object? isSystemApp = null,Object? icon = null,}) {
-  return _then(_self.copyWith(
+  return _then(AppInfo(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,packageName: null == packageName ? _self.packageName : packageName // ignore: cast_nullable_to_non_nullable
 as String,versionName: null == versionName ? _self.versionName : versionName // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ _$AppInfoCopyWith<_AppInfo> get copyWith => __$AppInfoCopyWithImpl<_AppInfo>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInfo&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.versionCode, versionCode) || other.versionCode == versionCode)&&(identical(other.isSystemApp, isSystemApp) || other.isSystemApp == isSystemApp)&&const DeepCollectionEquality().equals(other.icon, icon));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppInfo&&(identical(other.name, name) || other.name == name)&&(identical(other.packageName, packageName) || other.packageName == packageName)&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.versionCode, versionCode) || other.versionCode == versionCode)&&(identical(other.isSystemApp, isSystemApp) || other.isSystemApp == isSystemApp)&&const DeepCollectionEquality().equals(other.icon, icon));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,packageName,versionName,versionCode,isSystemApp,const DeepCollectionEquality().hash(icon));
+int get hashCode {
+    return Object.hash(runtimeType,name,packageName,versionName,versionCode,isSystemApp,const DeepCollectionEquality().hash(icon));
+}
 
 @override
 String toString() {
-  return 'AppInfo(name: $name, packageName: $packageName, versionName: $versionName, versionCode: $versionCode, isSystemApp: $isSystemApp, icon: $icon)';
+    return 'AppInfo(name: $name, packageName: $packageName, versionName: $versionName, versionCode: $versionCode, isSystemApp: $isSystemApp, icon: $icon)';
 }
 
 

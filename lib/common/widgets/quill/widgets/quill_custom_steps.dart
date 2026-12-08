@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 步骤指南渲染组件
@@ -42,7 +42,7 @@ class QuillCustomSteps extends quill.EmbedBuilder {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: primaryColor.withOpacity(0.3),
+                              color: primaryColor.withValues(alpha: 0.3),
                               blurRadius: 8,
                               spreadRadius: 2,
                             ),
@@ -74,7 +74,7 @@ class QuillCustomSteps extends quill.EmbedBuilder {
                           item['desc'] ?? '',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+                            color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -93,7 +93,7 @@ class QuillCustomSteps extends quill.EmbedBuilder {
                         gradient: LinearGradient(
                           colors: [
                             primaryColor,
-                            primaryColor.withOpacity(0.3),
+                            primaryColor.withValues(alpha: 0.3),
                           ],
                         ),
                       ),

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'update_dto.dart';
@@ -9,6 +9,7 @@ part of 'update_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $UpdateDtoCopyWith<UpdateDto> get copyWith => _$UpdateDtoCopyWithImpl<UpdateDto>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+  final _this = this as UpdateDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateDto&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.msg, _this.msg) || other.msg == _this.msg)&&(identical(other.check, _this.check) || other.check == _this.check));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+  final _this = this as UpdateDto;
+  return Object.hash(runtimeType,_this.code,_this.msg,_this.check);
+}
 
 @override
 String toString() {
-  return 'UpdateDto(code: $code, msg: $msg, check: $check)';
+  final _this = this as UpdateDto;
+  return 'UpdateDto(code: ${_this.code}, msg: ${_this.msg}, check: ${_this.check})';
 }
 
 
@@ -66,7 +72,7 @@ class _$UpdateDtoCopyWithImpl<$Res>
 /// Create a copy of UpdateDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? msg = null,Object? check = null,}) {
-  return _then(_self.copyWith(
+  return _then(UpdateDto(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as int,msg: null == msg ? _self.msg : msg // ignore: cast_nullable_to_non_nullable
 as UpdateMsgDto,check: null == check ? _self.check : check // ignore: cast_nullable_to_non_nullable
@@ -240,16 +246,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateDto&&(identical(other.code, code) || other.code == code)&&(identical(other.msg, msg) || other.msg == msg)&&(identical(other.check, check) || other.check == check));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,msg,check);
+int get hashCode {
+    return Object.hash(runtimeType,code,msg,check);
+}
 
 @override
 String toString() {
-  return 'UpdateDto(code: $code, msg: $msg, check: $check)';
+    return 'UpdateDto(code: $code, msg: $msg, check: $check)';
 }
 
 
@@ -315,16 +323,21 @@ $UpdateMsgDtoCopyWith<UpdateMsgDto> get copyWith => _$UpdateMsgDtoCopyWithImpl<U
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateMsgDto&&(identical(other.version, version) || other.version == version)&&(identical(other.url, url) || other.url == url)&&(identical(other.content, content) || other.content == content)&&(identical(other.mustUpdate, mustUpdate) || other.mustUpdate == mustUpdate));
+  final _this = this as UpdateMsgDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateMsgDto&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.mustUpdate, _this.mustUpdate) || other.mustUpdate == _this.mustUpdate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,url,content,mustUpdate);
+int get hashCode {
+  final _this = this as UpdateMsgDto;
+  return Object.hash(runtimeType,_this.version,_this.url,_this.content,_this.mustUpdate);
+}
 
 @override
 String toString() {
-  return 'UpdateMsgDto(version: $version, url: $url, content: $content, mustUpdate: $mustUpdate)';
+  final _this = this as UpdateMsgDto;
+  return 'UpdateMsgDto(version: ${_this.version}, url: ${_this.url}, content: ${_this.content}, mustUpdate: ${_this.mustUpdate})';
 }
 
 
@@ -353,7 +366,7 @@ class _$UpdateMsgDtoCopyWithImpl<$Res>
 /// Create a copy of UpdateMsgDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? url = null,Object? content = null,Object? mustUpdate = null,}) {
-  return _then(_self.copyWith(
+  return _then(UpdateMsgDto(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,content: null == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
@@ -520,16 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateMsgDto&&(identical(other.version, version) || other.version == version)&&(identical(other.url, url) || other.url == url)&&(identical(other.content, content) || other.content == content)&&(identical(other.mustUpdate, mustUpdate) || other.mustUpdate == mustUpdate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateMsgDto&&(identical(other.version, version) || other.version == version)&&(identical(other.url, url) || other.url == url)&&(identical(other.content, content) || other.content == content)&&(identical(other.mustUpdate, mustUpdate) || other.mustUpdate == mustUpdate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,url,content,mustUpdate);
+int get hashCode {
+    return Object.hash(runtimeType,version,url,content,mustUpdate);
+}
 
 @override
 String toString() {
-  return 'UpdateMsgDto(version: $version, url: $url, content: $content, mustUpdate: $mustUpdate)';
+    return 'UpdateMsgDto(version: $version, url: $url, content: $content, mustUpdate: $mustUpdate)';
 }
 
 

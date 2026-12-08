@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_quill/flutter_quill.dart' as quill;
 
 /// 引用卡片渲染组件
@@ -55,7 +55,7 @@ class QuillCustomQuote extends quill.EmbedBuilder {
         border: Border(
           left: BorderSide(color: primaryColor, width: 4),
         ),
-        color: primaryColor.withOpacity(0.05),
+        color: primaryColor.withValues(alpha: 0.05),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -105,8 +105,8 @@ class QuillCustomQuote extends quill.EmbedBuilder {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            primaryColor.withOpacity(0.1),
-            primaryColor.withOpacity(0.05),
+            primaryColor.withValues(alpha: 0.1),
+            primaryColor.withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -123,7 +123,7 @@ class QuillCustomQuote extends quill.EmbedBuilder {
               '"',
               style: TextStyle(
                 fontSize: 60,
-                color: primaryColor.withOpacity(0.2),
+                color: primaryColor.withValues(alpha: 0.2),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -175,7 +175,7 @@ class QuillCustomQuote extends quill.EmbedBuilder {
     return Container(
       decoration: BoxDecoration(
         border: Border(
-          left: BorderSide(color: primaryColor.withOpacity(0.5), width: 2),
+          left: BorderSide(color: primaryColor.withValues(alpha: 0.5), width: 2),
         ),
       ),
       padding: const EdgeInsets.only(left: 16),
@@ -185,7 +185,7 @@ class QuillCustomQuote extends quill.EmbedBuilder {
           Text(
             content,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-              color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.8),
+              color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.8),
             ),
           ),
           if (author.isNotEmpty) ...[
@@ -193,7 +193,7 @@ class QuillCustomQuote extends quill.EmbedBuilder {
             Text(
               '— $author',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: primaryColor.withOpacity(0.7),
+                color: primaryColor.withValues(alpha: 0.7),
               ),
             ),
           ],

@@ -136,6 +136,9 @@ Future<File?> exportMemoryToolItemsToLocal({
       }
     }
 
+    if (!context.mounted) {
+      return exportFile;
+    }
     if (exportFile == null) {
       throw lastError ??
           (context.isZh ? '没有可用的导出目录' : 'No writable export directory');
@@ -149,6 +152,9 @@ Future<File?> exportMemoryToolItemsToLocal({
     );
     return exportFile;
   } catch (_) {
+    if (!context.mounted) {
+      return null;
+    }
     ref.read(overlayWindowHostRuntimeProvider.notifier).showToast(
       context.isZh ? '导出失败' : 'Export failed',
       durationMs: 1800,

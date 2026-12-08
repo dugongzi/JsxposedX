@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ai_config.dart';
@@ -9,6 +9,7 @@ part of 'ai_config.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AiConfigCopyWith<AiConfig> get copyWith => _$AiConfigCopyWithImpl<AiConfig>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConfig&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.apiKey, apiKey) || other.apiKey == apiKey)&&(identical(other.apiUrl, apiUrl) || other.apiUrl == apiUrl)&&(identical(other.moduleName, moduleName) || other.moduleName == moduleName)&&(identical(other.maxToken, maxToken) || other.maxToken == maxToken)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.memoryRounds, memoryRounds) || other.memoryRounds == memoryRounds)&&(identical(other.apiType, apiType) || other.apiType == apiType));
+  final _this = this as AiConfig;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiConfig&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.apiKey, _this.apiKey) || other.apiKey == _this.apiKey)&&(identical(other.apiUrl, _this.apiUrl) || other.apiUrl == _this.apiUrl)&&(identical(other.moduleName, _this.moduleName) || other.moduleName == _this.moduleName)&&(identical(other.maxToken, _this.maxToken) || other.maxToken == _this.maxToken)&&(identical(other.temperature, _this.temperature) || other.temperature == _this.temperature)&&(identical(other.memoryRounds, _this.memoryRounds) || other.memoryRounds == _this.memoryRounds)&&(identical(other.apiType, _this.apiType) || other.apiType == _this.apiType));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,apiKey,apiUrl,moduleName,maxToken,temperature,memoryRounds,apiType);
+int get hashCode {
+  final _this = this as AiConfig;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.apiKey,_this.apiUrl,_this.moduleName,_this.maxToken,_this.temperature,_this.memoryRounds,_this.apiType);
+}
 
 @override
 String toString() {
-  return 'AiConfig(id: $id, name: $name, apiKey: $apiKey, apiUrl: $apiUrl, moduleName: $moduleName, maxToken: $maxToken, temperature: $temperature, memoryRounds: $memoryRounds, apiType: $apiType)';
+  final _this = this as AiConfig;
+  return 'AiConfig(id: ${_this.id}, name: ${_this.name}, apiKey: ${_this.apiKey}, apiUrl: ${_this.apiUrl}, moduleName: ${_this.moduleName}, maxToken: ${_this.maxToken}, temperature: ${_this.temperature}, memoryRounds: ${_this.memoryRounds}, apiType: ${_this.apiType})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AiConfigCopyWithImpl<$Res>
 /// Create a copy of AiConfig
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? apiKey = null,Object? apiUrl = null,Object? moduleName = null,Object? maxToken = null,Object? temperature = null,Object? memoryRounds = null,Object? apiType = null,}) {
-  return _then(_self.copyWith(
+  return _then(AiConfig(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,apiKey: null == apiKey ? _self.apiKey : apiKey // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ _$AiConfigCopyWith<_AiConfig> get copyWith => __$AiConfigCopyWithImpl<_AiConfig>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConfig&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.apiKey, apiKey) || other.apiKey == apiKey)&&(identical(other.apiUrl, apiUrl) || other.apiUrl == apiUrl)&&(identical(other.moduleName, moduleName) || other.moduleName == moduleName)&&(identical(other.maxToken, maxToken) || other.maxToken == maxToken)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.memoryRounds, memoryRounds) || other.memoryRounds == memoryRounds)&&(identical(other.apiType, apiType) || other.apiType == apiType));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiConfig&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.apiKey, apiKey) || other.apiKey == apiKey)&&(identical(other.apiUrl, apiUrl) || other.apiUrl == apiUrl)&&(identical(other.moduleName, moduleName) || other.moduleName == moduleName)&&(identical(other.maxToken, maxToken) || other.maxToken == maxToken)&&(identical(other.temperature, temperature) || other.temperature == temperature)&&(identical(other.memoryRounds, memoryRounds) || other.memoryRounds == memoryRounds)&&(identical(other.apiType, apiType) || other.apiType == apiType));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,apiKey,apiUrl,moduleName,maxToken,temperature,memoryRounds,apiType);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,apiKey,apiUrl,moduleName,maxToken,temperature,memoryRounds,apiType);
+}
 
 @override
 String toString() {
-  return 'AiConfig(id: $id, name: $name, apiKey: $apiKey, apiUrl: $apiUrl, moduleName: $moduleName, maxToken: $maxToken, temperature: $temperature, memoryRounds: $memoryRounds, apiType: $apiType)';
+    return 'AiConfig(id: $id, name: $name, apiKey: $apiKey, apiUrl: $apiUrl, moduleName: $moduleName, maxToken: $maxToken, temperature: $temperature, memoryRounds: $memoryRounds, apiType: $apiType)';
 }
 
 

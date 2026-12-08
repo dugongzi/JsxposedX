@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:JsxposedX/features/overlay_window/data/datasources/overlay_window_action_datasource.dart';
 import 'package:JsxposedX/features/overlay_window/data/repositories/overlay_window_action_repository_impl.dart';
 import 'package:JsxposedX/features/overlay_window/domain/models/overlay_host_layout.dart';
@@ -14,7 +12,7 @@ import 'package:JsxposedX/features/overlay_window/presentation/providers/overlay
 import 'package:JsxposedX/features/overlay_window/presentation/utils/overlay_window_geometry.dart';
 import 'package:JsxposedX/core/providers/locale_provider.dart';
 import 'package:JsxposedX/core/providers/theme_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'overlay_window_action_provider.g.dart';
@@ -66,6 +64,7 @@ class OverlayWindowAction extends _$OverlayWindowAction {
         }
       }
 
+      if (!context.mounted) return currentStatus;
       final resolvedPresentation = OverlayWindowPresentation(
         width: presentation.width,
         height: presentation.height,
@@ -309,7 +308,7 @@ class OverlayWindowAction extends _$OverlayWindowAction {
       localeLanguageCode: locale.languageCode,
       localeCountryCode: locale.countryCode ?? '',
       isDarkTheme: theme.brightness == Brightness.dark,
-      primaryColorValue: theme.colorScheme.primary.value,
+      primaryColorValue: theme.colorScheme.primary.toARGB32(),
     );
   }
 

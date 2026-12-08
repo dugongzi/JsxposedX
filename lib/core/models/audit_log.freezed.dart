@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'audit_log.dart';
@@ -9,6 +9,7 @@ part of 'audit_log.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AuditLogCopyWith<AuditLog> get copyWith => _$AuditLogCopyWithImpl<AuditLog>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuditLog&&(identical(other.algorithm, algorithm) || other.algorithm == algorithm)&&(identical(other.operation, operation) || other.operation == operation)&&(identical(other.key, key) || other.key == key)&&(identical(other.keyBase64, keyBase64) || other.keyBase64 == keyBase64)&&(identical(other.keyPlaintext, keyPlaintext) || other.keyPlaintext == keyPlaintext)&&(identical(other.iv, iv) || other.iv == iv)&&(identical(other.ivBase64, ivBase64) || other.ivBase64 == ivBase64)&&(identical(other.ivPlaintext, ivPlaintext) || other.ivPlaintext == ivPlaintext)&&(identical(other.input, input) || other.input == input)&&(identical(other.inputBase64, inputBase64) || other.inputBase64 == inputBase64)&&(identical(other.output, output) || other.output == output)&&(identical(other.outputBase64, outputBase64) || other.outputBase64 == outputBase64)&&(identical(other.inputHex, inputHex) || other.inputHex == inputHex)&&(identical(other.outputHex, outputHex) || other.outputHex == outputHex)&&const DeepCollectionEquality().equals(other.stackTrace, stackTrace)&&(identical(other.fingerprint, fingerprint) || other.fingerprint == fingerprint)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
+  final _this = this as AuditLog;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuditLog&&(identical(other.algorithm, _this.algorithm) || other.algorithm == _this.algorithm)&&(identical(other.operation, _this.operation) || other.operation == _this.operation)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.keyBase64, _this.keyBase64) || other.keyBase64 == _this.keyBase64)&&(identical(other.keyPlaintext, _this.keyPlaintext) || other.keyPlaintext == _this.keyPlaintext)&&(identical(other.iv, _this.iv) || other.iv == _this.iv)&&(identical(other.ivBase64, _this.ivBase64) || other.ivBase64 == _this.ivBase64)&&(identical(other.ivPlaintext, _this.ivPlaintext) || other.ivPlaintext == _this.ivPlaintext)&&(identical(other.input, _this.input) || other.input == _this.input)&&(identical(other.inputBase64, _this.inputBase64) || other.inputBase64 == _this.inputBase64)&&(identical(other.output, _this.output) || other.output == _this.output)&&(identical(other.outputBase64, _this.outputBase64) || other.outputBase64 == _this.outputBase64)&&(identical(other.inputHex, _this.inputHex) || other.inputHex == _this.inputHex)&&(identical(other.outputHex, _this.outputHex) || other.outputHex == _this.outputHex)&&const DeepCollectionEquality().equals(other.stackTrace, _this.stackTrace)&&(identical(other.fingerprint, _this.fingerprint) || other.fingerprint == _this.fingerprint)&&(identical(other.timestamp, _this.timestamp) || other.timestamp == _this.timestamp));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,algorithm,operation,key,keyBase64,keyPlaintext,iv,ivBase64,ivPlaintext,input,inputBase64,output,outputBase64,inputHex,outputHex,const DeepCollectionEquality().hash(stackTrace),fingerprint,timestamp);
+int get hashCode {
+  final _this = this as AuditLog;
+  return Object.hash(runtimeType,_this.algorithm,_this.operation,_this.key,_this.keyBase64,_this.keyPlaintext,_this.iv,_this.ivBase64,_this.ivPlaintext,_this.input,_this.inputBase64,_this.output,_this.outputBase64,_this.inputHex,_this.outputHex,const DeepCollectionEquality().hash(_this.stackTrace),_this.fingerprint,_this.timestamp);
+}
 
 @override
 String toString() {
-  return 'AuditLog(algorithm: $algorithm, operation: $operation, key: $key, keyBase64: $keyBase64, keyPlaintext: $keyPlaintext, iv: $iv, ivBase64: $ivBase64, ivPlaintext: $ivPlaintext, input: $input, inputBase64: $inputBase64, output: $output, outputBase64: $outputBase64, inputHex: $inputHex, outputHex: $outputHex, stackTrace: $stackTrace, fingerprint: $fingerprint, timestamp: $timestamp)';
+  final _this = this as AuditLog;
+  return 'AuditLog(algorithm: ${_this.algorithm}, operation: ${_this.operation}, key: ${_this.key}, keyBase64: ${_this.keyBase64}, keyPlaintext: ${_this.keyPlaintext}, iv: ${_this.iv}, ivBase64: ${_this.ivBase64}, ivPlaintext: ${_this.ivPlaintext}, input: ${_this.input}, inputBase64: ${_this.inputBase64}, output: ${_this.output}, outputBase64: ${_this.outputBase64}, inputHex: ${_this.inputHex}, outputHex: ${_this.outputHex}, stackTrace: ${_this.stackTrace}, fingerprint: ${_this.fingerprint}, timestamp: ${_this.timestamp})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AuditLogCopyWithImpl<$Res>
 /// Create a copy of AuditLog
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? algorithm = null,Object? operation = null,Object? key = null,Object? keyBase64 = null,Object? keyPlaintext = null,Object? iv = freezed,Object? ivBase64 = freezed,Object? ivPlaintext = freezed,Object? input = null,Object? inputBase64 = null,Object? output = null,Object? outputBase64 = null,Object? inputHex = null,Object? outputHex = null,Object? stackTrace = null,Object? fingerprint = null,Object? timestamp = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuditLog(
 algorithm: null == algorithm ? _self.algorithm : algorithm // ignore: cast_nullable_to_non_nullable
 as String,operation: null == operation ? _self.operation : operation // ignore: cast_nullable_to_non_nullable
 as int,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
@@ -222,7 +228,7 @@ return $default(_that.algorithm,_that.operation,_that.key,_that.keyBase64,_that.
 
 
 class _AuditLog implements AuditLog {
-  const _AuditLog({required this.algorithm, required this.operation, required this.key, required this.keyBase64, required this.keyPlaintext, required this.iv, required this.ivBase64, required this.ivPlaintext, required this.input, required this.inputBase64, required this.output, required this.outputBase64, required this.inputHex, required this.outputHex, required final  List<String> stackTrace, required this.fingerprint, required this.timestamp}): _stackTrace = stackTrace;
+  const _AuditLog({required this.algorithm, required this.operation, required this.key, required this.keyBase64, required this.keyPlaintext, required this.iv, required this.ivBase64, required this.ivPlaintext, required this.input, required this.inputBase64, required this.output, required this.outputBase64, required this.inputHex, required this.outputHex, required  List<String> stackTrace, required this.fingerprint, required this.timestamp}): _stackTrace = stackTrace;
   
 
 @override final  String algorithm;
@@ -259,16 +265,18 @@ _$AuditLogCopyWith<_AuditLog> get copyWith => __$AuditLogCopyWithImpl<_AuditLog>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuditLog&&(identical(other.algorithm, algorithm) || other.algorithm == algorithm)&&(identical(other.operation, operation) || other.operation == operation)&&(identical(other.key, key) || other.key == key)&&(identical(other.keyBase64, keyBase64) || other.keyBase64 == keyBase64)&&(identical(other.keyPlaintext, keyPlaintext) || other.keyPlaintext == keyPlaintext)&&(identical(other.iv, iv) || other.iv == iv)&&(identical(other.ivBase64, ivBase64) || other.ivBase64 == ivBase64)&&(identical(other.ivPlaintext, ivPlaintext) || other.ivPlaintext == ivPlaintext)&&(identical(other.input, input) || other.input == input)&&(identical(other.inputBase64, inputBase64) || other.inputBase64 == inputBase64)&&(identical(other.output, output) || other.output == output)&&(identical(other.outputBase64, outputBase64) || other.outputBase64 == outputBase64)&&(identical(other.inputHex, inputHex) || other.inputHex == inputHex)&&(identical(other.outputHex, outputHex) || other.outputHex == outputHex)&&const DeepCollectionEquality().equals(other._stackTrace, _stackTrace)&&(identical(other.fingerprint, fingerprint) || other.fingerprint == fingerprint)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuditLog&&(identical(other.algorithm, algorithm) || other.algorithm == algorithm)&&(identical(other.operation, operation) || other.operation == operation)&&(identical(other.key, key) || other.key == key)&&(identical(other.keyBase64, keyBase64) || other.keyBase64 == keyBase64)&&(identical(other.keyPlaintext, keyPlaintext) || other.keyPlaintext == keyPlaintext)&&(identical(other.iv, iv) || other.iv == iv)&&(identical(other.ivBase64, ivBase64) || other.ivBase64 == ivBase64)&&(identical(other.ivPlaintext, ivPlaintext) || other.ivPlaintext == ivPlaintext)&&(identical(other.input, input) || other.input == input)&&(identical(other.inputBase64, inputBase64) || other.inputBase64 == inputBase64)&&(identical(other.output, output) || other.output == output)&&(identical(other.outputBase64, outputBase64) || other.outputBase64 == outputBase64)&&(identical(other.inputHex, inputHex) || other.inputHex == inputHex)&&(identical(other.outputHex, outputHex) || other.outputHex == outputHex)&&const DeepCollectionEquality().equals(other.stackTrace, _stackTrace)&&(identical(other.fingerprint, fingerprint) || other.fingerprint == fingerprint)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,algorithm,operation,key,keyBase64,keyPlaintext,iv,ivBase64,ivPlaintext,input,inputBase64,output,outputBase64,inputHex,outputHex,const DeepCollectionEquality().hash(_stackTrace),fingerprint,timestamp);
+int get hashCode {
+    return Object.hash(runtimeType,algorithm,operation,key,keyBase64,keyPlaintext,iv,ivBase64,ivPlaintext,input,inputBase64,output,outputBase64,inputHex,outputHex,const DeepCollectionEquality().hash(_stackTrace),fingerprint,timestamp);
+}
 
 @override
 String toString() {
-  return 'AuditLog(algorithm: $algorithm, operation: $operation, key: $key, keyBase64: $keyBase64, keyPlaintext: $keyPlaintext, iv: $iv, ivBase64: $ivBase64, ivPlaintext: $ivPlaintext, input: $input, inputBase64: $inputBase64, output: $output, outputBase64: $outputBase64, inputHex: $inputHex, outputHex: $outputHex, stackTrace: $stackTrace, fingerprint: $fingerprint, timestamp: $timestamp)';
+    return 'AuditLog(algorithm: $algorithm, operation: $operation, key: $key, keyBase64: $keyBase64, keyPlaintext: $keyPlaintext, iv: $iv, ivBase64: $ivBase64, ivPlaintext: $ivPlaintext, input: $input, inputBase64: $inputBase64, output: $output, outputBase64: $outputBase64, inputHex: $inputHex, outputHex: $outputHex, stackTrace: $stackTrace, fingerprint: $fingerprint, timestamp: $timestamp)';
 }
 
 

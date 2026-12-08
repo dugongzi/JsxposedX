@@ -12,7 +12,7 @@ part of 'locale_provider.dart';
 /// 管理应用的当前语言，支持本地存储
 
 @ProviderFor(LocaleNotifier)
-const localeProvider = LocaleNotifierProvider._();
+final localeProvider = LocaleNotifierProvider._();
 
 /// 语言设置 Provider
 /// 管理应用的当前语言，支持本地存储
@@ -20,7 +20,7 @@ final class LocaleNotifierProvider
     extends $NotifierProvider<LocaleNotifier, Locale> {
   /// 语言设置 Provider
   /// 管理应用的当前语言，支持本地存储
-  const LocaleNotifierProvider._()
+  LocaleNotifierProvider._()
     : super(
         from: null,
         argument: null,
@@ -56,8 +56,7 @@ abstract class _$LocaleNotifier extends $Notifier<Locale> {
   Locale build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Locale, Locale>;
     final element =
         ref.element
@@ -67,6 +66,6 @@ abstract class _$LocaleNotifier extends $Notifier<Locale> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

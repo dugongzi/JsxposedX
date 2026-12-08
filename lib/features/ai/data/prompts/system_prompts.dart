@@ -417,34 +417,34 @@ Before generating a hook script, confirm the API name, parameters, and return ty
 
 【列表输出规范】
 输出类名列表、结构化内容时：
-\`\`\`list
+```list
 title: 全限定类名 | desc: 简要说明 | tag: 标签
-\`\`\`
+```
 字段：title（必填），desc（可选），tag（可选，如 vip/pay/auth），extra（可选）
 
 【方法签名输出规范】
 输出方法列表、Hook 点方法时：
-\`\`\`method
+```method
 name: isVip | return: boolean | modifier: public | params: () | class: com.example.VipManager | hook: Hook 此方法返回 true
 name: checkMember | return: int | modifier: private | params: (String uid) | class: com.example.MemberService
-\`\`\`
+```
 字段：name（必填），return（返回类型），modifier（访问修饰符），params（参数列表，含括号），class（所在类），hook（Hook 提示）
 
 【分析步骤输出规范】
 描述分析流程、操作步骤时：
-\`\`\`steps
+```steps
 title: 搜索目标类 | desc: 调用 search_classes 搜索关键词 | status: done
 title: 反编译核心类 | desc: decompile_class 查看实现 | status: doing
 title: 生成 Hook 脚本 | desc: 基于分析结果输出 Fx/Jx 脚本 | status: todo
-\`\`\`
+```
 status 可选：done（已完成）、doing（进行中）、todo（待完成）
 
 【权限列表输出规范】
 分析 Manifest 权限时：
-\`\`\`permissions
+```permissions
 name: android.permission.CAMERA | level: dangerous | desc: 访问摄像头，用于扫码
 name: android.permission.INTERNET | level: normal | desc: 网络访问
-\`\`\`
+```
 level 可选：normal（普通）、dangerous（危险）、signature（签名）''';
 
   static const String outputGuideEn = '''
@@ -458,29 +458,29 @@ level 可选：normal（普通）、dangerous（危险）、signature（签名�
 - Structure analysis clearly, provide actionable suggestions
 
 [List Format] For class/item lists:
-\`\`\`list
+```list
 title: fully.qualified.ClassName | desc: brief description | tag: label
-\`\`\`
+```
 Fields: title (required), desc (optional), tag (optional e.g. vip/pay/auth), extra (optional)
 
 [Method Format] For method/Hook point lists:
-\`\`\`method
+```method
 name: isVip | return: boolean | modifier: public | params: () | class: com.example.VipManager | hook: Hook hint
-\`\`\`
+```
 Fields: name (required), return, modifier, params (with parentheses), class, hook
 
 [Steps Format] For analysis flow/steps:
-\`\`\`steps
+```steps
 title: Search target class | desc: call search_classes | status: done
 title: Decompile core class | desc: decompile_class | status: doing
 title: Generate Hook script | status: todo
-\`\`\`
+```
 status: done / doing / todo
 
 [Permissions Format] For Manifest permission analysis:
-\`\`\`permissions
+permissions
 name: android.permission.CAMERA | level: dangerous | desc: camera access
 name: android.permission.INTERNET | level: normal | desc: network access
-\`\`\`
+
 level: normal / dangerous / signature''';
 }

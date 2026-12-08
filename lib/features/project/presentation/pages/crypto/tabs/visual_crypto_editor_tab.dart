@@ -1,10 +1,10 @@
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/project/domain/models/crypto_rule.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../widgets/crypto_rule_card.dart';
+import 'package:JsxposedX/features/project/presentation/widgets/crypto_rule_card.dart';
 
 class VisualCryptoEditorTab extends HookWidget {
   final List<CryptoRule> rules;

@@ -24,7 +24,7 @@ import 'package:JsxposedX/features/home/presentation/widgets/update_check_dialog
 import 'package:JsxposedX/features/frida/presentation/constants/frida_prompts.dart';
 import 'package:JsxposedX/features/xposed/presentation/constants/jsxposed_prompts.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -904,7 +904,6 @@ class _ExplorerPlaceholder extends StatelessWidget {
 /// 项目（包名目录）二级树，脚本按 Frida / Xposed 分组
 class _ProjectTree extends HookConsumerWidget {
   const _ProjectTree({
-    super.key,
     required this.connection,
     required this.selected,
     required this.onSelect,
@@ -1325,7 +1324,7 @@ class _ScriptGroupState extends ConsumerState<_ScriptGroup> {
       },
     );
 
-    if (scriptName == null || scriptName.isEmpty) return;
+    if (!mounted || scriptName == null || scriptName.isEmpty) return;
 
     // 确保文件名以 .js 结尾
     final fileName = scriptName.endsWith('.js') ? scriptName : '$scriptName.js';
@@ -1566,6 +1565,7 @@ class _ScriptNodeState extends ConsumerState<_ScriptNode> {
         localPath: widget.script.localPath,
       );
 
+      if (!mounted) return;
       // 导出脚本文件
       final fileName = widget.script.name;
       final filePath = await FilePicker.platform.saveFile(

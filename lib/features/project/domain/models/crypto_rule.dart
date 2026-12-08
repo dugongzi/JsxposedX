@@ -71,7 +71,7 @@ if ($conditionExpression) {
     String? replaceWith,
   }) {
     return CryptoRule(
-      id: this.id,
+      id: id,
       algorithm: algorithm ?? this.algorithm,
       fingerprint: fingerprint ?? this.fingerprint,
       isInput: isInput ?? this.isInput,

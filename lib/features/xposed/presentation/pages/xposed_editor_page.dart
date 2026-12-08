@@ -20,7 +20,7 @@ import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_pr
 import 'package:JsxposedX/features/xposed/presentation/widgets/editor_tab_button.dart';
 import 'package:JsxposedX/features/xposed/presentation/widgets/logcat_panel_view.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -190,6 +190,7 @@ class XposedEditorPage extends HookConsumerWidget {
                   localPath: path,
                 ).future,
               );
+              if (!context.mounted) return;
               ToastMessage.show(context.l10n.scriptSaved);
             },
           ),
@@ -197,15 +198,16 @@ class XposedEditorPage extends HookConsumerWidget {
             icon: const Icon(Icons.file_download_outlined),
             tooltip: context.l10n.exportScript,
             onPressed: () async {
+              final l10n = context.l10n;
               final dir = await getTemporaryDirectory();
               final tempFile = File('${dir.path}/$scriptFileName');
               await tempFile.writeAsBytes(utf8.encode(controller.text));
               await FilePicker.platform.saveFile(
-                dialogTitle: context.l10n.exportScript,
+                dialogTitle: l10n.exportScript,
                 fileName: scriptFileName,
                 bytes: utf8.encode(controller.text),
               );
-              ToastMessage.show(context.l10n.scriptExported);
+              ToastMessage.show(l10n.scriptExported);
             },
           ),
           RunAppButton(

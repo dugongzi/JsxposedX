@@ -23,7 +23,7 @@ import 'package:JsxposedX/generated/memory_tool.g.dart'
         MemoryInstructionPatchRequest,
         MemoryValuePreview,
         PointerScanRequest;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -112,8 +112,11 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
       ),
     );
 
+    final l10n = context.l10n;
+
     Future<void> copyText(String value) async {
       final copied = await FlutterOverlayWindow.setClipboardData(value);
+      if (!context.mounted) return;
       ref
           .read(overlayWindowHostRuntimeProvider.notifier)
           .showToast(copied ? context.l10n.codeCopied : context.l10n.error);
@@ -122,7 +125,7 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
     Future<void> showActionError(Object error) async {
       final message = error.toString().replaceFirst('Exception: ', '').trim();
       await ToastOverlayMessage.show(
-        message.isEmpty ? context.l10n.error : message,
+        message.isEmpty ? l10n.error : message,
         duration: const Duration(milliseconds: 1600),
       );
     }
@@ -142,7 +145,7 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
           bytesLength: result.rawBytes.isEmpty ? 1 : result.rawBytes.length,
         );
         await ToastOverlayMessage.show(
-          context.l10n.memoryToolSavedToSavedMessage(1),
+          l10n.memoryToolSavedToSavedMessage(1),
           duration: const Duration(milliseconds: 1200),
         );
       } catch (error) {
@@ -162,7 +165,7 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
           result: result.toSearchResult(),
         );
         await ToastOverlayMessage.show(
-          context.l10n.memoryToolSavedToSavedMessage(1),
+          l10n.memoryToolSavedToSavedMessage(1),
           duration: const Duration(milliseconds: 1200),
         );
       } catch (error) {
@@ -215,6 +218,7 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
       }
 
       try {
+        final history = ref.read(memoryToolInstructionHistoryProvider.notifier);
         final patchResult = await ref
             .read(memoryValueActionProvider.notifier)
             .patchMemoryInstruction(
@@ -224,14 +228,13 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
                 instruction: value.trim(),
               ),
             );
-        ref
-            .read(memoryToolInstructionHistoryProvider.notifier)
-            .record(
-              pid: selectedPid,
-              address: result.address,
-              previousBytes: patchResult.beforeBytes,
-              previousDisplayValue: result.effectiveDisplayValue,
-            );
+        history.record(
+          pid: selectedPid,
+          address: result.address,
+          previousBytes: patchResult.beforeBytes,
+          previousDisplayValue: result.effectiveDisplayValue,
+        );
+        if (!context.mounted) return null;
         activeInstructionEditor.value = null;
         await ToastOverlayMessage.show(
           context.isZh ? '指令已修改' : 'Instruction patched',
@@ -240,7 +243,7 @@ class MemoryToolBrowseResultList extends HookConsumerWidget {
         return null;
       } catch (error) {
         final message = error.toString().replaceFirst('Exception: ', '').trim();
-        return message.isEmpty ? context.l10n.error : message;
+        return message.isEmpty ? l10n.error : message;
       }
     }
 

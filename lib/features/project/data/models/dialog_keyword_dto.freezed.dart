@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'dialog_keyword_dto.dart';
@@ -9,6 +9,7 @@ part of 'dialog_keyword_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $DialogKeywordDtoCopyWith<DialogKeywordDto> get copyWith => _$DialogKeywordDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DialogKeywordDto&&(identical(other.keyword, keyword) || other.keyword == keyword)&&(identical(other.isCheck, isCheck) || other.isCheck == isCheck));
+  final _this = this as DialogKeywordDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DialogKeywordDto&&(identical(other.keyword, _this.keyword) || other.keyword == _this.keyword)&&(identical(other.isCheck, _this.isCheck) || other.isCheck == _this.isCheck));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,keyword,isCheck);
+int get hashCode {
+  final _this = this as DialogKeywordDto;
+  return Object.hash(runtimeType,_this.keyword,_this.isCheck);
+}
 
 @override
 String toString() {
-  return 'DialogKeywordDto(keyword: $keyword, isCheck: $isCheck)';
+  final _this = this as DialogKeywordDto;
+  return 'DialogKeywordDto(keyword: ${_this.keyword}, isCheck: ${_this.isCheck})';
 }
 
 
@@ -66,7 +72,7 @@ class _$DialogKeywordDtoCopyWithImpl<$Res>
 /// Create a copy of DialogKeywordDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? keyword = null,Object? isCheck = null,}) {
-  return _then(_self.copyWith(
+  return _then(DialogKeywordDto(
 keyword: null == keyword ? _self.keyword : keyword // ignore: cast_nullable_to_non_nullable
 as String,isCheck: null == isCheck ? _self.isCheck : isCheck // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DialogKeywordDto&&(identical(other.keyword, keyword) || other.keyword == keyword)&&(identical(other.isCheck, isCheck) || other.isCheck == isCheck));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DialogKeywordDto&&(identical(other.keyword, keyword) || other.keyword == keyword)&&(identical(other.isCheck, isCheck) || other.isCheck == isCheck));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,keyword,isCheck);
+int get hashCode {
+    return Object.hash(runtimeType,keyword,isCheck);
+}
 
 @override
 String toString() {
-  return 'DialogKeywordDto(keyword: $keyword, isCheck: $isCheck)';
+    return 'DialogKeywordDto(keyword: $keyword, isCheck: $isCheck)';
 }
 
 

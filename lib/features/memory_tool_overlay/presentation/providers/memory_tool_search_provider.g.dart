@@ -10,12 +10,12 @@ part of 'memory_tool_search_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(hasMatchingSearchSession)
-const hasMatchingSearchSessionProvider = HasMatchingSearchSessionProvider._();
+final hasMatchingSearchSessionProvider = HasMatchingSearchSessionProvider._();
 
 final class HasMatchingSearchSessionProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
-  const HasMatchingSearchSessionProvider._()
+  HasMatchingSearchSessionProvider._()
     : super(
         from: null,
         argument: null,
@@ -52,12 +52,12 @@ String _$hasMatchingSearchSessionHash() =>
     r'64de4e9ebae599d1bc7cb1d90eb8ff682202f130';
 
 @ProviderFor(hasRunningSearchTask)
-const hasRunningSearchTaskProvider = HasRunningSearchTaskProvider._();
+final hasRunningSearchTaskProvider = HasRunningSearchTaskProvider._();
 
 final class HasRunningSearchTaskProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
-  const HasRunningSearchTaskProvider._()
+  HasRunningSearchTaskProvider._()
     : super(
         from: null,
         argument: null,
@@ -94,7 +94,7 @@ String _$hasRunningSearchTaskHash() =>
     r'7eee66a056808bfa565a6e27a2ae4380acd927a6';
 
 @ProviderFor(currentSearchResults)
-const currentSearchResultsProvider = CurrentSearchResultsProvider._();
+final currentSearchResultsProvider = CurrentSearchResultsProvider._();
 
 final class CurrentSearchResultsProvider
     extends
@@ -104,7 +104,7 @@ final class CurrentSearchResultsProvider
           AsyncValue<List<SearchResult>>
         >
     with $Provider<AsyncValue<List<SearchResult>>> {
-  const CurrentSearchResultsProvider._()
+  CurrentSearchResultsProvider._()
     : super(
         from: null,
         argument: null,
@@ -144,7 +144,7 @@ String _$currentSearchResultsHash() =>
     r'9ee3aa19905020badfd4764dc6e98126067c8136';
 
 @ProviderFor(currentSearchResultLivePreviews)
-const currentSearchResultLivePreviewsProvider =
+final currentSearchResultLivePreviewsProvider =
     CurrentSearchResultLivePreviewsProvider._();
 
 final class CurrentSearchResultLivePreviewsProvider
@@ -157,7 +157,7 @@ final class CurrentSearchResultLivePreviewsProvider
     with
         $FutureModifier<Map<int, MemoryValuePreview>>,
         $FutureProvider<Map<int, MemoryValuePreview>> {
-  const CurrentSearchResultLivePreviewsProvider._()
+  CurrentSearchResultLivePreviewsProvider._()
     : super(
         from: null,
         argument: null,
@@ -187,7 +187,7 @@ String _$currentSearchResultLivePreviewsHash() =>
     r'115ebeeb7ecdc0c66f0836bddbfaf22bf830dc30';
 
 @ProviderFor(MemoryToolResultSelection)
-const memoryToolResultSelectionProvider = MemoryToolResultSelectionProvider._();
+final memoryToolResultSelectionProvider = MemoryToolResultSelectionProvider._();
 
 final class MemoryToolResultSelectionProvider
     extends
@@ -195,7 +195,7 @@ final class MemoryToolResultSelectionProvider
           MemoryToolResultSelection,
           MemoryToolResultSelectionState
         > {
-  const MemoryToolResultSelectionProvider._()
+  MemoryToolResultSelectionProvider._()
     : super(
         from: null,
         argument: null,
@@ -232,8 +232,7 @@ abstract class _$MemoryToolResultSelection
   MemoryToolResultSelectionState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -251,12 +250,12 @@ abstract class _$MemoryToolResultSelection
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryToolRemovedResult)
-const memoryToolRemovedResultProvider = MemoryToolRemovedResultProvider._();
+final memoryToolRemovedResultProvider = MemoryToolRemovedResultProvider._();
 
 final class MemoryToolRemovedResultProvider
     extends
@@ -264,7 +263,7 @@ final class MemoryToolRemovedResultProvider
           MemoryToolRemovedResult,
           MemoryToolRemovedResultState
         > {
-  const MemoryToolRemovedResultProvider._()
+  MemoryToolRemovedResultProvider._()
     : super(
         from: null,
         argument: null,
@@ -299,8 +298,7 @@ abstract class _$MemoryToolRemovedResult
   MemoryToolRemovedResultState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<MemoryToolRemovedResultState, MemoryToolRemovedResultState>;
@@ -315,16 +313,16 @@ abstract class _$MemoryToolRemovedResult
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(MemoryToolSearchForm)
-const memoryToolSearchFormProvider = MemoryToolSearchFormProvider._();
+final memoryToolSearchFormProvider = MemoryToolSearchFormProvider._();
 
 final class MemoryToolSearchFormProvider
     extends $NotifierProvider<MemoryToolSearchForm, MemoryToolSearchState> {
-  const MemoryToolSearchFormProvider._()
+  MemoryToolSearchFormProvider._()
     : super(
         from: null,
         argument: null,
@@ -358,8 +356,7 @@ abstract class _$MemoryToolSearchForm extends $Notifier<MemoryToolSearchState> {
   MemoryToolSearchState build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<MemoryToolSearchState, MemoryToolSearchState>;
     final element =
         ref.element
@@ -369,6 +366,6 @@ abstract class _$MemoryToolSearchForm extends $Notifier<MemoryToolSearchState> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
