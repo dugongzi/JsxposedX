@@ -1105,7 +1105,6 @@ class AiConfigEditPage extends HookConsumerWidget {
   }) {
     final scheme = context.colorScheme;
     final configured = apiKeyController.text.trim().isNotEmpty;
-    final purchaseUrl = spec?.purchaseUrl;
     return _sectionCard(
       context,
       title: spec?.name ?? context.l10n.aiBuiltinConfigName,
@@ -1188,22 +1187,14 @@ class AiConfigEditPage extends HookConsumerWidget {
           keyboardType: TextInputType.visiblePassword,
         ),
         SizedBox(height: 4.h),
-        Wrap(
-          spacing: 4.w,
-          children: [
-            // 一键获取：在内置登录页完成登录并自动建 Key，比手动粘贴更省事。
-            TextButton.icon(
-              onPressed: onGetKey,
-              icon: const Icon(Icons.key_rounded, size: 18),
-              label: Text(context.l10n.aiBuiltinGetKey),
-            ),
-            if (purchaseUrl != null && purchaseUrl.isNotEmpty)
-              TextButton.icon(
-                onPressed: () => UrlHelper.openUrlInBrowser(url: purchaseUrl),
-                icon: const Icon(Icons.shopping_cart_outlined, size: 18),
-                label: Text(context.l10n.aiBuyCardSecret),
-              ),
-          ],
+        // 一键获取：在内置登录页完成登录并自动建 Key，比手动粘贴更省事。
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: onGetKey,
+            icon: const Icon(Icons.key_rounded, size: 18),
+            label: Text(context.l10n.aiBuiltinGetKey),
+          ),
         ),
       ],
     );

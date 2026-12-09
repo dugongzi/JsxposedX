@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:JsxposedX/common/pages/toast.dart';
+import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/network/api_exception.dart';
 import 'package:JsxposedX/features/ai/domain/constants/builtin_ai_config.dart';
@@ -12,16 +13,14 @@ import 'package:JsxposedX/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-/// 额度说明与获取方式的入口地址。
-const String _creditDocUrl = 'https://v2.muxueai.pro';
 
 /// 内置配置的账户额度卡片。
 ///
 /// 展示面板账户的当前额度，低于阈值时标红并提示充值；
-/// 右侧「获取额度」跳到说明文档，「兑换码兑换」直接在这里兑换并刷新额度。
+/// 右侧「获取额度」跳到沐雪官网（[builtinAiSiteUrl]），「兑换码兑换」直接在这里兑换并刷新额度。
 class AiBuiltinWalletCard extends HookConsumerWidget {
   const AiBuiltinWalletCard({super.key});
 
@@ -31,10 +30,10 @@ class AiBuiltinWalletCard extends HookConsumerWidget {
     final AsyncValue<AiBuiltinWallet> wallet = ref.watch(builtinWalletProvider);
     final ValueNotifier<bool> redeeming = useState<bool>(false);
 
-    /// 打开额度说明文档，用户在里面看怎么充值。
+    /// 打开沐雪官网，用户在站内完成充值或购买额度。
     Future<void> openCreditDoc() async {
       await launchUrl(
-        Uri.parse(_creditDocUrl),
+        Uri.parse(builtinAiSiteUrl),
         mode: LaunchMode.externalApplication,
       );
     }
@@ -61,10 +60,7 @@ class AiBuiltinWalletCard extends HookConsumerWidget {
     /// 弹框输入兑换码，兑换成功后由写侧失效额度查询，卡片自动重拉。
     Future<void> handleRedeem() async {
       if (redeeming.value) return;
-      final String? code = await showDialog<String>(
-        context: context,
-        builder: (BuildContext dialogContext) => const _RedeemDialog(),
-      );
+      final String? code = await _promptRedeemCode(context);
       if (code == null || code.trim().isEmpty || !context.mounted) return;
 
       redeeming.value = true;
@@ -366,25 +362,26 @@ class _WalletFailed extends StatelessWidget {
   }
 }
 
-/// 兑换码输入框；确认后把兑换码回传给调用方。
-class _RedeemDialog extends HookWidget {
-  const _RedeemDialog();
+/// 兑换码输入弹框；确认后返回兑换码，取消返回 null。
+///
+/// 用项目统一的 [CustomDialog]（SmartDialog 承载）而不是 [AlertDialog]，
+/// 与设置页其他弹框保持同一套圆角、底色与按钮排布。
+Future<String?> _promptRedeemCode(BuildContext context) async {
+  final AppLocalizations l10n = context.l10n;
+  final TextEditingController controller = TextEditingController();
+  final ValueNotifier<bool> canSubmit = ValueNotifier<bool>(false);
 
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = context.l10n;
-    final TextEditingController controller = useTextEditingController();
-    final ValueNotifier<bool> canSubmit = useState<bool>(false);
+  /// 提交当前输入框里的兑换码并关闭弹框。
+  void submit() {
+    final String code = controller.text.trim();
+    if (code.isEmpty) return;
+    SmartDialog.dismiss(result: code);
+  }
 
-    void submit() {
-      final String code = controller.text.trim();
-      if (code.isEmpty) return;
-      Navigator.of(context).pop(code);
-    }
-
-    return AlertDialog(
+  try {
+    return await CustomDialog.show<String>(
       title: Text(l10n.aiBuiltinWalletRedeemTitle),
-      content: TextField(
+      child: TextField(
         controller: controller,
         autofocus: true,
         onChanged: (String text) => canSubmit.value = text.trim().isNotEmpty,
@@ -393,18 +390,33 @@ class _RedeemDialog extends HookWidget {
         decoration: InputDecoration(
           hintText: l10n.aiBuiltinWalletRedeemHint,
           hintStyle: TextStyle(fontSize: 13.sp),
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 14.w,
+            vertical: 12.h,
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
         ),
       ),
-      actions: <Widget>[
+      actionButtons: <Widget>[
         TextButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => SmartDialog.dismiss(),
           child: Text(l10n.aiCancel),
         ),
-        FilledButton(
-          onPressed: canSubmit.value ? submit : null,
-          child: Text(l10n.aiBuiltinWalletRedeemConfirm),
+        ValueListenableBuilder<bool>(
+          valueListenable: canSubmit,
+          builder: (BuildContext context, bool enabled, Widget? child) {
+            return FilledButton(
+              onPressed: enabled ? submit : null,
+              child: Text(l10n.aiBuiltinWalletRedeemConfirm),
+            );
+          },
         ),
       ],
     );
+  } finally {
+    controller.dispose();
+    canSubmit.dispose();
   }
 }

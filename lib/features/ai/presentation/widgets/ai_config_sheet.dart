@@ -1050,20 +1050,6 @@ class AIConfigSheet extends HookConsumerWidget {
                               },
                             ),
                           ),
-                          if (builtinSpec?.purchaseUrl
-                              case final purchaseUrl?) ...[
-                            SizedBox(height: 8.h),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: TextButton.icon(
-                                onPressed: () => UrlHelper.openUrlInBrowser(
-                                  url: purchaseUrl,
-                                ),
-                                icon: const Icon(Icons.shopping_cart_outlined),
-                                label: Text(context.l10n.aiBuyCardSecret),
-                              ),
-                            ),
-                          ],
                         ],
                       ),
                     )
