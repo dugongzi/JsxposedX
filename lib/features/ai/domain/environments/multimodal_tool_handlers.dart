@@ -32,51 +32,6 @@ abstract class MultimodalHandler implements AiChatToolHandler {
   bool get _isZh => context.isZh;
 }
 
-// ═══ E1. capture_screenshot（P2） ═══
-
-class CaptureScreenshotHandler extends MultimodalHandler {
-  const CaptureScreenshotHandler(super.context);
-
-  @override
-  String get toolName => 'capture_screenshot';
-
-  @override
-  Future<String> handle(
-    AiToolCall call, {
-    AiToolProgressCallback? onProgress,
-  }) async {
-    final fileName = AiToolFileStore.timestamped('shot', 'png');
-    final targetPath = await AiToolFileStore.preparePath(
-      category: 'screenshots',
-      fileName: fileName,
-    );
-
-    // root shell 以 screencap 直接写入应用私有目录；失败时回退到 tmp 再拷贝。
-    final direct = await _executeRootShell('screencap -p "$targetPath"');
-    if (direct.exitCode != 0) {
-      final tmpPath = '/data/local/tmp/$fileName';
-      final fallback = await _executeRootShell(
-        'screencap -p "$tmpPath" && cp "$tmpPath" "$targetPath" && rm -f "$tmpPath"',
-      );
-      if (fallback.exitCode != 0) {
-        return _formatShellFailure(fallback, isZh: _isZh);
-      }
-    }
-
-    final bytes = await AiToolFileStore.readBytes(targetPath);
-    if (bytes == null || bytes.isEmpty) {
-      return _isZh
-          ? '截图失败：未生成有效文件，请确认设备已 root'
-          : 'Screenshot failed: no valid file produced. Ensure the device is rooted.';
-    }
-
-    final sizeKb = (bytes.length / 1024).toStringAsFixed(1);
-    return _isZh
-        ? '截图已保存到: $targetPath\n文件大小: $sizeKb KB\n提示：该文件为 PNG 图像，可使用图片查看器打开。'
-        : 'Screenshot saved to: $targetPath\nFile size: $sizeKb KB\nTip: PNG image; open with an image viewer.';
-  }
-}
-
 // ═══ E2. dump_ui_hierarchy（P2） ═══
 
 class DumpUiHierarchyHandler extends MultimodalHandler {

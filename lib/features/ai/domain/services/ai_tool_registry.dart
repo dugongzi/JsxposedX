@@ -861,14 +861,6 @@ class AiToolRegistry {
 
   // ---- 多模态工具定义 ----
 
-  static final _captureScreenshot = AiToolDefinition(
-    name: 'capture_screenshot',
-    description: '截取当前屏幕并保存为 PNG 文件，返回文件路径（需 root）。',
-    descriptionEn:
-        'Capture the current screen and save it as a PNG file, returning the file path (requires root).',
-    parameters: ToolParametersBuilder.empty(),
-  );
-
   static final _dumpUiHierarchy = AiToolDefinition(
     name: 'dump_ui_hierarchy',
     description: 'dump 目标 App 当前界面视图树（类名/资源id/文本）。',
@@ -1032,13 +1024,9 @@ class AiToolRegistry {
 
   // ---- 多模态工具注册 ----
 
+  // 注意：capture_screenshot 已从 AI 可用工具中移除（用户要求不让 AI 截屏），
+  // 需要时不要把截图工具重新注册回来。
   static List<AiToolRegistration> multimodal() => [
-    AiToolRegistration(
-      definition: _captureScreenshot,
-      category: AiToolCategory.multimodal,
-      danger: AiToolDangerLevel.read,
-      handlerFactory: CaptureScreenshotHandler.new,
-    ),
     AiToolRegistration(
       definition: _dumpUiHierarchy,
       category: AiToolCategory.multimodal,
