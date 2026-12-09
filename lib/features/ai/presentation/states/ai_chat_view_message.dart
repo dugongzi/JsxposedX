@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:JsxposedX/features/ai/application/chat/ai_transport_trace.dart';
+import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_tool_invocation_view.dart';
 
 /// Presentation-only message model. The chat widgets do not depend on the
@@ -19,6 +20,9 @@ class AiChatViewMessage {
     this.toolInvocations = const <AiToolInvocationView>[],
     this.errorHint,
     this.imageSources = const <String>[],
+    this.usage,
+    this.duration,
+    this.createdAt,
   });
 
   final String id;
@@ -39,4 +43,13 @@ class AiChatViewMessage {
   /// AI 回复中携带的图片源（http(s) 链接、data URI 或本地绝对路径）。
   /// 对应领域层的 [AiContentPart.image]，用于图文混排展示。
   final List<String> imageSources;
+
+  /// 该轮回答的 token 用量，用于消息底部的信息行展示。
+  final AiUsage? usage;
+
+  /// 该轮回答的总耗时（请求发出到结束），用于消息底部的信息行展示。
+  final Duration? duration;
+
+  /// 该轮回答的完成时间，用于消息底部信息行展示时分。
+  final DateTime? createdAt;
 }

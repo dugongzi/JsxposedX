@@ -9,6 +9,18 @@ import 'package:JsxposedX/features/ai/domain/models/ai_tool_definition.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_view_message.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_session_view.dart';
 
+/// 单个会话的后台执行态，供会话列表显示「接收中 / 待审批 / 已完成」角标。
+///
+/// [idle] 表示无后台活动，列表不显示角标；其余状态会以彩色圆点提示用户。
+enum AiSessionJobStatus {
+  idle,
+  running,
+  awaitingApproval,
+  awaitingAnswer,
+  completed,
+  failed,
+}
+
 class AiChatRuntimeState {
   const AiChatRuntimeState({
     this.standardMessages = const [],
@@ -33,6 +45,7 @@ class AiChatRuntimeState {
     this.toolExecutor,
     this.toolDefinitions = const [],
     this.visionConfigPromptPending = false,
+    this.sessionJobs = const {},
   });
 
   final List<AiMessage> standardMessages;
@@ -69,6 +82,10 @@ class AiChatRuntimeState {
   /// 声明为可空是为了兼容热重载前创建的旧实例（其字段可能为 null），
   /// 读取处统一用 `== true` 判断。
   final bool? visionConfigPromptPending;
+
+  /// 各会话的后台执行态，键为会话 id。仅非 [AiSessionJobStatus.idle] 的会话
+  /// 需要在列表上以角标形式提示用户；当前正在查看的会话不写入此表。
+  final Map<String, AiSessionJobStatus> sessionJobs;
 
   /// 是否需要提示用户配置模型图片能力。
   bool get hasVisionConfigPrompt => visionConfigPromptPending == true;
@@ -158,6 +175,7 @@ class AiChatRuntimeState {
     Object? toolExecutor = _runtimeStateSentinel,
     Object? toolDefinitions = _runtimeStateSentinel,
     bool? visionConfigPromptPending,
+    Map<String, AiSessionJobStatus>? sessionJobs,
   }) {
     return AiChatRuntimeState(
       standardMessages: standardMessages ?? this.standardMessages,
@@ -202,6 +220,7 @@ class AiChatRuntimeState {
       visionConfigPromptPending: visionConfigPromptPending ??
           this.visionConfigPromptPending ??
           false,
+      sessionJobs: sessionJobs ?? this.sessionJobs,
     );
   }
 }

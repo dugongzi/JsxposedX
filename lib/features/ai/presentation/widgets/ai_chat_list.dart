@@ -1,12 +1,16 @@
 import 'dart:async';
 
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
+import 'package:JsxposedX/core/utils/ai_error_hint.dart';
 import 'package:JsxposedX/core/utils/url_helper.dart';
 import 'package:JsxposedX/common/pages/toast.dart';
 import 'package:JsxposedX/features/ai/domain/constants/builtin_ai_config.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_question.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_response_issue.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_session_init_state.dart';
+import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
+import 'package:JsxposedX/features/ai/domain/models/ai_thinking_markup.dart';
+import 'package:JsxposedX/features/ai/presentation/pages/ai_config_page.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_brand_icon.dart';
@@ -14,10 +18,12 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/ai_cha
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_view_message.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_tool_invocation_view.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 typedef AiChatBubbleBuilder =
     Widget Function({
@@ -226,9 +232,7 @@ class AiChatList extends HookConsumerWidget {
                 minHeight: minHeight > 0 ? minHeight : 0,
               ),
               child: Align(
-                alignment: isCompactLayout
-                    ? Alignment.topLeft
-                    : Alignment.centerLeft,
+                alignment: Alignment.center,
                 child: _EmptyChatState(
                   isCompact: isCompactLayout,
                   brand: AiBrand.resolve(
@@ -236,6 +240,7 @@ class AiChatList extends HookConsumerWidget {
                     modelName: activeConfig?.moduleName,
                     name: activeConfig?.name,
                   ),
+                  onSuggestion: (text) => chatNotifier.send(text),
                 ),
               ),
             ),
@@ -301,10 +306,8 @@ class AiChatList extends HookConsumerWidget {
               ListView.builder(
                 controller: scrollController,
                 reverse: true,
-                padding: EdgeInsets.symmetric(
-                  horizontal: (effectiveCompact ? 12 : 20) * scopeScale,
-                  vertical: (effectiveCompact ? 6 : 10) * scopeScale,
-                ),
+                // 消息区不留内边距：气泡自身已带底部间距，左右贴边显示。
+                padding: EdgeInsets.zero,
                 itemCount: reversedMessages.length + (hasMore ? 1 : 0),
                 scrollCacheExtent: const ScrollCacheExtent.pixels(500),
                 addAutomaticKeepAlives: false,
@@ -387,7 +390,10 @@ class AiChatList extends HookConsumerWidget {
                             : (activeConfig?.name ?? 'AI'),
                         child: _StreamingAiChatBubble(
                           key: ValueKey(message.id),
-                          initialContent: message.content,
+                          initialContent:
+                              chatNotifier.streamingTextSnapshot.isEmpty
+                              ? message.content
+                              : chatNotifier.streamingTextSnapshot,
                           role: message.role,
                           isError: message.isError,
                           errorHint: message.errorHint,
@@ -441,6 +447,21 @@ class AiChatList extends HookConsumerWidget {
                         name: activeConfig?.moduleName.trim().isNotEmpty == true
                             ? activeConfig!.moduleName
                             : (activeConfig?.name ?? 'AI'),
+                        footer:
+                            message.role == 'assistant' &&
+                                !message.isToolResultBubble &&
+                                !message.isError
+                            ? _MessageActionsRow(
+                                text: AiThinkingMarkup.strip(message.content),
+                                usage: message.usage,
+                                duration: message.duration,
+                                createdAt: message.createdAt,
+                                onRegenerate: () =>
+                                    chatNotifier.retryByMessageId(
+                                      message.sourceMessageId ?? message.id,
+                                    ),
+                              )
+                            : null,
                         child: _MessageHighlight(
                           key: ValueKey('highlight-${message.id}'),
                           active: isHighlighted,
@@ -599,25 +620,26 @@ class AiChatList extends HookConsumerWidget {
               Positioned(
                 right: (effectiveCompact ? 14 : 20) * scopeScale,
                 bottom: (effectiveCompact ? 10 : 16) * scopeScale,
-                child: AnimatedScale(
-                  scale: showJumpToLatest.value ? 1 : 0,
-                  duration: const Duration(milliseconds: 160),
-                  child: IgnorePointer(
-                    ignoring: !showJumpToLatest.value,
-                    child: FloatingActionButton.small(
-                      heroTag: null,
-                      tooltip: context.isZh ? '回到最新消息' : 'Jump to latest',
-                      onPressed: () {
-                        unreadMessageCount.value = 0;
-                        scrollController.animateTo(
-                          0,
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOutCubic,
-                        );
-                      },
-                      child: unreadMessageCount.value > 0
-                          ? _UnreadMessageBadge(count: unreadMessageCount.value)
-                          : const Icon(Icons.keyboard_double_arrow_down),
+                child: AnimatedOpacity(
+                  opacity: showJumpToLatest.value ? 1 : 0,
+                  duration: const Duration(milliseconds: 180),
+                  child: AnimatedScale(
+                    scale: showJumpToLatest.value ? 1 : 0.86,
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeOut,
+                    child: IgnorePointer(
+                      ignoring: !showJumpToLatest.value,
+                      child: _ScrollToLatestButton(
+                        count: unreadMessageCount.value,
+                        onTap: () {
+                          unreadMessageCount.value = 0;
+                          scrollController.animateTo(
+                            0,
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -692,15 +714,240 @@ class _UnreadMessageBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = count > 99 ? '99+' : '$count';
+    final double scale = AiChatCompactScope.scaleOf(context);
+    final ColorScheme scheme = context.colorScheme;
+    final String label = count > 99 ? '99+' : '$count';
     return Semantics(
       label: context.isZh ? '$count 条新消息' : '$count new messages',
-      child: Text(
-        label,
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+      child: Container(
+        constraints: BoxConstraints(minWidth: 16 * scale),
+        padding: EdgeInsets.symmetric(horizontal: 4 * scale, vertical: 1 * scale),
+        decoration: BoxDecoration(
+          color: scheme.primary,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: scheme.surface, width: 1.5 * scale),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 9.5 * scale,
+            height: 1.2,
+            fontWeight: FontWeight.w700,
+            color: scheme.onPrimary,
+          ),
+        ),
       ),
     );
   }
+}
+
+/// 回到底部按钮：38 圆形 + 投影 + 细描边，未读时在右上角挂数量角标。
+class _ScrollToLatestButton extends StatelessWidget {
+  const _ScrollToLatestButton({required this.count, required this.onTap});
+
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final double scale = AiChatCompactScope.scaleOf(context);
+    final ColorScheme scheme = context.colorScheme;
+    final bool dark = context.isDark;
+    final double size = 38 * scale;
+
+    return Tooltip(
+      message: context.isZh ? '回到最新消息' : 'Jump to latest',
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Material(
+            color: scheme.surface,
+            elevation: 3,
+            shadowColor: scheme.shadow.withValues(alpha: dark ? 0.5 : 0.18),
+            shape: CircleBorder(
+              side: BorderSide(
+                color: scheme.outline.withValues(alpha: dark ? 0.3 : 0.16),
+              ),
+            ),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              child: SizedBox(
+                width: size,
+                height: size,
+                child: Icon(
+                  Icons.arrow_downward_rounded,
+                  size: 18 * scale,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
+          if (count > 0)
+            Positioned(
+              right: -2 * scale,
+              top: -2 * scale,
+              child: _UnreadMessageBadge(count: count),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+
+///
+/// 左侧是 token 用量、耗时与回答时间，右侧是复制、分享与重新生成；
+/// 流式过程中不渲染（由 [_StreamingAiChatBubble] 承担），回答结束后才出现。
+class _MessageActionsRow extends StatelessWidget {
+  const _MessageActionsRow({
+    required this.text,
+    this.usage,
+    this.duration,
+    this.createdAt,
+    this.onRegenerate,
+  });
+
+  final String text;
+  final AiUsage? usage;
+  final Duration? duration;
+  final DateTime? createdAt;
+  final VoidCallback? onRegenerate;
+
+  @override
+  Widget build(BuildContext context) {
+    final double scale = AiChatCompactScope.scaleOf(context);
+    final bool isZh = context.isZh;
+    final Color muted = context.colorScheme.onSurfaceVariant.withValues(
+      alpha: 0.62,
+    );
+    // 悬浮窗是独立引擎，share_plus 需要宿主 Activity：无路由能力时不提供分享。
+    final bool canShare = GoRouter.maybeOf(context) != null;
+    // 宽屏（桌面/平板）显示文案，窄屏只留图标并用 Tooltip 说明。
+    final bool showLabel = MediaQuery.sizeOf(context).width >= 600;
+
+    final String info = <String>[
+      if (usage != null && usage!.totalTokens > 0) '${usage!.totalTokens} tokens',
+      if (duration != null && duration!.inMilliseconds > 0)
+        '${isZh ? '耗时' : 'Elapsed'} '
+            '${(duration!.inMilliseconds / 1000).toStringAsFixed(1)}s',
+      if (createdAt != null) _formatClock(createdAt!),
+    ].join(' · ');
+
+    Future<void> handleCopy() async {
+      await Clipboard.setData(ClipboardData(text: text));
+      if (!context.mounted) return;
+      ToastMessage.show(isZh ? '已复制' : 'Copied');
+    }
+
+    Future<void> handleShare() async {
+      try {
+        await Share.share(text);
+      } catch (_) {
+        if (!context.mounted) return;
+        ToastMessage.show(isZh ? '分享失败' : 'Share failed');
+      }
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(top: 6 * scale),
+      child: Row(
+        children: [
+          if (info.isNotEmpty)
+            Expanded(
+              child: Text(
+                info,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10.5 * scale, height: 1.2, color: muted),
+              ),
+            ),
+          if (info.isNotEmpty) SizedBox(width: 8 * scale),
+          _MessageActionButton(
+            icon: Icons.copy_rounded,
+            label: context.l10n.copy,
+            color: muted,
+            showLabel: showLabel,
+            onTap: text.trim().isEmpty ? null : handleCopy,
+          ),
+          if (canShare)
+            _MessageActionButton(
+              icon: Icons.ios_share_rounded,
+              label: isZh ? '分享' : 'Share',
+              color: muted,
+              showLabel: showLabel,
+              onTap: text.trim().isEmpty ? null : handleShare,
+            ),
+          _MessageActionButton(
+            icon: Icons.refresh_rounded,
+            label: context.l10n.retry,
+            color: muted,
+            showLabel: showLabel,
+            onTap: onRegenerate,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 单个操作按钮：宽屏图标 + 文案，窄屏只留图标。
+class _MessageActionButton extends StatelessWidget {
+  const _MessageActionButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+    required this.showLabel,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+  final bool showLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final double scale = AiChatCompactScope.scaleOf(context);
+    final Color tint = onTap == null ? color.withValues(alpha: 0.4) : color;
+    return Tooltip(
+      message: label,
+      waitDuration: const Duration(milliseconds: 400),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(6 * scale),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 6 * scale,
+            vertical: 3 * scale,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14 * scale, color: tint),
+              if (showLabel) ...[
+                SizedBox(width: 4 * scale),
+                Text(
+                  label,
+                  style: TextStyle(fontSize: 11 * scale, height: 1.2, color: tint),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 回答时间只保留时分。
+String _formatClock(DateTime time) {
+  final String hour = time.hour.toString().padLeft(2, '0');
+  final String minute = time.minute.toString().padLeft(2, '0');
+  return '$hour:$minute';
 }
 
 Future<void> _confirmMessageAction(
@@ -927,6 +1174,41 @@ class _ChatErrorBanner extends HookWidget {
               onDismiss: onDismissVisionPrompt,
             ),
           ],
+          // 额度不足、密钥无效、分组或模型不可用这类错误，换配置就能解决，
+          // 直接在错误下面给一个入口，省得用户自己翻设置。
+          // 悬浮窗是独立引擎，没有 GoRouter，跳不了配置页，故只在宿主环境出现。
+          if (isAiConfigRelatedError(detail) && GoRouter.maybeOf(context) != null)
+            ...[
+              SizedBox(height: 8 * scale),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: () => AiConfigPage.show(context),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.colorScheme.error,
+                    visualDensity: VisualDensity.compact,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    minimumSize: Size.zero,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8 * scale,
+                      vertical: 4 * scale,
+                    ),
+                    side: BorderSide(color: color.withValues(alpha: 0.35)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8 * scale),
+                    ),
+                  ),
+                  icon: Icon(Icons.tune_rounded, size: 14 * scale),
+                  label: Text(
+                    isZh ? '去 AI 配置' : 'AI settings',
+                    style: TextStyle(
+                      fontSize: 11.5 * scale,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
         ],
       ),
     );
@@ -1056,32 +1338,48 @@ class _AssistantMessageWithIcon extends StatelessWidget {
     required this.brand,
     required this.name,
     required this.child,
+    this.footer,
     this.visible = true,
   });
 
   final AiBrand? brand;
   final String name;
   final Widget child;
+
+  /// 气泡下方信息行与常驻操作按钮；为空时不占位。
+  final Widget? footer;
   final bool visible;
 
   @override
   Widget build(BuildContext context) {
     if (!visible) return child;
     final scale = AiChatCompactScope.scaleOf(context);
+    final double avatarSize = 26 * scale;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(left: 4 * scale, bottom: 6 * scale),
+          padding: EdgeInsets.only(left: 2 * scale, bottom: 8 * scale),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AiBrandIcon(
-                brand: brand,
-                size: 16 * scale,
-                fallbackIcon: Icons.auto_awesome_rounded,
+              Container(
+                width: avatarSize,
+                height: avatarSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: context.colorScheme.primary.withValues(
+                    alpha: context.isDark ? 0.18 : 0.1,
+                  ),
+                  borderRadius: BorderRadius.circular(9 * scale),
+                ),
+                child: AiBrandIcon(
+                  brand: brand,
+                  size: avatarSize * 0.58,
+                  fallbackIcon: Icons.auto_awesome_rounded,
+                ),
               ),
-              SizedBox(width: 6 * scale),
+              SizedBox(width: 8 * scale),
               Flexible(
                 child: Text(
                   name,
@@ -1089,7 +1387,7 @@ class _AssistantMessageWithIcon extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12 * scale,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -1098,6 +1396,11 @@ class _AssistantMessageWithIcon extends StatelessWidget {
           ),
         ),
         child,
+        if (footer != null)
+          Padding(
+            padding: EdgeInsets.only(left: 2 * scale),
+            child: footer,
+          ),
       ],
     );
   }
@@ -1115,171 +1418,168 @@ const List<(AiBrand, String)> _emptyStateBrands = <(AiBrand, String)>[
 ];
 
 class _EmptyChatState extends StatelessWidget {
-  const _EmptyChatState({required this.isCompact, required this.brand});
+  const _EmptyChatState({
+    required this.isCompact,
+    required this.brand,
+    this.onSuggestion,
+  });
 
   final bool isCompact;
   final AiBrand? brand;
 
+  /// 点击建议模型 chip 时回调，由外层把文本发进对话。
+  final ValueChanged<String>? onSuggestion;
+
   @override
   Widget build(BuildContext context) {
     final scopeScale = AiChatCompactScope.scaleOf(context);
-    final lines = context.isZh ? const ['欢迎使用'] : const ['Welcome'];
+    final colors = context.colorScheme;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: (isCompact ? 24 : 28) * scopeScale,
-              height: (isCompact ? 24 : 28) * scopeScale,
-              decoration: BoxDecoration(
-                color: context.colorScheme.primary.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: AiBrandIcon(
-                  brand: brand,
-                  size: (isCompact ? 14 : 16) * scopeScale,
-                  fallbackIcon: Icons.auto_awesome_rounded,
-                ),
-              ),
-            ),
-            SizedBox(width: 8 * scopeScale),
-            Text(
-              context.isZh ? '助手' : 'Assistant',
-              style: TextStyle(
-                fontSize: (isCompact ? 11 : 12) * scopeScale,
-                fontWeight: FontWeight.w700,
-                color: context.colorScheme.onSurface,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: (isCompact ? 8 : 10) * scopeScale),
-        Container(
-          constraints: BoxConstraints(
-            maxWidth: (isCompact ? 240 : 320) * scopeScale,
+   return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 520),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          AiBrandIcon(
+            brand: brand,
+            size: 64 * scopeScale,
+            fallbackIcon: Icons.auto_awesome_rounded,
           ),
-          padding: EdgeInsets.fromLTRB(
-            (isCompact ? 12 : 16) * scopeScale,
-            (isCompact ? 10 : 14) * scopeScale,
-            (isCompact ? 12 : 16) * scopeScale,
-            (isCompact ? 10 : 14) * scopeScale,
-          ),
-          decoration: BoxDecoration(
-            color: context.isDark
-                ? context.colorScheme.surfaceContainer
-                : Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20 * scopeScale),
-              topRight: Radius.circular(20 * scopeScale),
-              bottomLeft: Radius.circular(6 * scopeScale),
-              bottomRight: Radius.circular(20 * scopeScale),
+          SizedBox(height: 16 * scopeScale),
+          Text(
+            context.isZh ? '欢迎使用沐雪 AI' : 'Welcome to Muxue AI',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 20 * scopeScale,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.6,
+              color: colors.onSurface,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.06),
-                blurRadius: 12 * scopeScale,
-                offset: Offset(0, 4 * scopeScale),
-              ),
-            ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+          SizedBox(height: 8 * scopeScale),
+          Text(
+            context.isZh
+                ? '支持 ChatGPT、Claude、GLM、DeepSeek、Kimi、Gemini、千问等模型'
+                : 'Supports ChatGPT, Claude, GLM, DeepSeek, Kimi, Gemini, Qwen and more',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13.5 * scopeScale,
+              height: 1.55,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          SizedBox(height: 22 * scopeScale),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8 * scopeScale,
+            runSpacing: 8 * scopeScale,
             children: [
-              for (var index = 0; index < lines.length; index++) ...[
-                if (index > 0)
-                  SizedBox(height: (isCompact ? 6 : 8) * scopeScale),
-                Text(
-                  lines[index],
-                  style: TextStyle(
-                    fontSize: (isCompact ? 13 : 15) * scopeScale,
-                    height: 1.35,
-                    fontWeight: FontWeight.w700,
-                    color: context.colorScheme.onSurface,
-                  ),
+              for (final (brand, label) in _emptyStateBrands)
+                _EmptyStateChip(
+                  label: label,
+                  leading: AiBrandIcon(brand: brand, size: 13 * scopeScale),
+                  onTap: onSuggestion == null
+                      ? null
+                      : () => onSuggestion!('$label 有什么特点？'),
                 ),
-              ],
-              SizedBox(height: (isCompact ? 6 : 8) * scopeScale),
-              Text(
-                context.isZh
-                    ? '支持 ChatGPT、Claude、GLM、DeepSeek、Kimi、Gemini、千问等模型'
-                    : 'Supports ChatGPT, Claude, GLM, DeepSeek, Kimi, Gemini, Qwen and more',
-                style: TextStyle(
-                  fontSize: (isCompact ? 12 : 13) * scopeScale,
-                  height: 1.35,
-                  color: context.colorScheme.onSurfaceVariant,
+              _EmptyStateChip(
+                label: context.isZh ? '沐雪 AI 站点' : 'Muxue AI site',
+                leading: Icon(
+                  Icons.open_in_new_rounded,
+                  size: 13 * scopeScale,
+                  color: colors.primary,
                 ),
-              ),
-              SizedBox(height: (isCompact ? 8 : 10) * scopeScale),
-              Wrap(
-                spacing: (isCompact ? 6 : 8) * scopeScale,
-                runSpacing: (isCompact ? 6 : 8) * scopeScale,
-                children: [
-                  for (final (brand, label) in _emptyStateBrands)
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: (isCompact ? 6 : 8) * scopeScale,
-                        vertical: (isCompact ? 4 : 5) * scopeScale,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.onSurface.withValues(
-                          alpha: 0.06,
-                        ),
-                        borderRadius: BorderRadius.circular(20 * scopeScale),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AiBrandIcon(
-                            brand: brand,
-                            size: isCompact ? 14 : 16,
-                          ),
-                          SizedBox(width: 4 * scopeScale),
-                          Text(
-                            label,
-                            style: TextStyle(
-                              fontSize: (isCompact ? 11 : 12) * scopeScale,
-                              fontWeight: FontWeight.w600,
-                              color: context.colorScheme.onSurface,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-              SizedBox(height: (isCompact ? 10 : 12) * scopeScale),
-              OutlinedButton(
-                onPressed: () {
-                  UrlHelper.openUrlInBrowser(url: builtinAiConfigBaseUrl);
+                highlighted: true,
+                onTap: () {
+                  // 站点入口指向沐雪官网首页，而非 API 域名（v2.muxueai.pro）。
+                  UrlHelper.openUrlInBrowser(url: builtinAiSiteUrl);
                 },
-                style: OutlinedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: (isCompact ? 10 : 12) * scopeScale,
-                    vertical: (isCompact ? 8 : 10) * scopeScale,
-                  ),
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  side: BorderSide(
-                    color: context.colorScheme.primary.withValues(alpha: 0.35),
-                  ),
-                  foregroundColor: context.colorScheme.primary,
-                  textStyle: TextStyle(
-                    fontSize: (isCompact ? 11 : 12) * scopeScale,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                child: const Text('沐雪 AI 站点'),
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// 圆角 999、13/8 padding、12.5 字号；强调态用主色淡染 + 主色描边。
+class _EmptyStateChip extends StatelessWidget {
+  const _EmptyStateChip({
+    required this.label,
+    this.leading,
+    this.highlighted = false,
+    this.onTap,
+  });
+
+  final String label;
+  final Widget? leading;
+  final bool highlighted;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scopeScale = AiChatCompactScope.scaleOf(context);
+    final colors = context.colorScheme;
+    final radius = BorderRadius.circular(999);
+
+    final content = Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: 13 * scopeScale,
+        vertical: 8 * scopeScale,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(
+          color: highlighted
+              ? colors.primary.withValues(alpha: 0.4)
+              : colors.outline.withValues(alpha: context.isDark ? 0.24 : 0.14),
         ),
-      ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (leading != null) ...[
+            leading!,
+            SizedBox(width: 5 * scopeScale),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5 * scopeScale,
+              fontWeight: highlighted ? FontWeight.w600 : FontWeight.w400,
+              color: highlighted
+                  ? colors.primary
+                  : colors.onSurface.withValues(alpha: 0.86),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final background = highlighted
+        ? colors.primary.withValues(alpha: context.isDark ? 0.18 : 0.1)
+        : colors.surfaceContainerHighest.withValues(
+            alpha: context.isDark ? 0.4 : 0.55,
+          );
+
+    if (onTap == null) {
+      return DecoratedBox(
+        decoration: BoxDecoration(color: background, borderRadius: radius),
+        child: content,
+      );
+    }
+
+    return Material(
+      color: background,
+      borderRadius: radius,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: content,
+      ),
     );
   }
 }
@@ -1304,6 +1604,8 @@ class _StreamingAiChatBubble extends HookWidget {
     this.onAnswer,
   });
 
+  /// 挂载时的正文种子（重建前的累积快照）；之后增量只走
+  /// [streamingContentStream]，不再由父级覆盖，避免绕过节流。
   final String initialContent;
   final String role;
   final bool isError;
@@ -1327,16 +1629,10 @@ class _StreamingAiChatBubble extends HookWidget {
     final flushTimer = useRef<Timer?>(null);
     final isThinking = useState(false);
 
-    // The provider emits a new cumulative snapshot for every delta. Keep the
-    // bubble synchronized from props as well as the broadcast stream so a
-    // rebuild cannot miss an event delivered before subscription.
-    useEffect(() {
-      if (content.value != initialContent) {
-        content.value = initialContent;
-      }
-      return null;
-    }, [initialContent]);
-
+    // 正文完全由 streamingContentStream 驱动（24ms 合并刷新）。
+    // initialContent 只在挂载时作为种子，之后不再从 props 覆盖；
+    // 否则父级每次重建都会把最新累积值直接塞进来，绕过下面的节流，
+    // 造成“每次增量都整段重渲染”的卡顿。
     useEffect(() {
       final subscription = streamingContentStream.listen((data) {
         if (!context.mounted) {

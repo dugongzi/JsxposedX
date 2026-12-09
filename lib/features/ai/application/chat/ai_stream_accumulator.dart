@@ -71,14 +71,14 @@ class AiStreamAccumulator {
           _reasoningDuration = DateTime.now().difference(_reasoningStartTime!);
         }
         _text.write(delta);
-        // Publish text immediately. A provider may deliver many SSE events in
-        // one HTTP chunk; timer-only coalescing would make the UI appear to
-        // render the entire answer at once.
-        _markDirty(immediate: true);
+        // 正文增量按 [publishInterval] 合并发布：一次 HTTP chunk 里可能塞进
+        // 几十个 delta，逐个立即 flush 等于每个 token 都触发一次整棵会话子树
+        // 重建；合并后每秒最多 20 次，叠加渲染层的节流足够流畅。
+        _markDirty();
       case AiReasoningDelta(:final delta):
         _reasoningStartTime ??= DateTime.now();
         _reasoning.write(delta);
-        _markDirty(immediate: true);
+        _markDirty();
       case AiToolCallDelta(
         :final index,
         :final toolCallId,

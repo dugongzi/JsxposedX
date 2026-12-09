@@ -19,6 +19,7 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_content/widgets/ai_math_element_builder.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_content/widgets/dot_loading_indicator.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_content/widgets/tool_result_card.dart';
+import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_bubble/bubble_content/widgets/tool_step_row.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/clickable_path_text.dart';
 import 'package:markdown/markdown.dart' as md;
 
@@ -92,24 +93,14 @@ abstract class BaseBubbleContentPart {
 
   @protected
   Widget buildToolInvocations(BuildContext context, BubbleState state) {
-    final scale = AiChatCompactScope.scaleOf(context);
-    return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var index = 0; index < state.toolInvocations.length; index++) ...[
-            if (index > 0) SizedBox(height: 8 * scale),
-            ToolResultCard(
-              content: state.content,
-              invocation: state.toolInvocations[index],
-              onRetry: state.onRetry,
-              onApprove: state.onToolApprove,
-              onReject: state.onToolReject,
-            ),
-          ],
-        ],
-      );
-    }
+    // 双轨：普通工具渲染为单行步骤（多条折叠），仅审批态保留卡片。
+    return ToolInvocationList(
+      invocations: state.toolInvocations,
+      onRetry: state.onRetry,
+      onApprove: state.onToolApprove,
+      onReject: state.onToolReject,
+    );
+  }
 
   @protected
   Widget buildUserAttachments(
@@ -262,65 +253,116 @@ abstract class BaseBubbleContentPart {
   ) {
     final isCompact = AiChatCompactScope.of(context);
     final scale = AiChatCompactScope.scaleOf(context);
+    final ColorScheme scheme = context.colorScheme;
+    final bool isDark = context.isDark;
+
+
+    final double body = (isCompact ? 12.5 : 13.5) * scale;
+    final double codeSize = (isCompact ? 11.5 : 12) * scale;
+    final double gap = 8 * scale;
+    final double radius = 8 * scale;
+    final Color textColor = state.isUser
+        ? scheme.onSurface
+        : scheme.onSurface.withValues(alpha: 0.92);
+    final Color mutedColor = state.isUser
+        ? scheme.onSurface.withValues(alpha: 0.8)
+        : scheme.onSurfaceVariant;
+
     return MarkdownStyleSheet(
-      p: TextStyle(
-        color: state.isUser
-            ? Colors.white
-            : (context.isDark
-                  ? Colors.white.withValues(alpha: 0.9)
-                  : context.textTheme.bodyLarge?.color),
-        fontSize: (isCompact ? 13 : 15) * scale,
-        height: 1.5,
+      p: TextStyle(color: textColor, fontSize: body, height: 1.66),
+      pPadding: EdgeInsets.only(bottom: gap),
+      a: TextStyle(
+        color: scheme.primary,
+        decoration: TextDecoration.underline,
+        decorationColor: scheme.primary.withValues(alpha: 0.5),
+      ),
+      strong: TextStyle(fontWeight: FontWeight.w700, color: scheme.onSurface),
+      em: const TextStyle(fontStyle: FontStyle.italic),
+      del: const TextStyle(decoration: TextDecoration.lineThrough),
+      h1: TextStyle(
+        color: scheme.onSurface,
+        fontSize: body + 6,
+        height: 1.4,
+        fontWeight: FontWeight.w700,
+      ),
+      h2: TextStyle(
+        color: scheme.onSurface,
+        fontSize: body + 3,
+        height: 1.4,
+        fontWeight: FontWeight.w700,
+      ),
+      h3: TextStyle(
+        color: scheme.onSurface,
+        fontSize: body + 1,
+        height: 1.4,
+        fontWeight: FontWeight.w600,
+      ),
+      h4: TextStyle(
+        color: scheme.onSurface,
+        fontSize: body,
+        height: 1.4,
+        fontWeight: FontWeight.w600,
+      ),
+      h5: TextStyle(
+        color: scheme.onSurface,
+        fontSize: body,
+        height: 1.4,
+        fontWeight: FontWeight.w600,
+      ),
+      h6: TextStyle(
+        color: scheme.onSurfaceVariant,
+        fontSize: body - 1,
+        height: 1.4,
+        fontWeight: FontWeight.w600,
       ),
       code: TextStyle(
-        fontSize: (isCompact ? 12 : 14) * scale,
+        fontSize: codeSize,
         fontFamily: 'monospace',
-        backgroundColor: context.isDark
-            ? Colors.black26
-            : Colors.black.withValues(alpha: 0.05),
-        color: state.isUser
-            ? Colors.white
-            : (context.isDark
-                  ? context.colorScheme.secondaryContainer
-                  : Colors.deepOrange),
+        color: isDark ? scheme.primary : scheme.tertiary,
+        backgroundColor: scheme.onSurface.withValues(alpha: isDark ? 0.06 : 0.05),
       ),
       codeblockDecoration: const BoxDecoration(),
       blockquote: TextStyle(
-        color: state.isUser
-            ? Colors.white.withValues(alpha: 0.92)
-            : (context.isDark
-                  ? Colors.white.withValues(alpha: 0.85)
-                  : Colors.black.withValues(alpha: 0.75)),
-        fontSize: (isCompact ? 13 : 15) * scale,
-        height: 1.5,
+        color: mutedColor,
+        fontSize: body,
+        height: 1.6,
       ),
       blockquoteDecoration: BoxDecoration(
-        color: state.isUser
-            ? Colors.white.withValues(alpha: 0.16)
-            : (context.isDark ? Colors.white10 : Colors.grey[200]),
-        borderRadius: BorderRadius.circular(4),
+        color: scheme.onSurface.withValues(alpha: isDark ? 0.04 : 0.035),
+        borderRadius: BorderRadius.circular(radius),
       ),
       blockquotePadding: EdgeInsets.symmetric(
-        horizontal: 10 * scale,
-        vertical: 8 * scale,
+        horizontal: 12 * scale,
+        vertical: gap,
       ),
       listBullet: TextStyle(
-        color: state.isUser ? Colors.white : context.colorScheme.primary,
+        color: state.isUser ? scheme.onSurface : scheme.primary,
+        fontSize: body,
       ),
+      listIndent: (isCompact ? 18 : 20) * scale,
       tableBorder: TableBorder.all(
-        color: context.theme.dividerColor.withValues(alpha: 0.2),
-        width: 1,
-      ),
-      tableBody: TextStyle(
-        fontSize: (isCompact ? 12 : 14) * scale,
-        color: context.isDark ? Colors.white.withValues(alpha: 0.8) : Colors.black87,
+        color: scheme.outlineVariant.withValues(alpha: isDark ? 0.5 : 0.7),
       ),
       tableHead: TextStyle(
-        fontSize: (isCompact ? 12 : 14) * scale,
-        fontWeight: FontWeight.w600,
-        color: context.isDark ? Colors.white : Colors.black,
+        fontSize: body - 1,
+        fontWeight: FontWeight.w700,
+        color: scheme.onSurface,
       ),
-      tableCellsPadding: EdgeInsets.all(8 * scale),
+      tableBody: TextStyle(
+        fontSize: body - 1,
+        height: 1.45,
+        color: scheme.onSurface.withValues(alpha: 0.9),
+      ),
+      tableCellsPadding: EdgeInsets.symmetric(
+        horizontal: 10 * scale,
+        vertical: 6 * scale,
+      ),
+      blockSpacing: gap,
+      horizontalRuleDecoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.7)),
+        ),
+      ),
     );
   }
 
@@ -387,6 +429,7 @@ Map<String, MarkdownElementBuilder> buildMarkdownBuilders(
       state: state,
       toolbarPart: toolbarPart,
       uiScale: scale,
+      isCompact: AiChatCompactScope.of(context),
     ),
     'table': _TableElementBuilder(uiScale: scale),
     'img': _MarkdownImageElementBuilder(
@@ -513,7 +556,7 @@ class _StreamingCursorBuilder extends MarkdownElementBuilder {
   }
 }
 
-/// 流式输出光标：以闪烁动画提示「仍在持续生成」。
+/// 流式输出光标：继承正文样式的裸 `▌`，不做着色或闪烁（对齐 Aisupass）。
 class _MarkdownStreamingCursor extends HookWidget {
   const _MarkdownStreamingCursor({required this.style});
 
@@ -521,31 +564,7 @@ class _MarkdownStreamingCursor extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = useAnimationController(
-      duration: const Duration(milliseconds: 900),
-    );
-    useEffect(() {
-      controller.repeat(reverse: true);
-      // useAnimationController 会自行 dispose，这里不能再手动 dispose。
-      return null;
-    }, const <Object>[]);
-    final animation = useMemoized(
-      () => Tween<double>(begin: 0.25, end: 1).animate(
-        CurvedAnimation(parent: controller, curve: Curves.easeInOut),
-      ),
-      <Object>[controller],
-    );
-    return FadeTransition(
-      opacity: animation,
-      child: Text(
-        '▌',
-        style: style.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          fontSize: (style.fontSize ?? 15) * 1.08,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
+    return Text('▌', style: style);
   }
 }
 
@@ -570,58 +589,70 @@ class _ThinkingMarkdownContent extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isCompact = AiChatCompactScope.of(context);
     final scale = AiChatCompactScope.scaleOf(context);
-    final expanded = useState(false);
-    final cardColor = context.isDark
-        ? Colors.white.withValues(alpha: 0.04)
-        : Colors.black.withValues(alpha: 0.035);
-    final borderColor = context.colorScheme.primary.withValues(alpha: 0.18);
+    final scheme = context.colorScheme;
+    final muted = scheme.onSurfaceVariant;
+    final expanded = useState(
+      state.streaming && answerContent.trim().isEmpty,
+    );
     final title = state.streaming
         ? (context.isZh ? '正在思考…' : 'Thinking…')
         : (context.isZh ? '思考完成' : 'Thinking complete');
     final showAnswerCursor = state.streaming && answerContent.trim().isNotEmpty;
 
+    // 避免抢占对话正文的视觉重心。
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: double.infinity,
-          margin: EdgeInsets.only(
-            bottom: answerContent.isNotEmpty ? 10 * scale : 0,
+        Padding(
+          padding: EdgeInsets.only(
+            bottom: answerContent.isNotEmpty ? 3 * scale : 2 * scale,
           ),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular((isCompact ? 10 : 12) * scale),
-            border: Border.all(color: borderColor),
-          ),
-          child: InkWell(
-            onTap: () => expanded.value = !expanded.value,
-            borderRadius: BorderRadius.circular((isCompact ? 10 : 12) * scale),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: (isCompact ? 10 : 12) * scale,
-                vertical: (isCompact ? 8 : 10) * scale,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              InkWell(
+                onTap: () => expanded.value = !expanded.value,
+                borderRadius: BorderRadius.circular(6 * scale),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 5 * scale,
+                    horizontal: 2 * scale,
+                  ),
+                  child: Row(
                     children: [
-                      Icon(
-                        Icons.psychology_alt_outlined,
-                        size: (isCompact ? 14 : 16) * scale,
-                        color: context.colorScheme.primary,
+                      SizedBox(
+                        width: 16 * scale,
+                        height: 16 * scale,
+                        child: Center(
+                          child: state.streaming
+                              ? SizedBox(
+                                  width: 12 * scale,
+                                  height: 12 * scale,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 1.6,
+                                    color: muted,
+                                  ),
+                                )
+                              : Icon(
+                                  Icons.psychology_alt_outlined,
+                                  size: 15 * scale,
+                                  color: muted,
+                                ),
+                        ),
                       ),
                       SizedBox(width: 8 * scale),
                       Expanded(
                         child: Text(
                           title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: (isCompact ? 11 : 12.5) * scale,
-                            fontWeight: FontWeight.w600,
-                            color: context.colorScheme.primary,
+                            fontSize: 12.5 * scale,
+                            height: 1.3,
+                            color: muted,
                           ),
                         ),
                       ),
@@ -629,54 +660,76 @@ class _ThinkingMarkdownContent extends HookWidget {
                         Text(
                           '${(duration!.inMilliseconds / 1000).toStringAsFixed(1)}s',
                           style: TextStyle(
-                            fontSize: (isCompact ? 10.5 : 11.5) * scale,
+                            fontSize: 10.5 * scale,
                             fontFamily: 'monospace',
-                            color: context.colorScheme.primary.withValues(alpha: 0.7),
+                            color: muted.withValues(alpha: 0.7),
                           ),
                         ),
-                        SizedBox(width: 8 * scale),
+                        SizedBox(width: 4 * scale),
                       ],
-                      Icon(
-                        expanded.value ? Icons.expand_less : Icons.expand_more,
-                        size: (isCompact ? 14 : 16) * scale,
-                        color: context.colorScheme.primary,
+                      SizedBox(
+                        width: 15 * scale,
+                        height: 15 * scale,
+                        child: Icon(
+                          expanded.value
+                              ? Icons.expand_less_rounded
+                              : Icons.expand_more_rounded,
+                          size: 15 * scale,
+                          color: muted.withValues(alpha: 0.6),
+                        ),
                       ),
                     ],
                   ),
-                  if (expanded.value) ...[
-                    SizedBox(height: (isCompact ? 8 : 10) * scale),
-                    GestureDetector(
-                      onLongPress: () => toolbarPart.showTextActionsSheet(
-                        context,
-                        title: context.l10n.aiBubbleThinkingTitle,
-                        text: thinkingContent,
-                        onRetry: state.isUser ? null : state.onRetry,
-                        onEdit: null,
-                        onDelete: state.onDelete,
-                        onRegenerate: null,
-                        onQuote: state.onQuote,
-                        rawDetails: state.rawDetails,
-                      ),
-                      child: MarkdownBody(
-                        data: thinkingContent,
-                        styleSheet: theme,
-                        selectable: false,
-                        onTapLink: (text, href, title) =>
-                            contentPart.handleMarkdownLink(context, href),
-                        builders: buildMarkdownBuilders(
-                          context,
-                          state,
-                          toolbarPart: toolbarPart,
-                          contentPart: contentPart,
-                        ),
-                        shrinkWrap: true,
-                        fitContent: true,
+                ),
+              ),
+              if (expanded.value)
+                Container(
+                  margin: EdgeInsets.only(
+                    left: 8 * scale,
+                    bottom: 4 * scale,
+                  ),
+                  padding: EdgeInsets.only(
+                    left: 10 * scale,
+                    top: 2 * scale,
+                    bottom: 2 * scale,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      left: BorderSide(
+                        color: scheme.outlineVariant.withValues(alpha: 0.6),
                       ),
                     ),
-                  ],
-                ],
-              ),
-            ),
+                  ),
+                  child: GestureDetector(
+                    onLongPress: () => toolbarPart.showTextActionsSheet(
+                      context,
+                      title: context.l10n.aiBubbleThinkingTitle,
+                      text: thinkingContent,
+                      onRetry: state.isUser ? null : state.onRetry,
+                      onEdit: null,
+                      onDelete: state.onDelete,
+                      onRegenerate: null,
+                      onQuote: state.onQuote,
+                      rawDetails: state.rawDetails,
+                    ),
+                    child: MarkdownBody(
+                      data: thinkingContent,
+                      styleSheet: theme,
+                      selectable: false,
+                      onTapLink: (text, href, title) =>
+                          contentPart.handleMarkdownLink(context, href),
+                      builders: buildMarkdownBuilders(
+                        context,
+                        state,
+                        toolbarPart: toolbarPart,
+                        contentPart: contentPart,
+                      ),
+                      shrinkWrap: true,
+                      fitContent: true,
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
         if (answerContent.isNotEmpty)

@@ -6,11 +6,13 @@ import 'package:JsxposedX/core/utils/file_picker_util.dart';
 import 'package:JsxposedX/core/themes/app_colors.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_chat_session_context.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_session_init_state.dart';
+import 'package:JsxposedX/features/ai/domain/models/chat_prompt.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_multimodal_message_codec.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_runtime_state.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_quick_actions.dart';
+import 'package:JsxposedX/features/ai/presentation/widgets/chat/chat_prompt_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -140,8 +142,8 @@ class AiChatInput extends HookConsumerWidget {
         : ((effectiveCompact ? 10 : 14) * scopeScale);
     final inputVerticalPadding = (effectiveCompact ? 6 : 10) * scopeScale;
     final inputFontSize = (effectiveCompact ? 13 : 15) * scopeScale;
-    final actionButtonSize = (effectiveCompact ? 36 : 44) * scopeScale;
-    final actionIconSize = (effectiveCompact ? 18 : 22) * scopeScale;
+    final actionButtonSize = (effectiveCompact ? 30 : 34) * scopeScale;
+    final actionIconSize = (effectiveCompact ? 16 : 18) * scopeScale;
     final sendButtonMargin = (effectiveCompact ? 6 : 8) * scopeScale;
     final maxInputLines = effectiveCompact ? 3 : 5;
     final popupMenuColor = (useOverlayFilePicker || isEmbedded)
@@ -192,6 +194,32 @@ class AiChatInput extends HookConsumerWidget {
       if (canRetryInitialization) {
         await onRetryInitialization?.call();
       }
+    }
+
+    /// 把提示词追加到已输入内容之后，并把光标移到末尾。
+    void insertPrompt(ChatPrompt prompt) {
+      final String current = textController.text;
+      final String next = current.trim().isEmpty
+          ? prompt.content
+          : '${current.trimRight()}\n${prompt.content}';
+      textController.value = TextEditingValue(
+        text: next,
+        selection: TextSelection.collapsed(offset: next.length),
+      );
+    }
+
+    /// 打开常用提示词选择器；悬浮窗走覆盖层面板宿主，宿主页面走底部弹层。
+    Future<void> openPromptSheet() async {
+      final presenter = presentSheet;
+      if (presenter != null) {
+        await presenter(
+          context: context,
+          title: context.l10n.chatPromptTitle,
+          child: ChatPromptPicker(onPick: insertPrompt, embedded: true),
+        );
+        return;
+      }
+      await showChatPromptSheet(context, onPick: insertPrompt);
     }
 
     Future<void> handleMenuAction(_AiInputMenuAction action) async {
@@ -297,10 +325,10 @@ class AiChatInput extends HookConsumerWidget {
           padding: isEmbedded
               ? EdgeInsets.zero
               : EdgeInsets.fromLTRB(
-                  16 * scopeScale,
-                  4 * scopeScale,
-                  16 * scopeScale,
-                  20 * scopeScale,
+                  24 * scopeScale,
+                  10 * scopeScale,
+                  24 * scopeScale,
+                  14 * scopeScale,
                 ),
           decoration: BoxDecoration(
             color: isEmbedded
@@ -313,21 +341,22 @@ class AiChatInput extends HookConsumerWidget {
             decoration: BoxDecoration(
               color: isEmbedded
                   ? Colors.transparent
-                  : (context.isDark
-                        ? context.colorScheme.surfaceContainerLow
-                        : Colors.white),
+                  : context.colorScheme.surfaceContainerHighest.withValues(
+                      alpha: context.isDark ? 0.35 : 0.5,
+                    ),
               borderRadius: BorderRadius.circular(
-                isEmbedded ? 0 : 12 * scopeScale,
+                isEmbedded ? 0 : 22 * scopeScale,
               ),
-              boxShadow: isEmbedded
-                  ? const []
-                  : [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
+              boxShadow: const <BoxShadow>[],
+              border: isEmbedded
+                  ? null
+                  : Border(
+                      top: BorderSide(
+                        color: context.colorScheme.outline.withValues(
+                          alpha: context.isDark ? 0.22 : 0.12,
+                        ),
                       ),
-                    ],
+                    ),
             ),
             child: Padding(
               padding: EdgeInsets.all(isEmbedded ? 0 : 4 * scopeScale),
@@ -468,6 +497,43 @@ class AiChatInput extends HookConsumerWidget {
                               Icons.add_rounded,
                               size: menuIconSize,
                               color: context.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: horizontalGap * 0.6),
+                        // 常用提示词入口：仅会话就绪时可用，流式输出中禁用。
+                        Tooltip(
+                          message: context.l10n.chatPromptTitle,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap:
+                                isStreaming ||
+                                    chatState.sessionInitState !=
+                                        AiSessionInitState.ready
+                                ? null
+                                : openPromptSheet,
+                            child: Container(
+                              width: menuButtonSize,
+                              height: menuButtonSize,
+                              decoration: BoxDecoration(
+                                color: context.isDark
+                                    ? context.colorScheme.surfaceContainerLow
+                                    : context.colorScheme.surface,
+                                borderRadius: BorderRadius.circular(
+                                  10 * scopeScale,
+                                ),
+                                border: Border.all(
+                                  color: context.colorScheme.outlineVariant
+                                      .withValues(
+                                        alpha: context.isDark ? 0.55 : 0.8,
+                                      ),
+                                ),
+                              ),
+                              child: Icon(
+                                Icons.tips_and_updates_outlined,
+                                size: menuIconSize,
+                                color: context.colorScheme.onSurfaceVariant,
+                              ),
                             ),
                           ),
                         ),

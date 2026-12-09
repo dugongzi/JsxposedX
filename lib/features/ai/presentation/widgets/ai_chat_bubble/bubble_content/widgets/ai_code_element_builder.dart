@@ -17,12 +17,14 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
   final BaseBubbleToolbarPart toolbarPart;
   final double? initialFontSize;
   final double uiScale;
+  final bool isCompact;
 
   AiCodeElementBuilder({
     required this.state,
     required this.toolbarPart,
     this.initialFontSize,
     this.uiScale = 1.0,
+    this.isCompact = false,
   });
 
   @override
@@ -95,7 +97,7 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
       );
     }
 
-    final controller = CodeLineEditingController.fromText(codeContent);
+    final controller = _CodeControllerCache.obtain(codeContent);
     final extraActions = toolbarPart.buildCodeActions(
       state: state,
       language: language,
@@ -111,7 +113,9 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
           controller: controller,
           language: language,
           readOnly: true,
-          initialFontSize: (initialFontSize ?? 13) * uiScale,
+          initialFontSize: (initialFontSize ?? 12) * uiScale,
+          // 对齐 Aisupass 聊天代码块：正文 12、移动端最高 320、桌面 380。
+          readOnlyMaxHeight: (isCompact ? 320 : 380) * uiScale,
           extraActions: extraActions,
         ),
       );
@@ -119,16 +123,53 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 4 * uiScale),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: 400 * uiScale, minHeight: 0),
-        child: AppCodeEditor(
-          controller: controller,
-          language: language,
-          readOnly: true,
-          initialFontSize: (initialFontSize ?? 13) * uiScale,
-          extraActions: extraActions,
-        ),
+      child: AppCodeEditor(
+        controller: controller,
+        language: language,
+        readOnly: true,
+        initialFontSize: (initialFontSize ?? 12) * uiScale,
+        readOnlyMaxHeight: (isCompact ? 320 : 380) * uiScale,
+        extraActions: extraActions,
       ),
     );
+  }
+}
+
+/// 代码块控制器缓存。
+///
+/// 流式输出期间 Markdown 数据每 24ms 变化一次，`MarkdownWidget` 会重新解析
+/// 整条消息并逐个调用 [AiCodeElementBuilder.visitElementAfter]；若每次都
+/// `CodeLineEditingController.fromText` 重新解析正文并分配 `CodeLines`，
+/// 长会话里所有历史代码块都会被逐帧重解析，这是聊天卡顿的直接来源之一。
+///
+/// 因此按代码内容做 LRU 缓存，让内容已稳定的历史代码块只解析一次。
+class _CodeControllerCache {
+  _CodeControllerCache._();
+
+  /// 最多缓存的代码块数量。屏幕上同时可见的代码块通常远少于该值。
+  static const int maxEntries = 8;
+
+  static final Map<String, CodeLineEditingController> _entries =
+      <String, CodeLineEditingController>{};
+
+  static CodeLineEditingController obtain(String content) {
+    final cached = _entries.remove(content);
+    if (cached != null) {
+      // 命中后重新插入，用 Map 的插入序维持「最近使用在末尾」的 LRU 语义。
+      _entries[content] = cached;
+      return cached;
+    }
+
+    final controller = CodeLineEditingController.fromText(content);
+    _entries[content] = controller;
+    if (_entries.length > maxEntries) {
+      // 淘汰最久未使用的一条。这里只解除缓存引用、不调用 dispose：
+      // 被淘汰的控制器可能仍挂在已渲染的 CodeEditor 上，一旦 dispose，
+      // 该编辑器之后的 addListener / notifyListeners 会抛
+      // 「used after being disposed」。仅丢弃引用与改造前「从不 dispose」
+      // 的行为一致，编辑器卸载后即可被正常回收。
+      _entries.remove(_entries.keys.first);
+    }
+    return controller;
   }
 }

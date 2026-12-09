@@ -43,6 +43,7 @@ abstract class BaseBubbleContainerPart {
                 scale: scopeScale,
               ),
               constraints: resolveBubbleConstraints(
+                context,
                 state,
                 isCompact: isCompact,
                 scale: scopeScale,
@@ -98,7 +99,7 @@ abstract class BaseBubbleContainerPart {
         horizontal: (isCompact ? 12 : 16) * scale,
       );
     }
-    return EdgeInsets.only(bottom: (isCompact ? 12 : 20) * scale);
+    return EdgeInsets.only(bottom: (isCompact ? 12 : 16) * scale);
   }
 
   @protected
@@ -116,24 +117,27 @@ abstract class BaseBubbleContainerPart {
     return EdgeInsets.symmetric(
       horizontal: state.isToolResult
           ? 0
-          : ((isCompact ? 12 : 16) * scale),
-      vertical: state.isLoading
-          ? ((isCompact ? 10 : 14) * scale)
-          : (state.isToolResult
-                ? 0
-                : ((isCompact ? 9 : 12) * scale)),
+          : ((isCompact ? 12 : 14) * scale),
+      vertical: state.isToolResult ? 0 : ((isCompact ? 9 : 10) * scale),
     );
   }
 
   @protected
   BoxConstraints resolveBubbleConstraints(
+    BuildContext context,
     BubbleState state, {
     required bool isCompact,
     required double scale,
   }) {
-    return BoxConstraints(
-      maxWidth: (isCompact ? 320.0 : 560.0) * scale,
-    );
+
+    final bool hasCode = state.content.contains('```');
+    final double screenWidth = MediaQuery.sizeOf(context).width;
+    final double ratio = hasCode ? 0.92 : 0.78;
+    // 桌面/平板通栏：不再区分是否带代码块，统一上限 860（对齐 Aisupass）。
+    // 紧凑态（悬浮窗/分屏）仍按屏宽比例收敛，避免撑破小窗。
+    final double cap = 860.0 * scale;
+    final double width = isCompact ? screenWidth * ratio : cap;
+    return BoxConstraints(maxWidth: width < cap ? width : cap);
   }
 
   @protected
@@ -158,40 +162,16 @@ abstract class BaseBubbleContainerPart {
       );
     }
 
-    return BoxDecoration(
-      color: state.isUser
-          ? context.colorScheme.primary
-          : (context.isDark
-                ? context.colorScheme.surfaceContainer
-                : Colors.white),
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular((isCompact ? 16 : 20) * scale),
-        topRight: Radius.circular((isCompact ? 16 : 20) * scale),
-        bottomLeft: Radius.circular(
-          state.isUser ? ((isCompact ? 16 : 20) * scale) : 6 * scale,
-        ),
-        bottomRight: Radius.circular(
-          state.isUser ? 6 * scale : ((isCompact ? 16 : 20) * scale),
-        ),
-      ),
-      border: state.isError
-          ? Border.all(
-              color: Colors.redAccent.withValues(alpha: 0.3),
-              width: 1,
-            )
-          : null,
-      boxShadow: [
-        BoxShadow(
-          color:
-              (state.isUser
-                      ? context.colorScheme.primary
-                      : (state.isError ? Colors.red : Colors.black))
-                  .withValues(alpha: 0.08),
-          blurRadius: (isCompact ? 8 : 12) * scale,
-          offset: Offset(0, (isCompact ? 3 : 4) * scale),
-        ),
-      ],
-    );
+
+    // 助手侧：无底色、无描边、无圆角的通栏正文（对齐 Aisupass），
+    // 仅错误态保留淡红底以便辨识，避免与工具栏/引用块视觉打架。
+    // 用户侧同样不画气泡：依靠右对齐 + 角色工具栏区分，不再套底色与描边。
+    if (state.isError) {
+      return BoxDecoration(
+        color: context.colorScheme.errorContainer.withValues(alpha: 0.5),
+      );
+    }
+    return null;
   }
 
   @protected

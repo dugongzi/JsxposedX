@@ -5,7 +5,7 @@ import 'package:JsxposedX/features/ai/domain/events/ai_stream_event.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
 
 void main() {
-  test('publishes text deltas immediately without losing content', () async {
+  test('coalesces text deltas and keeps every delta when flushed', () async {
     final accumulator = AiStreamAccumulator(
       requestId: 'r1',
       publishInterval: const Duration(hours: 1),
@@ -31,9 +31,10 @@ void main() {
       ),
     );
 
-    expect(snapshots, hasLength(3));
+    // 正文增量按 publishInterval 合并，不会逐条推送。
+    expect(snapshots, hasLength(1));
     accumulator.flush();
-    expect(snapshots, hasLength(3));
+    expect(snapshots, hasLength(2));
     expect(snapshots.last.text, '你好');
     expect(snapshots.last.sequence, 2);
 

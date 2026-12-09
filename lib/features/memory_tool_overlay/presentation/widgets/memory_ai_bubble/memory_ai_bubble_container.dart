@@ -34,6 +34,7 @@ class MemoryAiBubbleContainerPart extends BaseBubbleContainerPart {
 
   @override
   BoxConstraints resolveBubbleConstraints(
+    BuildContext context,
     BubbleState state, {
     required bool isCompact,
     required double scale,

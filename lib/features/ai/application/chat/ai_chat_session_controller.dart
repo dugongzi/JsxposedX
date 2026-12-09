@@ -312,6 +312,18 @@ class AiChatSessionController {
     await deleteMessage(messageId);
   }
 
+  /// 重命名当前会话。标题同时写入持久层与会话状态，避免后续一轮 run 完成时
+  /// 用旧标题回写覆盖；不改动 updatedAt，列表顺序保持不变。
+  Future<void> renameConversation(String title) async {
+    final trimmed = title.trim();
+    if (trimmed.isEmpty) return;
+    final conversation = _state.conversation;
+    if (conversation == null || conversation.title == trimmed) return;
+    final updated = conversation.copyWith(title: trimmed);
+    await _conversationRepository.saveConversation(updated);
+    _emit(_state.copyWith(conversation: updated));
+  }
+
   /// 以非破坏性方式接续被中断的 assistant 轮次：不删除任何历史消息，
   /// 发送与当前语言匹配的“继续”指令，基于中断前的上下文继续推进任务。
   Future<void> continueGeneration(String messageId, {bool isZh = true}) async {
@@ -536,8 +548,15 @@ class AiChatSessionController {
         parentId: parentId,
         createdAt: assistantCreatedAt,
       );
-      await _conversationRepository.saveMessage(placeholder);
       final visibleMessages = [...workingHistory, placeholder];
+      // 占位消息的落库属于纯持久化动作，不参与首字生成，不能排在请求之前
+      // 串行等待（DB 慢时这段 await 直接变成“首字延迟”）。这里挂到消息落库
+      // 链上异步执行：链路保证占位写入一定早于 checkpoint 与最终消息
+      // （_finishRun 会先 await _checkpointTail 再写成品），因此不会出现
+      // 晚到的占位覆盖已完成内容。
+      _checkpointTail = _checkpointTail
+          .then((_) => _conversationRepository.saveMessage(placeholder))
+          .catchError((Object _) {});
       final requestMessages = _contextBuilder
           .buildWithStats(
             assistant: assistant,

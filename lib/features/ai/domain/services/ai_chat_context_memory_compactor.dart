@@ -29,7 +29,9 @@ class AiChatContextMemoryCompactor {
     // 【实际计算】
     // 由 AiChatContextBuilder 根据 model.limits.contextTokens 动态计算
     // 并覆盖此处的 maxMemoryTokens 默认值
-    this.maxToolCallEntries = kMaxMaxToolRounds,
+    // 注意：不要复用 kMaxMaxToolRounds。工具轮数预算已放宽到 500，但记忆是
+    // 补偿层，实际保留条数由 maxMemoryTokens 裁剪，这里独立取 50 条即可。
+    this.maxToolCallEntries = 50,
     this.maxToolFindingEntries = 15,
     this.maxGoalEntries = 8,
     this.maxConclusionEntries = 12,

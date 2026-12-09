@@ -75,7 +75,8 @@ class AppCodeEditor extends HookWidget {
     // 为只读模式（展示模式）计算自适应高度
     double? editorHeight;
     if (readOnly) {
-      final lineCount = controller.text.split('\n').length;
+      // 直接读已解析好的 CodeLines 行数，避免 controller.text 全量拼接再切分。
+      final lineCount = controller.codeLines.length;
       final toolbarHeight = showReadOnlyToolbar ? 36.h : 0.0;
       // 1.5 倍行高比例 + 工具栏 + padding + 额外缓冲空间
       final contentHeight =

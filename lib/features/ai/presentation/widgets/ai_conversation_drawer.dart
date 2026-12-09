@@ -3,6 +3,7 @@ import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/ai_conversation_export_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
+import 'package:JsxposedX/features/ai/presentation/states/ai_chat_runtime_state.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_quick_settings_menu.dart';
 import 'package:JsxposedX/features/app/presentation/providers/app_query_provider.dart';
 import 'package:material_ui/material_ui.dart';
@@ -224,6 +225,8 @@ class AiConversationDrawer extends HookConsumerWidget {
                       itemBuilder: (context, index) {
                         final session = sessions[index];
                         final isActive = session.id == currentId;
+                        // 后台执行的会话在列表上以角标提示，当前会话不显示角标。
+                        final jobStatus = chatState.sessionJobs[session.id];
                         
                         // 预计算一些值，减少重复访问 context
                         final primaryColor = context.colorScheme.primary;
@@ -394,6 +397,14 @@ class AiConversationDrawer extends HookConsumerWidget {
                                         ],
                                       ),
                                     ),
+                                    if (jobStatus != null)
+                                      Padding(
+                                        padding: EdgeInsets.only(left: 8.w),
+                                        child: _SessionJobBadge(
+                                          status: jobStatus,
+                                          isZh: context.isZh,
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),
@@ -428,18 +439,27 @@ class AiConversationDrawer extends HookConsumerWidget {
 
   void _showSessionMenu(BuildContext context, WidgetRef ref, String conversationId, String sessionName) {
     final isZh = context.isZh;
-    
+
     showModalBottomSheet(
       context: context,
-      builder: (context) => SafeArea(
+      // 弹层内的动作使用外层 context：sheet 自身的 context 在 pop 后即将失效。
+      builder: (sheetContext) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(isZh ? '重命名' : 'Rename'),
+              onTap: () {
+                Navigator.pop(sheetContext);
+                _promptRename(context, ref, conversationId, sessionName);
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.file_download_outlined),
               title: Text(isZh ? '导出为 Markdown' : 'Export as Markdown'),
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(sheetContext);
                 _exportSession(context, ref, conversationId, sessionName, isMarkdown: true);
               },
             ),
@@ -447,7 +467,7 @@ class AiConversationDrawer extends HookConsumerWidget {
               leading: const Icon(Icons.code),
               title: Text(isZh ? '导出为 JSON' : 'Export as JSON'),
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(sheetContext);
                 _exportSession(context, ref, conversationId, sessionName, isMarkdown: false);
               },
             ),
@@ -455,6 +475,53 @@ class AiConversationDrawer extends HookConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 弹出重命名对话框，确认后写回会话标题。
+  Future<void> _promptRename(
+    BuildContext context,
+    WidgetRef ref,
+    String conversationId,
+    String currentName,
+  ) async {
+    final isZh = context.isZh;
+    final textController = TextEditingController(text: currentName)
+      ..selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: currentName.length,
+      );
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isZh ? '重命名对话' : 'Rename Conversation'),
+        content: TextField(
+          controller: textController,
+          autofocus: true,
+          maxLength: 60,
+          textInputAction: TextInputAction.done,
+          decoration: InputDecoration(
+            hintText: isZh ? '输入新的对话名称' : 'Enter a new name',
+          ),
+          onSubmitted: (value) => Navigator.pop(dialogContext, value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, textController.text),
+            child: Text(context.l10n.confirm),
+          ),
+        ],
+      ),
+    );
+    if (result == null) return;
+    final title = result.trim();
+    if (title.isEmpty || title == currentName) return;
+    await ref
+        .read(aiChatRuntimeProvider(packageName: packageName).notifier)
+        .renameSession(conversationId, title);
   }
 
   Future<void> _exportSession(
@@ -548,6 +615,102 @@ class AiConversationDrawer extends HookConsumerWidget {
         SmartDialog.showToast('${isZh ? '导出失败' : 'Export failed'}: $e');
       }
     }
+  }
+}
+
+/// 会话后台执行状态角标：告知用户哪些会话仍在接收或等待处理。
+///
+/// 「接收中」是唯一持续进行中的状态，圆点做呼吸闪烁；其余状态为静态提示，
+/// 避免多个角标同时跳动分散注意力。
+class _SessionJobBadge extends StatefulWidget {
+  const _SessionJobBadge({required this.status, required this.isZh});
+
+  final AiSessionJobStatus status;
+  final bool isZh;
+
+  @override
+  State<_SessionJobBadge> createState() => _SessionJobBadgeState();
+}
+
+class _SessionJobBadgeState extends State<_SessionJobBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 850),
+      lowerBound: 0.35,
+      upperBound: 1.0,
+    );
+    _syncPulse();
+  }
+
+  @override
+  void didUpdateWidget(covariant _SessionJobBadge oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.status != widget.status) _syncPulse();
+  }
+
+  void _syncPulse() {
+    if (widget.status == AiSessionJobStatus.running) {
+      _pulse.repeat(reverse: true);
+      return;
+    }
+    _pulse.stop();
+    _pulse.value = 1.0;
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final (Color color, String label) = switch (widget.status) {
+      AiSessionJobStatus.running => (
+        context.colorScheme.primary,
+        widget.isZh ? '接收中' : 'Receiving',
+      ),
+      AiSessionJobStatus.awaitingApproval ||
+      AiSessionJobStatus.awaitingAnswer => (
+        Colors.orange,
+        widget.isZh ? '待审批' : 'Pending',
+      ),
+      AiSessionJobStatus.completed => (
+        Colors.green,
+        widget.isZh ? '已完成' : 'Done',
+      ),
+      AiSessionJobStatus.failed => (
+        context.colorScheme.error,
+        widget.isZh ? '失败' : 'Failed',
+      ),
+      AiSessionJobStatus.idle => (Colors.transparent, ''),
+    };
+    if (widget.status == AiSessionJobStatus.idle) {
+      return const SizedBox.shrink();
+    }
+
+    final dot = Container(
+      width: 8.sp,
+      height: 8.sp,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.status == AiSessionJobStatus.running)
+          FadeTransition(opacity: _pulse, child: dot)
+        else
+          dot,
+        SizedBox(width: 4.w),
+        Text(label, style: TextStyle(fontSize: 10.sp, color: color)),
+      ],
+    );
   }
 }
 

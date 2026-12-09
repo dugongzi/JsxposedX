@@ -30,6 +30,8 @@ import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_pr
 import 'package:JsxposedX/features/ai/presentation/mappers/ai_chat_view_message_mapper.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_runtime_state.dart';
 import 'package:JsxposedX/features/ai/presentation/states/ai_chat_session_view.dart';
+import 'package:JsxposedX/features/ai/presentation/states/ai_chat_view_message.dart';
+import 'package:JsxposedX/features/ai/presentation/states/ai_tool_invocation_view.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -68,16 +70,45 @@ class AiChatAction extends _$AiChatAction {
       StreamController<bool>.broadcast();
   final Set<String> _migratedPackages = <String>{};
 
-  AiChatSessionController? _sessionController;
-  StreamSubscription<AiChatSessionState>? _sessionSubscription;
+  /// 每个会话的执行体。与 Aisupass 同源：单例 notifier 内用 Map 并发管理多个
+  /// 会话，切走一个会话不会打断它的流式接收。键为会话 id。
+  final Map<String, _SessionJob> _jobs = <String, _SessionJob>{};
+
+  /// 活跃后台 job 上限：超出后淘汰最久未访问且 idle 的会话，避免多路连接
+  /// 长期占用内存与电量。全部忙碌时允许临时超出，不阻塞用户。
+  static const int _maxJobs = 3;
+
   AiChatSessionEnvironment? _environment;
   AiChatEnvironmentSnapshot? _lastSnapshot;
-  bool _sessionReady = false;
   bool _disposed = false;
+
+  /// 当前正在查看的会话执行体；没有则返回 null。
+  _SessionJob? get _currentJob => _jobs[state.currentSessionId];
+
+  /// 当前会话的控制器。保留该 getter 以兼容既有调用点。
+  AiChatSessionController? get _sessionController => _currentJob?.controller;
+
+  /// 当前会话是否已完成初始化。
+  bool get _sessionReady => _currentJob?.ready ?? false;
 
   /// 记录最近一次发送是否携带图片：带图片的请求失败后需要提示用户
   /// 为该模型配置图片能力，避免用户不知道“整个对话为什么废了”。
   bool _lastSendHadImage = false;
+
+  /// 流式正文的当前累积值。仅作为气泡重新挂载时 useState 的种子，
+  /// 不放进 state，避免每次增量都触发一次状态通知。
+  String _lastStreamingContent = '';
+
+  // ── 流式增量映射缓存 ────────────────────────────────────────────────
+  // 流式期间 next.messages 的引用保持不变（freezed copyWith 未传 messages），
+  // 因此只在会话/消息/阶段真正变化时才重新 mapHistory；否则复用缓存，
+  // 且仅当流式消息的可视元信息变化时才重建展示列表。
+  String? _mappedConversationId;
+  List<standard.AiMessage>? _mappedSource;
+  AiChatSessionPhase? _mappedPhase;
+  String? _mappedStreamingId;
+  List<AiChatViewMessage>? _displayCache;
+  AiChatViewMessage? _cachedStreaming;
 
   Stream<String> get streamingContentStream =>
       _streamingContentController.stream;
@@ -85,13 +116,20 @@ class AiChatAction extends _$AiChatAction {
   Stream<bool> get streamingThinkingStream =>
       _streamingThinkingController.stream;
 
+  /// 流式正文的当前累积值，仅供重新挂载的气泡在 useState 初始化时作为
+  /// 种子；不参与状态通知，也不触发重建。
+  String get streamingTextSnapshot => _lastStreamingContent;
+
   @override
   AiChatRuntimeState build({required String packageName}) {
     _disposed = false;
     ref.onDispose(() {
       _disposed = true;
-      unawaited(_sessionSubscription?.cancel());
-      unawaited(_sessionController?.close());
+      for (final job in _jobs.values) {
+        unawaited(job.subscription?.cancel());
+        unawaited(job.controller.close());
+      }
+      _jobs.clear();
       unawaited(_streamingContentController.close());
       unawaited(_streamingThinkingController.close());
     });
@@ -338,10 +376,7 @@ class AiChatAction extends _$AiChatAction {
   List<AiChatSessionView> getSessions() => state.sessions;
 
   Future<void> switchSession(String sessionId) async {
-    if (state.isStreaming) {
-      state = state.copyWith(error: '请先停止当前响应，再切换会话');
-      return;
-    }
+    if (sessionId == state.currentSessionId) return;
     final conversation = await ref
         .read(aiConversationRepositoryV2Provider)
         .getConversation(sessionId);
@@ -349,6 +384,8 @@ class AiChatAction extends _$AiChatAction {
       state = state.copyWith(error: '会话不存在或不属于当前逆向目标');
       return;
     }
+    final previousId = state.currentSessionId;
+    final previousJob = _jobs[previousId];
     _clearStreaming();
     state = state.copyWith(
       currentSessionId: sessionId,
@@ -363,23 +400,46 @@ class AiChatAction extends _$AiChatAction {
       contextStats: const AiChatContextStats(),
       contextVersion: AiChatSessionContext.currentVersion,
     );
-    await _attachSession();
+    // 旧会话若仍在后台接收/等待审批，转为列表角标继续提示用户。
+    if (previousJob != null) {
+      _publishJobStatus(previousId!, previousJob.status);
+    }
+    await _ensureJob(sessionId);
+    final job = _jobs[sessionId];
+    if (job != null) {
+      // 回放实时状态时会按实际阶段刷新角标（完成态在此视为已读）。
+      _applySessionState(job.last);
+    } else {
+      // 执行体尚未建立（环境未就绪）：清掉旧的「已完成」等残留角标。
+      _publishJobStatus(sessionId, AiSessionJobStatus.idle);
+    }
   }
 
+  /// 环境/配置变化时重建当前会话的执行体；其它会话的后台 job 保持不动。
   Future<void> _attachSession() async {
     final sessionId = state.currentSessionId;
+    if (_disposed || sessionId == null || _environment == null) return;
+    final existing = _jobs.remove(sessionId);
+    await existing?.subscription?.cancel();
+    await existing?.controller.close();
+    await _ensureJob(sessionId);
+    final job = _jobs[sessionId];
+    if (job != null) _applySessionState(job.last);
+  }
+
+  /// 取得（必要时创建）指定会话的执行体。存在即复用，绝不打断其它会话。
+  Future<void> _ensureJob(String sessionId) async {
+    if (_disposed) return;
     final environment = _environment;
-    if (_disposed || sessionId == null || environment == null) return;
+    if (environment == null) return;
+    final existing = _jobs[sessionId];
+    if (existing != null) {
+      existing.lastTouched = DateTime.now();
+      return;
+    }
+    _evictIdleJobsIfNeeded();
 
-    _sessionReady = false;
-    final previousSubscription = _sessionSubscription;
-    final previousController = _sessionController;
-    _sessionSubscription = null;
-    _sessionController = null;
-    await previousSubscription?.cancel();
-    await previousController?.close();
-
-    AiChatSessionController? controller;
+    final AiChatSessionController controller;
     try {
       controller = AiChatSessionController(
         conversationId: sessionId,
@@ -390,27 +450,40 @@ class AiChatAction extends _$AiChatAction {
         environment: environment,
         onContextAssembled: _handleContextAssembled,
       );
-      _sessionController = controller;
-      _sessionSubscription = controller.states.listen(_applySessionState);
+    } catch (error) {
+      _failJobInit(sessionId, error);
+      return;
+    }
+    final job = _SessionJob(controller: controller);
+    _jobs[sessionId] = job;
+    job.subscription = controller.states.listen(_applySessionState);
+    try {
       await controller.initialize();
-      if (!identical(_sessionController, controller)) {
+      if (!identical(_jobs[sessionId], job)) {
+        // 初始化期间该 job 已被替换或删除。
         await controller.close();
         return;
       }
-      _sessionReady = true;
+      job.ready = true;
       _applySessionState(controller.state);
     } catch (error) {
-      if (controller != null && !identical(_sessionController, controller)) {
+      if (!identical(_jobs[sessionId], job)) {
         await controller.close();
         return;
       }
-      _sessionReady = false;
-      state = state.copyWith(
-        error: '标准 AI 会话初始化失败：$error',
-        isStreaming: false,
-        lastResponseIssue: AiResponseIssue.toolInitError,
-      );
+      _jobs.remove(sessionId);
+      await controller.close();
+      _failJobInit(sessionId, error);
     }
+  }
+
+  void _failJobInit(String sessionId, Object error) {
+    if (_disposed || sessionId != state.currentSessionId) return;
+    state = state.copyWith(
+      error: '标准 AI 会话初始化失败：$error',
+      isStreaming: false,
+      lastResponseIssue: AiResponseIssue.toolInitError,
+    );
   }
 
   /// 写入当前会话真实的上下文状态：组装统计（token 预算/裁剪/参与层）
@@ -428,52 +501,120 @@ class AiChatAction extends _$AiChatAction {
     );
   }
 
-  /// 上下文状态逐字段比较成本高，这里以持久化 JSON 作为等价性基准，
-  /// 既能覆盖嵌套结构，又能避免无变化时的重复重建。
+  /// 上下文状态逐字段比较成本高，这里先用字段级浅比较做前置短路，
+  /// 仅在无法判定相等时，才以持久化 JSON 作为等价性基准兜底，
+  /// 避免无变化时的重复全量 encode。
   static bool _sameContext(
     AiChatSessionContext left,
     AiChatSessionContext right,
   ) {
     if (identical(left, right)) return true;
+    if (left.version == right.version &&
+        left.sessionRules == right.sessionRules &&
+        left.migratedFromLegacySummary == right.migratedFromLegacySummary &&
+        identical(left.pinnedContext, right.pinnedContext) &&
+        identical(left.sessionMemory, right.sessionMemory) &&
+        identical(left.taskState, right.taskState) &&
+        identical(left.recentMessages, right.recentMessages) &&
+        identical(left.toolTrace, right.toolTrace) &&
+        identical(left.checkpoint, right.checkpoint) &&
+        identical(left.stats, right.stats)) {
+      return true;
+    }
     return jsonEncode(left.toStorageJson()) ==
         jsonEncode(right.toStorageJson());
   }
 
   void _applySessionState(AiChatSessionState next) {
-    if (_disposed || next.conversationId != state.currentSessionId) return;
-    var display = _viewMapper.mapHistory(next.messages, phase: next.phase);
+    if (_disposed) return;
+    final job = _jobs[next.conversationId];
+    if (job == null) return;
+
+    job.last = next;
+    final derived = _jobStatusOf(next, job.status);
+
+    // 后台会话不在视图内：只维护列表角标，不做任何渲染。
+    if (next.conversationId != state.currentSessionId) {
+      if (derived != job.status) {
+        job.status = derived;
+        _publishJobStatus(next.conversationId, derived);
+      }
+      return;
+    }
+    // 当前会话正被查看：完成态即时视为已读，不残留「已完成」角标；
+    // 其余状态（接收中/待审批/失败）如实记录，并同步到列表角标。
+    job.status = derived == AiSessionJobStatus.completed
+        ? AiSessionJobStatus.idle
+        : derived;
+    _publishJobStatus(next.conversationId, job.status);
+
     final snapshot = next.runSnapshot;
+    final sourceUnchanged =
+        next.conversationId == _mappedConversationId &&
+        identical(next.messages, _mappedSource) &&
+        next.phase == _mappedPhase &&
+        next.activeAssistantMessageId == _mappedStreamingId;
+
+    AiChatViewMessage? streaming;
     if (snapshot != null) {
       final id = next.activeAssistantMessageId ?? 'standard-streaming';
-      final streaming = _viewMapper.mapStreaming(
-        messageId: id,
-        snapshot: snapshot,
-      );
-      final index = display.indexWhere((message) => message.id == id);
-      if (index < 0) {
-        display = [...display, streaming];
-      } else {
-        final updated = List.of(display);
-        updated[index] = streaming;
-        display = updated;
-      }
+      streaming = _viewMapper.mapStreaming(messageId: id, snapshot: snapshot);
+      // 正文通过独立流驱动气泡，状态层无需逐 token 重建。
       _pushStreaming(streaming.content);
       _pushThinking(snapshot.reasoning.isNotEmpty && snapshot.text.isEmpty);
+
+      // 消息、阶段、流式消息都没变，且除正文外没有可视变化：
+      // 直接跳过 state 更新，避免每个 token 触发整棵子树重建。
+      if (sourceUnchanged && _sameStreamingVisual(_cachedStreaming, streaming)) {
+        return;
+      }
+    } else if (sourceUnchanged) {
+      // 无活跃 run 且消息/阶段都没变，只需确保流式通道已清空。
+      _clearStreaming();
+      return;
     }
 
-    final streaming =
+    // 展示列表：消息未变时复用缓存（跳过全量 mapHistory），再把最新的
+    // 流式消息写回对应位置。两处都复制成可增长列表，便于就地替换。
+    final display = sourceUnchanged
+        ? List<AiChatViewMessage>.of(
+            _displayCache ?? const <AiChatViewMessage>[],
+          )
+        : List<AiChatViewMessage>.of(
+            _viewMapper.mapHistory(next.messages, phase: next.phase),
+          );
+    if (streaming != null) {
+      final index = display.indexWhere((message) => message.id == streaming!.id);
+      if (index < 0) {
+        display.add(streaming);
+      } else {
+        display[index] = streaming;
+      }
+    }
+
+    final streamingPhase =
         next.phase == AiChatSessionPhase.requesting ||
         next.phase == AiChatSessionPhase.streaming ||
         next.phase == AiChatSessionPhase.cancelling ||
         next.phase == AiChatSessionPhase.awaitingToolApproval ||
         next.phase == AiChatSessionPhase.awaitingUserAnswer;
-    if (!streaming && snapshot == null) _clearStreaming();
+    if (!streamingPhase && snapshot == null) _clearStreaming();
+
+    // 刷新缓存供下一个 token 复用。
+    _mappedConversationId = next.conversationId;
+    _mappedSource = next.messages;
+    _mappedPhase = next.phase;
+    _mappedStreamingId = next.activeAssistantMessageId;
+    _cachedStreaming = streaming;
+    final viewMessages = List<AiChatViewMessage>.unmodifiable(display);
+    _displayCache = viewMessages;
+
     state = state.copyWith(
-      sessions: _updatedSessions(next.conversation),
+      sessions: _sessionsIfChanged(next.conversation),
       standardMessages: List<standard.AiMessage>.unmodifiable(next.messages),
-      viewMessages: List.unmodifiable(display),
+      viewMessages: viewMessages,
       hasOlderMessages: next.hasOlderMessages,
-      isStreaming: streaming,
+      isStreaming: streamingPhase,
       error: next.failure == null
           ? null
           : LegacyAiConversationMigrator.describeAiFailure(next.failure!),
@@ -490,17 +631,44 @@ class AiChatAction extends _$AiChatAction {
     );
   }
 
-  List<AiChatSessionView> _updatedSessions(
+  /// 就地替换会话标题，保持列表顺序不变（重命名不改变更新时间）。
+  void _replaceSessionTitle(String sessionId, String title) {
+    final index = state.sessions.indexWhere((item) => item.id == sessionId);
+    if (index < 0) return;
+    final existing = state.sessions[index];
+    if (existing.name == title) return;
+    final sessions = List<AiChatSessionView>.from(state.sessions);
+    sessions[index] = AiChatSessionView(
+      id: existing.id,
+      name: title,
+      scopeId: existing.scopeId,
+      updatedAt: existing.updatedAt,
+    );
+    state = state.copyWith(sessions: List.unmodifiable(sessions));
+  }
+
+  /// 会话列表仅在名称或更新时间变化时才重建，避免流式期间逐 token 排序。
+  List<AiChatSessionView> _sessionsIfChanged(
     standard.AiConversation? conversation,
   ) {
     if (conversation == null) return state.sessions;
+    final updatedAt = conversation.updatedAt.toLocal();
+    final index = state.sessions.indexWhere(
+      (item) => item.id == conversation.id,
+    );
+    if (index >= 0) {
+      final existing = state.sessions[index];
+      if (existing.name == conversation.title &&
+          existing.updatedAt == updatedAt) {
+        return state.sessions;
+      }
+    }
     final sessions = List<AiChatSessionView>.from(state.sessions);
-    final index = sessions.indexWhere((item) => item.id == conversation.id);
     final mapped = AiChatSessionView(
       id: conversation.id,
       name: conversation.title,
       scopeId: packageName,
-      updatedAt: conversation.updatedAt.toLocal(),
+      updatedAt: updatedAt,
     );
     if (index < 0) {
       sessions.add(mapped);
@@ -509,6 +677,117 @@ class AiChatAction extends _$AiChatAction {
     }
     sessions.sort((left, right) => right.updatedAt.compareTo(left.updatedAt));
     return List<AiChatSessionView>.unmodifiable(sessions);
+  }
+
+  /// 判断两条流式视图消息在“除正文以外”的可视信息上是否一致。
+  /// 正文由独立流驱动；只有工具轨迹、错误态、传输轨迹等元信息变化时，
+  /// 才必须重建展示列表。
+  static bool _sameStreamingVisual(
+    AiChatViewMessage? previous,
+    AiChatViewMessage next,
+  ) {
+    if (previous == null) return false;
+    if (identical(previous, next)) return true;
+    return previous.id == next.id &&
+        previous.isError == next.isError &&
+        previous.errorHint == next.errorHint &&
+        previous.transportTrace == next.transportTrace &&
+        _sameToolInvocations(previous.toolInvocations, next.toolInvocations);
+  }
+
+  static bool _sameToolInvocations(
+    List<AiToolInvocationView> left,
+    List<AiToolInvocationView> right,
+  ) {
+    if (identical(left, right)) return true;
+    if (left.length != right.length) return false;
+    for (var i = 0; i < left.length; i++) {
+      final a = left[i];
+      final b = right[i];
+      if (a.callId != b.callId ||
+          a.status != b.status ||
+          a.argumentsJson != b.argumentsJson ||
+          a.resultContent != b.resultContent) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// 由会话阶段推导后台角标状态。[previous] 用于识别「运行结束」这一迁移：
+  /// 从接收/待处理回到 ready 视为「已完成」。
+  static AiSessionJobStatus _jobStatusOf(
+    AiChatSessionState next,
+    AiSessionJobStatus previous,
+  ) {
+    switch (next.phase) {
+      case AiChatSessionPhase.loading:
+      case AiChatSessionPhase.requesting:
+      case AiChatSessionPhase.streaming:
+      case AiChatSessionPhase.cancelling:
+        return AiSessionJobStatus.running;
+      case AiChatSessionPhase.awaitingToolApproval:
+        return AiSessionJobStatus.awaitingApproval;
+      case AiChatSessionPhase.awaitingUserAnswer:
+        return AiSessionJobStatus.awaitingAnswer;
+      case AiChatSessionPhase.failed:
+        return AiSessionJobStatus.failed;
+      case AiChatSessionPhase.ready:
+        if (previous == AiSessionJobStatus.running ||
+            previous == AiSessionJobStatus.awaitingApproval ||
+            previous == AiSessionJobStatus.awaitingAnswer) {
+          return AiSessionJobStatus.completed;
+        }
+        return previous;
+    }
+  }
+
+  static bool _isBusyStatus(AiSessionJobStatus status) =>
+      status == AiSessionJobStatus.running ||
+      status == AiSessionJobStatus.awaitingApproval ||
+      status == AiSessionJobStatus.awaitingAnswer;
+
+  /// 把某个会话的执行态写入 [AiChatRuntimeState.sessionJobs]，仅在真正变化时
+  /// 通知。[AiSessionJobStatus.idle] 表示移除角标。
+  ///
+  /// 当前会话同样写入：抽屉是跨会话总览，正在接收的会话必须能在列表里看到
+  /// 「加载中」动画，否则用户切走后无法判断哪个会话还在跑。
+  void _publishJobStatus(String sessionId, AiSessionJobStatus status) {
+    if (_disposed || !ref.mounted) return;
+    final current = state.sessionJobs;
+    final existing = current[sessionId];
+    if (status == AiSessionJobStatus.idle) {
+      if (existing == null) return;
+      final next = Map<String, AiSessionJobStatus>.of(current)
+        ..remove(sessionId);
+      state = state.copyWith(sessionJobs: next);
+      return;
+    }
+    if (existing == status) return;
+    final next = Map<String, AiSessionJobStatus>.of(current)
+      ..[sessionId] = status;
+    state = state.copyWith(sessionJobs: next);
+  }
+
+  /// 活跃 job 达到上限时，关闭最久未访问且处于 idle 的会话执行体。
+  /// 全部忙碌时不淘汰（允许临时超出），以免打断正在接收的会话。
+  void _evictIdleJobsIfNeeded() {
+    if (_jobs.length < _maxJobs) return;
+    String? victimId;
+    DateTime? oldest;
+    for (final entry in _jobs.entries) {
+      if (entry.key == state.currentSessionId) continue;
+      if (entry.value.status != AiSessionJobStatus.idle) continue;
+      final touched = entry.value.lastTouched;
+      if (oldest == null || touched.isBefore(oldest)) {
+        oldest = touched;
+        victimId = entry.key;
+      }
+    }
+    if (victimId == null) return;
+    final victim = _jobs.remove(victimId);
+    unawaited(victim?.subscription?.cancel());
+    unawaited(victim?.controller.close());
   }
 
   AiResponseIssue? _issueFor(standard.AiFailure? failure) {
@@ -660,7 +939,8 @@ class AiChatAction extends _$AiChatAction {
       submitAnswer(<String>[text.trim()]);
       return;
     }
-    if (state.isStreaming) return;
+    // 只拦截「当前会话」正在执行的请求；其它会话的后台 job 不影响本会话发送。
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     if (state.currentSessionId == null) {
       await createSession(
         '新对话 ${DateTime.now().hour}:${DateTime.now().minute}',
@@ -758,7 +1038,7 @@ class AiChatAction extends _$AiChatAction {
   /// 用于模型确实不支持图片的场景：用户不必重新组织文案，直接以纯文本
   /// 继续这一轮对话。
   Future<void> resendLastTurnWithoutImage() async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final index = state.standardMessages.lastIndexWhere(
       (message) => message.role == standard.AiMessageRole.user,
     );
@@ -788,7 +1068,7 @@ class AiChatAction extends _$AiChatAction {
     required String messageId,
     required String updatedText,
   }) async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final index = state.standardMessages.indexWhere(
       (message) =>
           message.id == messageId &&
@@ -824,7 +1104,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   Future<void> retryByMessageId(String messageId) async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final controller = _readyController();
     if (controller == null) return;
     try {
@@ -840,7 +1120,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   Future<void> deleteMessage(String messageId) async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final controller = _readyController();
     if (controller == null) return;
     try {
@@ -853,7 +1133,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   Future<void> clearAssistantResponse(String messageId) async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final controller = _readyController();
     if (controller == null) return;
     try {
@@ -864,7 +1144,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   Future<void> continueGeneration(String messageId) async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final controller = _readyController();
     if (controller == null) return;
     try {
@@ -875,7 +1155,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   Future<void> retryLastTurn() async {
-    if (state.isStreaming) return;
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
     final controller = _readyController();
     if (controller == null) return;
     // 存在中断/失败的 assistant 轮次时，不回退会话，
@@ -911,7 +1191,8 @@ class AiChatAction extends _$AiChatAction {
   bool _resolveIsZh() => ref.read(localeProvider).languageCode == 'zh';
 
   Future<void> stopStreaming() async {
-    if (!state.isStreaming) return;
+    // 只取消当前会话正在进行的请求；后台会话的流式由用户切进去后再自行停止。
+    if (_currentJob?.status != AiSessionJobStatus.running) return;
     final controller = _readyController(showError: false);
     if (controller == null) {
       state = state.copyWith(
@@ -949,18 +1230,40 @@ class AiChatAction extends _$AiChatAction {
     controller?.submitAnswer(answers);
   }
 
+  /// 重命名会话。存在活跃执行体时交给控制器处理：会话状态与持久层一起改，
+  /// 避免后续一轮 run 完成时用旧标题回写覆盖；否则直接改持久层。
+  Future<void> renameSession(String sessionId, String newTitle) async {
+    final title = newTitle.trim();
+    if (title.isEmpty) return;
+    final repository = ref.read(aiConversationRepositoryV2Provider);
+    final job = _jobs[sessionId];
+    if (job != null && job.ready) {
+      await job.controller.renameConversation(title);
+    } else {
+      final conversation = await repository.getConversation(sessionId);
+      if (conversation == null || conversation.scopeId != packageName) {
+        state = state.copyWith(error: '会话不存在或不属于当前逆向目标');
+        return;
+      }
+      if (conversation.title == title) return;
+      await repository.saveConversation(conversation.copyWith(title: title));
+    }
+    _replaceSessionTitle(sessionId, title);
+  }
+
   Future<void> deleteSession(String sessionId) async {
-    if (state.currentSessionId == sessionId && state.isStreaming) {
-      state = state.copyWith(error: '请先停止当前响应，再删除会话');
+    final job = _jobs[sessionId];
+    // 后台会话同样不能被删除：正在接收/等待审批时删掉会打断执行体。
+    if (job != null && _isBusyStatus(job.status)) {
+      state = state.copyWith(error: '请先停止该会话的响应，再删除会话');
       return;
     }
-    if (state.currentSessionId == sessionId) {
-      await _sessionSubscription?.cancel();
-      await _sessionController?.close();
-      _sessionSubscription = null;
-      _sessionController = null;
-      _sessionReady = false;
+    if (job != null) {
+      _jobs.remove(sessionId);
+      await job.subscription?.cancel();
+      await job.controller.close();
     }
+    _publishJobStatus(sessionId, AiSessionJobStatus.idle);
     await ref
         .read(aiConversationRepositoryV2Provider)
         .deleteConversation(sessionId);
@@ -1050,6 +1353,7 @@ class AiChatAction extends _$AiChatAction {
   }
 
   void _pushStreaming(String content) {
+    _lastStreamingContent = content;
     if (!_streamingContentController.isClosed) {
       _streamingContentController.add(content);
     }
@@ -1065,6 +1369,29 @@ class AiChatAction extends _$AiChatAction {
     _pushStreaming('');
     _pushThinking(false);
   }
+}
+
+/// 单个会话的后台执行体。与 Aisupass 的 `ChatController` 会话流同源：
+/// 一个 notifier 内用 Map 管理多个会话控制器，切走一个会话不会打断它的接收。
+class _SessionJob {
+  _SessionJob({required this.controller});
+
+  final AiChatSessionController controller;
+
+  /// 控制器状态订阅，随 job 一起创建、随 job 一起取消。
+  StreamSubscription<AiChatSessionState>? subscription;
+
+  /// 最近一次会话状态快照，切回该会话时直接回放，避免空白帧。
+  AiChatSessionState last = const AiChatSessionState(conversationId: '');
+
+  /// 该会话的后台执行态，用于列表角标。
+  AiSessionJobStatus status = AiSessionJobStatus.idle;
+
+  /// 初始化完成，可接受发送、加载历史等操作。
+  bool ready = false;
+
+  /// 最近一次被访问（创建或切换进来）的时间，供 LRU 淘汰使用。
+  DateTime lastTouched = DateTime.now();
 }
 
 class _LegacyStandardToolExecutor implements AiToolExecutor {

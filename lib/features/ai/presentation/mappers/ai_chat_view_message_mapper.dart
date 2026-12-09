@@ -121,6 +121,9 @@ class AiChatViewMessageMapper {
                   : null,
               rawDetails: _historyDetails(message),
               transportTrace: message.transportTrace,
+              usage: message.usage,
+              duration: message.completedAt?.difference(message.createdAt),
+              createdAt: message.createdAt,
             ),
           );
         }
@@ -219,6 +222,9 @@ class AiChatViewMessageMapper {
           rawDetails: _historyDetails(message),
           transportTrace: message.transportTrace,
           imageSources: imageSources,
+          usage: message.usage,
+          duration: message.completedAt?.difference(message.createdAt),
+          createdAt: message.createdAt,
         ),
       );
     }
@@ -271,6 +277,9 @@ class AiChatViewMessageMapper {
             ),
           )
           .toList(growable: false),
+      usage: snapshot.usage,
+      duration: snapshot.transportTrace?.responseDuration,
+      createdAt: snapshot.transportTrace?.requestEndTime,
     );
   }
 

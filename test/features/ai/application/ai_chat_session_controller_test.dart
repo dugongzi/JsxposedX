@@ -980,7 +980,7 @@ void main() {
   );
 
   test('resolves configurable tool round budgets', () async {
-    // 非正值回落默认值，1~50 的输入（包括历史默认值 8）保持用户配置，
+    // 非正值回落默认值，1~500 的输入（包括历史默认值 8）保持用户配置，
     // 超范围值收敛到合法边界。
     expect(const AiToolPolicy().maxRounds, kDefaultMaxToolRounds);
     expect(resolveMaxToolRounds(0), kDefaultMaxToolRounds);
@@ -988,7 +988,7 @@ void main() {
     expect(resolveMaxToolRounds(8), 8);
     expect(resolveMaxToolRounds(12), 12);
     expect(resolveMaxToolRounds(1), kMinMaxToolRounds);
-    expect(resolveMaxToolRounds(kMaxMaxToolRounds), 50);
+    expect(resolveMaxToolRounds(kMaxMaxToolRounds), kMaxMaxToolRounds);
     expect(resolveMaxToolRounds(51), kMaxMaxToolRounds);
     expect(resolveMaxToolRounds(999), kMaxMaxToolRounds);
 
