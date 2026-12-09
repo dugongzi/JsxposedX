@@ -11,7 +11,11 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
-        // 国内镜像优先，官方仓库兜底，减少 Gradle Sync 时的下载等待
+        // 官方仓库优先：AGP 9.x / KGP 2.4.x 属于新版本，镜像站常滞后或不通，
+        // 镜像放在后面只作兜底（否则镜像超时会直接让 classpath 解析失败）。
+        google()
+        mavenCentral()
+        gradlePluginPortal()
         maven {
             url = uri("https://maven.aliyun.com/repository/gradle-plugin")
         }
@@ -21,16 +25,14 @@ pluginManagement {
         maven {
             url = uri("https://maven.aliyun.com/repository/central")
         }
-        google()
-        mavenCentral()
-        gradlePluginPortal()
     }
 }
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "8.9.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+    // 与 Flutter 3.50.2 官方配套矩阵对齐（AGP 9.3.1 / KGP 2.4.20 / Gradle 9.5.0）
+    id("com.android.application") version "9.3.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
 }
 
 include(":app")

@@ -1,6 +1,8 @@
 allprojects {
     repositories {
-        // 国内镜像优先，官方仓库兜底，减少 Maven Central / Google Maven 慢下载
+        // 官方仓库优先，镜像兜底：镜像站对新版本 AGP/KGP 常滞后或连接超时
+        google()
+        mavenCentral()
         maven {
             url = uri("https://maven.aliyun.com/repository/google")
         }
@@ -10,8 +12,6 @@ allprojects {
         maven {
             url = uri("https://maven.aliyun.com/repository/public")
         }
-        google()
-        mavenCentral()
     }
 }
 
@@ -29,15 +29,22 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
-    
-    // 修复跨驱动器盘符导致的 Gradle Sync 失败问题 (F: 盘项目与 C: 盘 Pub Cache 冲突)
+
+    // 修复跨驱动器盘符导致的 Gradle Sync 失败问题（项目与 Pub Cache 不在同一磁盘）：
+    // 关闭单元测试的 Android 资源加载。
+    // 注意：AGP 9 已移除 com.android.build.gradle.BaseExtension，
+    // 这里改用公开的 DSL 接口按类型查找（老 DSL 实现下查不到就跳过，不会中断构建）。
+    // Gradle Kotlin DSL 对 Action<T> 使用「隐式接收者」形式：lambda 里 this 就是 Project，
+    // 不能声明形参（写成 { p -> ... } 会编译失败）。
     val disableAndroidResources = Action<Project> {
-        if (project.hasProperty("android")) {
-            val android = project.extensions.getByName("android") as com.android.build.gradle.BaseExtension
-            android.testOptions.unitTests.isIncludeAndroidResources = false
+        extensions.findByType(com.android.build.api.dsl.ApplicationExtension::class.java)?.apply {
+            testOptions.unitTests.isIncludeAndroidResources = false
+        }
+        extensions.findByType(com.android.build.api.dsl.LibraryExtension::class.java)?.apply {
+            testOptions.unitTests.isIncludeAndroidResources = false
         }
     }
-    
+
     if (project.state.executed) {
         disableAndroidResources.execute(project)
     } else {

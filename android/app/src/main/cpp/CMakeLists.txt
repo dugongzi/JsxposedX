@@ -30,15 +30,72 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(capstone)
 
+# ── Python 解释器探测（keystone 内嵌的 LLVM 必需）──────────────────
+# keystone 的 llvm/CMakeLists.txt 在 configure 阶段 include(FindPythonInterp)，
+# 只要拿不到解释器就直接 FATAL_ERROR。本机 PATH 里的 python.exe 是 Microsoft
+# Store 的「应用执行别名」存根（不是真解释器），CMake 3.22.1 的 FindPython3 /
+# FindPythonInterp 都探测不到真实安装（真解释器在 %LOCALAPPDATA%\Programs\Python\
+# Python314\python.exe），所以这里显式探测并强制写入 PYTHON_EXECUTABLE。
 find_package(Python3 COMPONENTS Interpreter)
+
+if(Python3_Interpreter_FOUND)
+    set(PYTHON_EXECUTABLE "${Python3_EXECUTABLE}" CACHE FILEPATH "" FORCE)
+else()
+    file(TO_CMAKE_PATH "$ENV{LOCALAPPDATA}" _py_local)
+    file(TO_CMAKE_PATH "$ENV{ProgramFiles}"  _py_pf)
+
+    set(_py_candidates
+        "${_py_local}/Programs/Python/Python314/python.exe"
+        "${_py_local}/Programs/Python/Python313/python.exe"
+        "${_py_local}/Programs/Python/Python312/python.exe"
+        "${_py_local}/Programs/Python/Python311/python.exe"
+        "C:/Python314/python.exe"
+        "C:/Python313/python.exe"
+        "${_py_pf}/Python314/python.exe"
+        "${_py_pf}/Python313/python.exe"
+    )
+
+    foreach(_cand IN LISTS _py_candidates)
+        if(PYTHON_EXECUTABLE)
+            break()
+        endif()
+        if(NOT EXISTS "${_cand}")
+            continue()
+        endif()
+        # 必须真的能执行：排除改名成 python.exe 的假文件，同时要求主版本 >= 3
+        execute_process(
+            COMMAND "${_cand}" -c "import sys;print(sys.version_info[0])"
+            OUTPUT_VARIABLE _py_major
+            ERROR_QUIET
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            RESULT_VARIABLE _py_rc
+        )
+        if(_py_rc EQUAL 0 AND _py_major MATCHES "^[0-9]+$" AND _py_major GREATER_EQUAL 3)
+            set(PYTHON_EXECUTABLE "${_cand}")
+            message(STATUS "Using Python interpreter: ${_cand} (major ${_py_major})")
+        endif()
+    endforeach()
+
+    if(PYTHON_EXECUTABLE)
+        set(PYTHON_EXECUTABLE "${PYTHON_EXECUTABLE}" CACHE FILEPATH "" FORCE)
+    else()
+        # 最后兜底：让 CMake 按命令名找（可能命中 Store 存根，通常无效）
+        find_program(PYTHON_EXECUTABLE NAMES python3 python py)
+        if(PYTHON_EXECUTABLE)
+            set(PYTHON_EXECUTABLE "${PYTHON_EXECUTABLE}" CACHE FILEPATH "" FORCE)
+            message(STATUS "Using Python from PATH: ${PYTHON_EXECUTABLE}")
+        else()
+            message(FATAL_ERROR
+                "Python 3 not found. Install Python 3 or pass "
+                "-DPYTHON_EXECUTABLE=<path>/python.exe to CMake.")
+        endif()
+    endif()
+endif()
 
 set(KEYSTONE_BUILD_STATIC_RUNTIME ON CACHE BOOL "" FORCE)
 set(BUILD_LIBS_ONLY ON CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(LLVM_TARGETS_TO_BUILD "ARM;AArch64" CACHE STRING "" FORCE)
-if(Python3_Interpreter_FOUND)
-    set(PYTHON_EXECUTABLE "${Python3_EXECUTABLE}" CACHE FILEPATH "" FORCE)
-endif()
 
 FetchContent_Declare(
     keystone

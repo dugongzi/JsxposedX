@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "io.github.libxposed.service"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24
