@@ -188,10 +188,13 @@ class DriftScriptLogRepository implements ScriptLogRepository {
     int maxRows = 50000,
   }) async {
     await _database.transaction(() async {
+      // timestamp 列按 ISO-8601 文本（UTC）存储，这里必须绑定点同样格式的
+      // 字符串才能正确比较；若继续绑 unix 秒整数，SQLite 中 INTEGER 恒小于
+      // TEXT，条件会永远为 false，日志将从不被清理。
       await _database.customStatement(
         'DELETE FROM script_logs WHERE timestamp < ? AND run_id NOT IN '
         '(SELECT run_id FROM script_runs WHERE status = ?)',
-        [olderThan.toUtc().millisecondsSinceEpoch ~/ 1000, 'running'],
+        [olderThan.toUtc().toIso8601String(), 'running'],
       );
       await _database.customStatement(
         'DELETE FROM script_logs WHERE run_id NOT IN '

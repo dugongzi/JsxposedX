@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -53,7 +54,17 @@ class AiConversations extends Table {
 class AiMessageRecords extends Table {
   TextColumn get id => text()();
   TextColumn get conversationId => text()();
+
+  /// 仅用于兼容历史查询/展示；库里按 ISO-8601 文本（UTC）存储。
   DateTimeColumn get createdAt => dateTime()();
+
+  /// 微秒级时间戳（UTC epoch micros），消息排序与游标分页的唯一依据。
+  ///
+  /// 即使 [dateTime] 现在按文本存储，字符串排序仍有格式与精度上的边界，
+  /// 这里额外落一列纯整数排序键：精确、可索引、不受时间字符串格式影响。
+  /// 历史行由 v4 迁移回填。
+  IntColumn get createdAtMicros => integer().withDefault(const Constant(0))();
+
   TextColumn get status => text()();
   TextColumn get payloadJson => text()();
 
@@ -116,8 +127,20 @@ class AiDatabase extends _$AiDatabase {
 
   AiDatabase.forTesting(super.executor);
 
+  /// 所有 [dateTime] 列一律以 ISO-8601 文本（UTC，`Z` 后缀）落库。
+  ///
+  /// 默认的 INTEGER(unix 秒) 只能精确到秒，同秒内多条记录排序会退化成按主键
+  /// 随机顺序；换成文本后保留亚秒精度，且全部写 UTC 时字典序 == 时间序，
+  /// 用 `ORDER BY` / `col < ?` 做排序与游标即可，库里也直接可读。
+  ///
+  /// 开启后历史数据必须由 schemaVersion 5 的迁移转成同样的文本表示，否则
+  /// INTEGER 与 TEXT 混存会让比较彻底失真（SQLite 中 INTEGER 恒小于 TEXT）。
   @override
-  int get schemaVersion => 3;
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
+
+  @override
+  int get schemaVersion => 5;
 
   /// 建 script_logs 的两条索引。
   ///
@@ -138,6 +161,145 @@ class AiDatabase extends _$AiDatabase {
     );
   }
 
+  /// 把历史消息的秒级 createdAt 回填成微秒级的 [AiMessageRecords.createdAtMicros]。
+  ///
+  /// 旧行只存到秒，微秒精度只保留在 payloadJson 的 ISO 时间串里；不回填的话，
+  /// 同一秒内的历史消息依旧并列，排序还是错的。
+  Future<void> _backfillMessageCreatedAtMicros() async {
+    final rows = await select(aiMessageRecords).get();
+    for (final row in rows) {
+      final micros =
+          _extractCreatedAtMicros(row.payloadJson) ??
+          row.createdAt.microsecondsSinceEpoch;
+      await (update(aiMessageRecords)
+            ..where((table) => table.id.equals(row.id)))
+          .write(AiMessageRecordsCompanion(createdAtMicros: Value(micros)));
+    }
+  }
+
+  /// 从消息 payload 的 `createdAt`（ISO-8601，带微秒）取出 epoch micros。
+  static int? _extractCreatedAtMicros(String payloadJson) {
+    try {
+      final decoded = jsonDecode(payloadJson);
+      if (decoded is! Map) return null;
+      final raw = decoded['createdAt'];
+      if (raw is! String) return null;
+      return DateTime.tryParse(raw)?.toUtc().microsecondsSinceEpoch;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 把已有的「unix 秒 INTEGER」DateTime 列原地改写成 ISO-8601 文本列。
+  ///
+  /// 走 [Migrator.alterTable] 重建表，这样列声明类型也会同步变成 TEXT，
+  /// 索引/触发器由 drift 自动重建。
+  ///
+  /// 只开 [DriftDatabaseOptions.storeDateTimeAsText] 而不迁移数据的话，
+  /// 旧行是 INTEGER、新行是 TEXT，SQLite 比较时 INTEGER 恒小于 TEXT，
+  /// `ORDER BY created_at` 与 `timestamp < ?` 之类的游标/范围条件会全部失真。
+  Future<void> _migrateDateTimesToText(Migrator migrator) async {
+    await migrator.alterTable(
+      TableMigration(
+        aiProviderConnections,
+        columnTransformer: {
+          aiProviderConnections.updatedAt: _toIso8601Text(
+            aiProviderConnections.updatedAt,
+          ),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        aiModelDefinitions,
+        columnTransformer: {
+          aiModelDefinitions.updatedAt: _toIso8601Text(
+            aiModelDefinitions.updatedAt,
+          ),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        aiAssistantProfiles,
+        columnTransformer: {
+          aiAssistantProfiles.updatedAt: _toIso8601Text(
+            aiAssistantProfiles.updatedAt,
+          ),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        aiConversations,
+        columnTransformer: {
+          aiConversations.createdAt: _toIso8601Text(aiConversations.createdAt),
+          aiConversations.updatedAt: _toIso8601Text(aiConversations.updatedAt),
+          aiConversations.archivedAt: _toIso8601Text(
+            aiConversations.archivedAt,
+          ),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        aiMessageRecords,
+        columnTransformer: {
+          aiMessageRecords.createdAt: _toIso8601Text(
+            aiMessageRecords.createdAt,
+          ),
+          // createdAtMicros 是 INTEGER，故意不放进 columnTransformer，
+          // drift 会按列名原样拷贝，微秒排序键必须保持整数。
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        aiConversationContexts,
+        columnTransformer: {
+          aiConversationContexts.updatedAt: _toIso8601Text(
+            aiConversationContexts.updatedAt,
+          ),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        scriptRuns,
+        columnTransformer: {
+          scriptRuns.startedAt: _toIso8601Text(scriptRuns.startedAt),
+          scriptRuns.finishedAt: _toIso8601Text(scriptRuns.finishedAt),
+        },
+      ),
+    );
+    await migrator.alterTable(
+      TableMigration(
+        scriptLogs,
+        columnTransformer: {
+          scriptLogs.timestamp: _toIso8601Text(scriptLogs.timestamp),
+        },
+      ),
+    );
+  }
+
+  /// 构造「INTEGER(unix 秒) → ISO-8601 文本」的转换表达式。
+  ///
+  /// - `typeof(col) = 'integer'` 才转换，NULL 与其他类型原样保留，
+  ///   迁移可安全重跑；
+  /// - 末尾补 `000Z` 是有意的：文本模式下的新行由
+  ///   [DateTime.toIso8601String] 写入，微秒非 0 时是 6 位小数
+  ///   （`SS.mmmuuuZ`）。若这里只输出 3 位（`SS.mmmZ`），同一毫秒内
+  ///   `'Z' > '0'` 会让旧行排到新行之后；补成 6 位后字符长度一致，
+  ///   字典序才严格等于时间序。
+  static Expression<String> _toIso8601Text(GeneratedColumn<DateTime> column) {
+    final name = column.name;
+    return CustomExpression<String>(
+      "CASE WHEN typeof($name) = 'integer' "
+      "THEN strftime('%Y-%m-%dT%H:%M:%f', $name, 'unixepoch') || '000Z' "
+      'ELSE $name END',
+    );
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) async {
@@ -154,6 +316,16 @@ class AiDatabase extends _$AiDatabase {
         await migrator.createTable(scriptRuns);
         await migrator.createTable(scriptLogs);
         await _createScriptLogIndexes();
+      }
+      if (from < 4) {
+        await migrator.addColumn(
+          aiMessageRecords,
+          aiMessageRecords.createdAtMicros,
+        );
+        await _backfillMessageCreatedAtMicros();
+      }
+      if (from < 5) {
+        await _migrateDateTimesToText(migrator);
       }
     },
     beforeOpen: (details) async {

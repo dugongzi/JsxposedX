@@ -1492,6 +1492,18 @@ class $AiMessageRecordsTable extends AiMessageRecords
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _createdAtMicrosMeta = const VerificationMeta(
+    'createdAtMicros',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtMicros = GeneratedColumn<int>(
+    'created_at_micros',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -1517,6 +1529,7 @@ class $AiMessageRecordsTable extends AiMessageRecords
     id,
     conversationId,
     createdAt,
+    createdAtMicros,
     status,
     payloadJson,
   ];
@@ -1555,6 +1568,15 @@ class $AiMessageRecordsTable extends AiMessageRecords
       );
     } else if (isInserting) {
       context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('created_at_micros')) {
+      context.handle(
+        _createdAtMicrosMeta,
+        createdAtMicros.isAcceptableOrUnknown(
+          data['created_at_micros']!,
+          _createdAtMicrosMeta,
+        ),
+      );
     }
     if (data.containsKey('status')) {
       context.handle(
@@ -1596,6 +1618,10 @@ class $AiMessageRecordsTable extends AiMessageRecords
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      createdAtMicros: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_micros'],
+      )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -1616,13 +1642,23 @@ class $AiMessageRecordsTable extends AiMessageRecords
 class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
   final String id;
   final String conversationId;
+
+  /// 仅用于兼容历史查询/展示；库里按 ISO-8601 文本（UTC）存储。
   final DateTime createdAt;
+
+  /// 微秒级时间戳（UTC epoch micros），消息排序与游标分页的唯一依据。
+  ///
+  /// 即使 [dateTime] 现在按文本存储，字符串排序仍有格式与精度上的边界，
+  /// 这里额外落一列纯整数排序键：精确、可索引、不受时间字符串格式影响。
+  /// 历史行由 v4 迁移回填。
+  final int createdAtMicros;
   final String status;
   final String payloadJson;
   const AiMessageRecord({
     required this.id,
     required this.conversationId,
     required this.createdAt,
+    required this.createdAtMicros,
     required this.status,
     required this.payloadJson,
   });
@@ -1632,6 +1668,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
     map['id'] = Variable<String>(id);
     map['conversation_id'] = Variable<String>(conversationId);
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['created_at_micros'] = Variable<int>(createdAtMicros);
     map['status'] = Variable<String>(status);
     map['payload_json'] = Variable<String>(payloadJson);
     return map;
@@ -1642,6 +1679,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
       id: Value(id),
       conversationId: Value(conversationId),
       createdAt: Value(createdAt),
+      createdAtMicros: Value(createdAtMicros),
       status: Value(status),
       payloadJson: Value(payloadJson),
     );
@@ -1656,6 +1694,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
       id: serializer.fromJson<String>(json['id']),
       conversationId: serializer.fromJson<String>(json['conversationId']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      createdAtMicros: serializer.fromJson<int>(json['createdAtMicros']),
       status: serializer.fromJson<String>(json['status']),
       payloadJson: serializer.fromJson<String>(json['payloadJson']),
     );
@@ -1667,6 +1706,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
       'id': serializer.toJson<String>(id),
       'conversationId': serializer.toJson<String>(conversationId),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'createdAtMicros': serializer.toJson<int>(createdAtMicros),
       'status': serializer.toJson<String>(status),
       'payloadJson': serializer.toJson<String>(payloadJson),
     };
@@ -1676,12 +1716,14 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
     String? id,
     String? conversationId,
     DateTime? createdAt,
+    int? createdAtMicros,
     String? status,
     String? payloadJson,
   }) => AiMessageRecord(
     id: id ?? this.id,
     conversationId: conversationId ?? this.conversationId,
     createdAt: createdAt ?? this.createdAt,
+    createdAtMicros: createdAtMicros ?? this.createdAtMicros,
     status: status ?? this.status,
     payloadJson: payloadJson ?? this.payloadJson,
   );
@@ -1692,6 +1734,9 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
           ? data.conversationId.value
           : this.conversationId,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      createdAtMicros: data.createdAtMicros.present
+          ? data.createdAtMicros.value
+          : this.createdAtMicros,
       status: data.status.present ? data.status.value : this.status,
       payloadJson: data.payloadJson.present
           ? data.payloadJson.value
@@ -1705,6 +1750,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
           ..write('id: $id, ')
           ..write('conversationId: $conversationId, ')
           ..write('createdAt: $createdAt, ')
+          ..write('createdAtMicros: $createdAtMicros, ')
           ..write('status: $status, ')
           ..write('payloadJson: $payloadJson')
           ..write(')'))
@@ -1712,8 +1758,14 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, conversationId, createdAt, status, payloadJson);
+  int get hashCode => Object.hash(
+    id,
+    conversationId,
+    createdAt,
+    createdAtMicros,
+    status,
+    payloadJson,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1721,6 +1773,7 @@ class AiMessageRecord extends DataClass implements Insertable<AiMessageRecord> {
           other.id == this.id &&
           other.conversationId == this.conversationId &&
           other.createdAt == this.createdAt &&
+          other.createdAtMicros == this.createdAtMicros &&
           other.status == this.status &&
           other.payloadJson == this.payloadJson);
 }
@@ -1729,6 +1782,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
   final Value<String> id;
   final Value<String> conversationId;
   final Value<DateTime> createdAt;
+  final Value<int> createdAtMicros;
   final Value<String> status;
   final Value<String> payloadJson;
   final Value<int> rowid;
@@ -1736,6 +1790,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
     this.id = const Value.absent(),
     this.conversationId = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.createdAtMicros = const Value.absent(),
     this.status = const Value.absent(),
     this.payloadJson = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1744,6 +1799,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
     required String id,
     required String conversationId,
     required DateTime createdAt,
+    this.createdAtMicros = const Value.absent(),
     required String status,
     required String payloadJson,
     this.rowid = const Value.absent(),
@@ -1756,6 +1812,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
     Expression<String>? id,
     Expression<String>? conversationId,
     Expression<DateTime>? createdAt,
+    Expression<int>? createdAtMicros,
     Expression<String>? status,
     Expression<String>? payloadJson,
     Expression<int>? rowid,
@@ -1764,6 +1821,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
       if (id != null) 'id': id,
       if (conversationId != null) 'conversation_id': conversationId,
       if (createdAt != null) 'created_at': createdAt,
+      if (createdAtMicros != null) 'created_at_micros': createdAtMicros,
       if (status != null) 'status': status,
       if (payloadJson != null) 'payload_json': payloadJson,
       if (rowid != null) 'rowid': rowid,
@@ -1774,6 +1832,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
     Value<String>? id,
     Value<String>? conversationId,
     Value<DateTime>? createdAt,
+    Value<int>? createdAtMicros,
     Value<String>? status,
     Value<String>? payloadJson,
     Value<int>? rowid,
@@ -1782,6 +1841,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
       id: id ?? this.id,
       conversationId: conversationId ?? this.conversationId,
       createdAt: createdAt ?? this.createdAt,
+      createdAtMicros: createdAtMicros ?? this.createdAtMicros,
       status: status ?? this.status,
       payloadJson: payloadJson ?? this.payloadJson,
       rowid: rowid ?? this.rowid,
@@ -1799,6 +1859,9 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (createdAtMicros.present) {
+      map['created_at_micros'] = Variable<int>(createdAtMicros.value);
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
@@ -1818,6 +1881,7 @@ class AiMessageRecordsCompanion extends UpdateCompanion<AiMessageRecord> {
           ..write('id: $id, ')
           ..write('conversationId: $conversationId, ')
           ..write('createdAt: $createdAt, ')
+          ..write('createdAtMicros: $createdAtMicros, ')
           ..write('status: $status, ')
           ..write('payloadJson: $payloadJson, ')
           ..write('rowid: $rowid')
@@ -4122,6 +4186,7 @@ typedef $$AiMessageRecordsTableCreateCompanionBuilder =
       required String id,
       required String conversationId,
       required DateTime createdAt,
+      Value<int> createdAtMicros,
       required String status,
       required String payloadJson,
       Value<int> rowid,
@@ -4131,6 +4196,7 @@ typedef $$AiMessageRecordsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> conversationId,
       Value<DateTime> createdAt,
+      Value<int> createdAtMicros,
       Value<String> status,
       Value<String> payloadJson,
       Value<int> rowid,
@@ -4157,6 +4223,11 @@ class $$AiMessageRecordsTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtMicros => $composableBuilder(
+    column: $table.createdAtMicros,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4195,6 +4266,11 @@ class $$AiMessageRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get createdAtMicros => $composableBuilder(
+    column: $table.createdAtMicros,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
@@ -4225,6 +4301,11 @@ class $$AiMessageRecordsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtMicros => $composableBuilder(
+    column: $table.createdAtMicros,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
@@ -4275,6 +4356,7 @@ class $$AiMessageRecordsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> conversationId = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int> createdAtMicros = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String> payloadJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -4282,6 +4364,7 @@ class $$AiMessageRecordsTableTableManager
                 id: id,
                 conversationId: conversationId,
                 createdAt: createdAt,
+                createdAtMicros: createdAtMicros,
                 status: status,
                 payloadJson: payloadJson,
                 rowid: rowid,
@@ -4291,6 +4374,7 @@ class $$AiMessageRecordsTableTableManager
                 required String id,
                 required String conversationId,
                 required DateTime createdAt,
+                Value<int> createdAtMicros = const Value.absent(),
                 required String status,
                 required String payloadJson,
                 Value<int> rowid = const Value.absent(),
@@ -4298,6 +4382,7 @@ class $$AiMessageRecordsTableTableManager
                 id: id,
                 conversationId: conversationId,
                 createdAt: createdAt,
+                createdAtMicros: createdAtMicros,
                 status: status,
                 payloadJson: payloadJson,
                 rowid: rowid,
