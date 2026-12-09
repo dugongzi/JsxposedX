@@ -47,11 +47,13 @@ class DecompileClassToolHandler extends ApkReverseToolHandlerBase {
     if (className.isEmpty) {
       throw ArgumentError('className 不能为空');
     }
-    return context.repo.decompileClass(
+    final source = await context.repo.decompileClass(
       context.sessionId,
       context.dexPaths,
       className,
     );
+    // Kotlin 类的 @Metadata 注解携带上千字符的编码数据，对逆向无价值。
+    return _stripKotlinMetadata(source);
   }
 }
 
@@ -170,7 +172,44 @@ class SearchClassesToolHandler extends ApkReverseToolHandlerBase {
     if (results.isEmpty) {
       return '未找到包含关键词 "$keyword" 的类';
     }
-    return '共找到 ${results.length} 个匹配类：\n${results.join('\n')}';
+
+    final lowerKeyword = keyword.toLowerCase();
+    final unique = results.toSet().toList(growable: false);
+    final business = unique
+        .where((name) => !_isNoiseClassName(name))
+        .toList(growable: false);
+    // 若全是系统/三方库类（例如分析系统 APK），退化为整体排序，不做过滤。
+    final pool = business.isEmpty ? unique : business;
+
+    final sorted = pool.toList()
+      ..sort((a, b) {
+        final diff = _classRelevance(b, lowerKeyword).compareTo(
+          _classRelevance(a, lowerKeyword),
+        );
+        return diff != 0 ? diff : a.compareTo(b);
+      });
+
+    const maxShown = 40;
+    final shown = sorted.take(maxShown).toList(growable: false);
+
+    final buffer = StringBuffer();
+    final filteredNote = business.isEmpty
+        ? ''
+        : '，剔除系统/三方库后 ${business.length} 个';
+    buffer.writeln(
+      '共找到 ${unique.length} 个匹配类$filteredNote'
+      '，按相关度显示前 ${shown.length} 个：',
+    );
+    for (final name in shown) {
+      buffer.writeln(name);
+    }
+    if (sorted.length > shown.length) {
+      buffer.writeln(
+        '\n[结果已截断] 另有 ${sorted.length - shown.length} 个未显示，'
+        '请换更精确的关键词（如业务包名片段）缩小范围。',
+      );
+    }
+    return buffer.toString();
   }
 }
 
@@ -456,4 +495,120 @@ class GenerateSoHookToolHandler extends ApkReverseToolHandlerBase {
       parsedAddress,
     );
   }
+}
+
+/// 系统库 / 官方框架 / 语言运行时的类名前缀。
+///
+/// 这类类名几乎不是逆向分析目标，命中关键词时会成片淹没业务类
+/// （例如搜索 "serial" 命中大量 java.io.* / androidx.* 类）。
+const _noiseClassPrefixes = <String>[
+  'java.',
+  'javax.',
+  'jdk.',
+  'sun.',
+  'android.',
+  'androidx.',
+  'dalvik.',
+  'libcore.',
+  'kotlin.',
+  'kotlinx.',
+  'org.jetbrains.',
+];
+
+bool _isNoiseClassName(String className) {
+  final lower = className.toLowerCase();
+  for (final prefix in _noiseClassPrefixes) {
+    if (lower.startsWith(prefix)) return true;
+  }
+  return false;
+}
+
+/// 类名相关度打分：简单名命中关键词 > 简单名短 > 包层级少。
+int _classRelevance(String className, String lowerKeyword) {
+  final dotIndex = className.lastIndexOf('.');
+  final simpleName = dotIndex >= 0
+      ? className.substring(dotIndex + 1)
+      : className;
+  var score = 0;
+  if (simpleName.toLowerCase().contains(lowerKeyword)) score += 1000;
+  score += (200 - simpleName.length).clamp(0, 200);
+  final depth = '.'.allMatches(className).length;
+  score += (50 - depth * 5).clamp(0, 50);
+  return score;
+}
+
+/// 剥离反编译结果中的 Kotlin `@Metadata(...)` 注解块。
+///
+/// 该注解内部是 base64/protobuf 风格的编码数据（mv/kv/d1/d2），
+/// 单条常达上千字符，对逆向分析没有价值，却会挤占上下文预算。
+String _stripKotlinMetadata(String source) {
+  final marker = RegExp(r'@+(?:[\w.]+\.)?Metadata\(');
+  if (!marker.hasMatch(source)) return source;
+
+  final chunks = <String>[];
+  var cursor = 0;
+  while (true) {
+    final match = marker.firstMatch(source.substring(cursor));
+    if (match == null) {
+      chunks.add(source.substring(cursor));
+      break;
+    }
+    final start = cursor + match.start;
+    chunks.add(source.substring(cursor, start));
+
+    // 从注解的 '(' 开始做括号配平扫描，遇到字符串字面量时跳过。
+    var depth = 0;
+    var index = cursor + match.end - 1;
+    var inString = false;
+    var escaped = false;
+    for (; index < source.length; index++) {
+      final ch = source.codeUnitAt(index);
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch == 0x5C) {
+          // 反斜杠
+          escaped = true;
+        } else if (ch == 0x22) {
+          // 双引号
+          inString = false;
+        }
+        continue;
+      }
+      if (ch == 0x22) {
+        inString = true;
+      } else if (ch == 0x28) {
+        // '('
+        depth++;
+      } else if (ch == 0x29) {
+        // ')'
+        depth--;
+        if (depth == 0) {
+          index++;
+          break;
+        }
+      }
+    }
+
+    // 注解独占一行时，连同行尾空白与换行一起吞掉，避免留下空行。
+    var next = index;
+    while (next < source.length &&
+        (source[next] == ' ' || source[next] == '\t')) {
+      next++;
+    }
+    final restOfLineBlank =
+        next >= source.length || source[next] == '\r' || source[next] == '\n';
+    if (restOfLineBlank) {
+      chunks[chunks.length - 1] = chunks.last.replaceFirst(
+        RegExp(r'[ \t]+$'),
+        '',
+      );
+      if (next < source.length && source[next] == '\r') next++;
+      if (next < source.length && source[next] == '\n') next++;
+      cursor = next;
+    } else {
+      cursor = index;
+    }
+  }
+  return chunks.join();
 }

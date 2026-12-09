@@ -724,34 +724,9 @@ class AiToolRegistry {
     parameters: ToolParametersBuilder.empty(),
   );
 
-  static final _detectSdk = AiToolDefinition(
-    name: 'detect_sdk',
-    description: '第三方 SDK 识别（推送/统计/广告等），基于包名前缀特征库。',
-    descriptionEn:
-        'Third-party SDK identification (push/analytics/ads) based on package prefix signatures.',
-    parameters: ToolParametersBuilder.empty(),
-  );
-
-  static final _searchCodePatterns = AiToolDefinition(
-    name: 'search_code_patterns',
-    description: '跨类代码模式搜索：批量扫描方法调用特征（如加密、签名校验）。',
-    descriptionEn:
-        'Cross-class code pattern search: batch scan for method call signatures (e.g., encryption, signature verification).',
-    parameters:
-        (ToolParametersBuilder()
-              ..addString('pattern', '搜索正则 / Search regex', required: true)
-              ..addStringArray(
-                'classNames',
-                '限定类名列表 / Class name filter',
-                required: false,
-              )
-              ..addInteger(
-                'maxClasses',
-                '最大扫描类数 / Max classes',
-                required: false,
-              ))
-            .build(),
-  );
+  // 占位工具 detect_sdk / search_code_patterns 已从 dataAnalysis() 撤下：
+  // 其 handler 仍是「正在开发中」的占位实现，暴露给模型只会白烧一轮调用
+  // 并污染上下文。落地真实实现后再补回定义与注册。
 
   // ---- 系统管控工具定义 ----
 
@@ -930,20 +905,9 @@ class AiToolRegistry {
       danger: AiToolDangerLevel.read,
       handlerFactory: DetectPackersHandler.new,
     ),
-    AiToolRegistration(
-      definition: _detectSdk,
-      category: AiToolCategory.dataAnalysis,
-      danger: AiToolDangerLevel.read,
-      handlerFactory: DetectSdkHandler.new,
-    ),
-    AiToolRegistration(
-      definition: _searchCodePatterns,
-      category: AiToolCategory.dataAnalysis,
-      danger: AiToolDangerLevel.read,
-      handlerFactory: SearchCodePatternsHandler.new,
-      timeout: const Duration(seconds: 120),
-      retryable: true,
-    ),
+    // 注意：detect_sdk / search_code_patterns 目前只有占位实现（返回
+    // 「正在开发中」），暴露给模型只会白烧一轮工具调用并污染上下文，
+    // 因此暂不注册；等落地真实实现后再在这里补回。
   ];
 
   // ---- shell 工具定义 ----

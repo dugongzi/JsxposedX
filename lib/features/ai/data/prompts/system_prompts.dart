@@ -385,6 +385,8 @@ Note: Frida scripts must NOT call Java.perform manually; the loader wraps them a
 - 关键词查找：grep -n -i hookMethod {xposedPath}
 - 读取指定行段：sed -n '120,180p' {xposedPath}
 
+shell_exec 默认以应用自身身份执行；若返回 Permission denied 或只有 exit 行没有内容，改用 read_file 读取同一路径（read_file 会走 root），或对 shell_exec 显式传 useSu=true。
+
 生成 Hook 脚本前，必须先用上述命令确认 API 名称、参数与返回类型；若手册中确实没有对应 API，说明该能力不支持，不要自行发明。
 ''';
 
@@ -399,6 +401,8 @@ Lookup pattern (locate the section first, then read only a slice):
 - List section headings: grep -n '^#' {xposedPath}
 - Keyword search: grep -n -i hookMethod {xposedPath}
 - Read a line range: sed -n '120,180p' {xposedPath}
+
+shell_exec runs as the app's own uid by default. If it returns Permission denied, or only an exit line with no content, use read_file on the same path (read_file goes through root), or call shell_exec with useSu=true.
 
 Before generating a hook script, confirm the API name, parameters, and return type with the commands above. If the manual truly has no such API, the capability is unsupported; do not invent one.
 ''';

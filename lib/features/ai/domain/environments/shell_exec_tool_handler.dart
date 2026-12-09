@@ -32,14 +32,11 @@ class ShellExecToolHandler implements AiChatToolHandler {
     );
 
     final buf = StringBuffer();
-    if (result.exitCode == 0) {
-      buf.writeln('exit: 0');
-      if (result.stdout.isNotEmpty) buf.writeln(result.stdout);
-    } else {
-      buf.writeln('exit: ${result.exitCode}');
-      if (result.stderr.isNotEmpty) buf.writeln(result.stderr);
-      if (result.stdout.isNotEmpty) buf.writeln(result.stdout);
-    }
+    buf.writeln('exit: ${result.exitCode}');
+    // exit 0 也可能带 stderr（命令把提示/警告写到 stderr），丢弃会让模型
+    // 只看到一行 "exit: 0"，完全无法判断命令是否真的按预期执行。
+    if (result.stderr.isNotEmpty) buf.writeln(result.stderr);
+    if (result.stdout.isNotEmpty) buf.writeln(result.stdout);
 
     final output = buf.toString().trim();
     return output.isEmpty ? 'exit: 0 (no output)' : output;
