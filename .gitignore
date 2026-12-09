@@ -10,6 +10,7 @@
 
 
 .claude/
+.trae/
 .codex_appdata/
 .codex_localappdata/
 .dart_appdata/
