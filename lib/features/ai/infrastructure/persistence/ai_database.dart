@@ -119,18 +119,32 @@ class AiDatabase extends _$AiDatabase {
   @override
   int get schemaVersion => 3;
 
+  /// 建 script_logs 的两条索引。
+  ///
+  /// 必须使用 `IF NOT EXISTS`：DDL 是逐条自动提交的，一旦上一次建库/迁移在
+  /// 「建完第一条索引、还没建第二条」时被中断（进程被杀、闪退），
+  /// `PRAGMA user_version` 就不会被写入（停留在 0）。drift 下一次打开会把
+  /// 版本 0 当成「全新库」重跑 onCreate，此时第一条裸 `CREATE INDEX` 会撞上
+  /// 已存在的索引并抛 `index xxx already exists`，导致数据库永久无法打开。
+  /// 加上 `IF NOT EXISTS` 后迁移是幂等的，可安全重跑并自动补齐缺失的索引。
+  Future<void> _createScriptLogIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS script_logs_conversation_timestamp_idx '
+      'ON script_logs (conversation_id, timestamp)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS script_logs_run_timestamp_idx '
+      'ON script_logs (run_id, timestamp)',
+    );
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) async {
+      // user_version 为 0 时 drift 会走 onCreate，此时库里可能已有上次被打断
+      // 迁移留下的表；createAll() 生成的是 CREATE TABLE IF NOT EXISTS，安全。
       await migrator.createAll();
-      await customStatement(
-        'CREATE INDEX script_logs_conversation_timestamp_idx '
-        'ON script_logs (conversation_id, timestamp)',
-      );
-      await customStatement(
-        'CREATE INDEX script_logs_run_timestamp_idx '
-        'ON script_logs (run_id, timestamp)',
-      );
+      await _createScriptLogIndexes();
     },
     onUpgrade: (migrator, from, to) async {
       if (from < 2) {
@@ -139,14 +153,7 @@ class AiDatabase extends _$AiDatabase {
       if (from < 3) {
         await migrator.createTable(scriptRuns);
         await migrator.createTable(scriptLogs);
-        await customStatement(
-          'CREATE INDEX script_logs_conversation_timestamp_idx '
-          'ON script_logs (conversation_id, timestamp)',
-        );
-        await customStatement(
-          'CREATE INDEX script_logs_run_timestamp_idx '
-          'ON script_logs (run_id, timestamp)',
-        );
+        await _createScriptLogIndexes();
       }
     },
     beforeOpen: (details) async {
