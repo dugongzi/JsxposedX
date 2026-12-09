@@ -1,10 +1,8 @@
-import 'package:JsxposedX/common/pages/toast.dart';
 import 'package:JsxposedX/common/widgets/cache_image.dart';
 import 'package:JsxposedX/common/widgets/custom_dialog.dart';
 import 'package:JsxposedX/core/constants/assets_constants.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/providers/locale_provider.dart';
-import 'package:JsxposedX/core/providers/status_management_provider.dart';
 import 'package:JsxposedX/core/providers/theme_provider.dart';
 import 'package:JsxposedX/core/utils/procedure_utils.dart';
 import 'package:JsxposedX/core/utils/url_helper.dart';
@@ -131,14 +129,8 @@ class SettingsTab extends HookConsumerWidget {
               SettingsTile(
                 icon: Icons.smart_toy_rounded,
                 title: context.l10n.aiConfig,
-                onTap: () {
-                  final isHook = ref.read(isHookProvider).value ?? false;
-                  if (!isHook) {
-                    ToastMessage.show(context.l10n.pleaseActivateXposed);
-                    return;
-                  }
-                  AiConfigPage.show(context);
-                },
+                // AI 配置不依赖 Xposed 激活：未激活时也允许进入配置
+                onTap: () => AiConfigPage.show(context),
               ),
             ],
           ),
