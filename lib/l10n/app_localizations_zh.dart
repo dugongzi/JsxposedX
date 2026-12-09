@@ -3092,4 +3092,235 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteFailed => '删除失败';
+
+  @override
+  String get aiBuiltinLoginTitle => '登录沐雪';
+
+  @override
+  String get aiBuiltinLoginDesktopUnsupported =>
+      '内置浏览器仅在 Android 上可用。请用系统浏览器登录后，回到这里手动填写 API Key。';
+
+  @override
+  String get aiBuiltinOpenSite => '打开登录页';
+
+  @override
+  String get aiBuiltinLoginGuideTitle => '在这里完成注册或登录';
+
+  @override
+  String get aiBuiltinLoginGuideBody =>
+      '邮箱仅支持 QQ / Gmail / 163；需要保证账号内有额度；已有账号可直接登录。';
+
+  @override
+  String get aiBuiltinLoginDetected => '已获取登录状态，正在读取分组';
+
+  @override
+  String get aiBuiltinCreating => '正在创建密钥';
+
+  @override
+  String get aiBuiltinLoginDoneTitle => '密钥已写入内置配置';
+
+  @override
+  String get aiBuiltinLoginFailedTitle => '操作未完成';
+
+  @override
+  String get aiBuiltinLoginLoadFailed => '页面加载失败';
+
+  @override
+  String get aiBuiltinLoginLoadTimeout => '页面加载超时，请检查网络后重试';
+
+  @override
+  String get aiBuiltinRetry => '重试';
+
+  @override
+  String get aiBuiltinReload => '刷新页面';
+
+  @override
+  String get aiBuiltinCancel => '取消';
+
+  @override
+  String get aiBuiltinContinue => '继续';
+
+  @override
+  String get aiBuiltinPlatformTitle => '选择模型厂商';
+
+  @override
+  String get aiBuiltinPlatformSearchHint => '搜索厂商';
+
+  @override
+  String get aiBuiltinPlatformEmpty => '暂无可选厂商，可手动填写 Key';
+
+  @override
+  String aiBuiltinPlatformMeta(int groups, int models) {
+    return '$groups 个分组 · $models 个模型';
+  }
+
+  @override
+  String get aiBuiltinGroupTitle => '选择分组';
+
+  @override
+  String get aiBuiltinGroupSearchHint => '搜索分组';
+
+  @override
+  String get aiBuiltinGroupEmpty => '暂无可选分组，可返回换一个厂商';
+
+  @override
+  String get aiBuiltinMonitorHint => '分组稳定性差别很大，建议先看渠道状态，选绿色（在线）节点最多的分组。';
+
+  @override
+  String get aiBuiltinMonitorOpen => '查看渠道状态';
+
+  @override
+  String get aiBuiltinGroupExclusive => '专属';
+
+  @override
+  String aiBuiltinGroupMeta(String rate, int count) {
+    return '倍率 x$rate · $count 个模型';
+  }
+
+  @override
+  String get aiBuiltinModelTitle => '选择模型';
+
+  @override
+  String get aiBuiltinModelSearchHint => '搜索模型';
+
+  @override
+  String get aiBuiltinModelEmpty => '该分组下没有可选模型，可返回换一个分组';
+
+  @override
+  String get aiBuiltinCopyKey => '复制密钥';
+
+  @override
+  String get aiBuiltinKeyCopied => '密钥已复制';
+
+  @override
+  String get aiBuiltinFinish => '完成';
+
+  @override
+  String get aiBuiltinCreateInWeb => '在网页中手动创建';
+
+  @override
+  String get aiBuiltinWalletTitle => '账户额度';
+
+  @override
+  String get aiBuiltinWalletBalance => '当前额度';
+
+  @override
+  String get aiBuiltinWalletLow => '额度偏低，建议先充值，否则调用会很快失败。';
+
+  @override
+  String get aiBuiltinWalletGetCredit => '获取额度';
+
+  @override
+  String get aiBuiltinWalletRedeem => '兑换码兑换';
+
+  @override
+  String get aiBuiltinWalletRefresh => '刷新额度';
+
+  @override
+  String get aiBuiltinWalletFailed => '额度获取失败';
+
+  @override
+  String get aiBuiltinWalletRelogin => '重新登录';
+
+  @override
+  String get aiBuiltinWalletRedeemTitle => '兑换码兑换';
+
+  @override
+  String get aiBuiltinWalletRedeemHint => '请输入兑换码';
+
+  @override
+  String get aiBuiltinWalletRedeemConfirm => '兑换';
+
+  @override
+  String get aiBuiltinWalletRedeemSuccess => '兑换成功，额度已刷新';
+
+  @override
+  String aiBuiltinWalletRedeemFailed(String message) {
+    return '兑换失败：$message';
+  }
+
+  @override
+  String get aiConfigGetKey => '获取 Key';
+
+  @override
+  String get aiBuiltinGetKey => '网页一键获取';
+
+  @override
+  String get aiBuiltinGroupUnbound => '分组：未绑定';
+
+  @override
+  String aiBuiltinCurrentGroup(String name) {
+    return '分组：$name';
+  }
+
+  @override
+  String get aiBuiltinChangeGroup => '更换分组';
+
+  @override
+  String get aiBuiltinChangeGroupNoKey => '请先获取 Key 后再更换分组';
+
+  @override
+  String aiBuiltinChangeGroupSuccess(String name) {
+    return '已切换到 $name';
+  }
+
+  @override
+  String aiBuiltinChangeGroupNeedModel(String name) {
+    return '已切换到 $name，请重新选择模型';
+  }
+
+  @override
+  String aiBuiltinChangeGroupFailed(String message) {
+    return '更换分组失败：$message';
+  }
+
+  @override
+  String get aiCancel => '取消';
+
+  @override
+  String get chatPromptTitle => '常用提示词';
+
+  @override
+  String get chatPromptAdd => '新建提示词';
+
+  @override
+  String get chatPromptEdit => '编辑提示词';
+
+  @override
+  String get chatPromptDelete => '删除提示词';
+
+  @override
+  String chatPromptDeleteConfirm(String name) {
+    return '确定删除「$name」吗？';
+  }
+
+  @override
+  String get chatPromptInsert => '插入';
+
+  @override
+  String get chatPromptEmpty => '还没有常用提示词，点右上角 + 新建一条';
+
+  @override
+  String get chatPromptLoading => '正在读取提示词…';
+
+  @override
+  String get chatPromptSaved => '提示词已保存';
+
+  @override
+  String get chatPromptDeleted => '提示词已删除';
+
+  @override
+  String get chatPromptName => '标题';
+
+  @override
+  String get chatPromptNameHint => '可选，不填则取正文首行';
+
+  @override
+  String get chatPromptContent => '内容';
+
+  @override
+  String get chatPromptContentHint => '输入要复用的提示词内容';
+
+  @override
+  String get chatPromptContentRequired => '请填写提示词内容';
 }

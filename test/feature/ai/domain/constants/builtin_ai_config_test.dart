@@ -9,7 +9,7 @@ void main() {
     });
 
     test('purchase url points at the muxue site', () {
-      expect(defaultBuiltinAiConfigSpec.purchaseUrl, 'https://muxueai.pro');
+      expect(defaultBuiltinAiConfigSpec.purchaseUrl, 'https://v2.muxueai.pro');
     });
 
     group('normalizeBuiltinAiConfigUrl', () {

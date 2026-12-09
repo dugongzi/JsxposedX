@@ -3180,4 +3180,241 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteFailed => 'Deletion failed';
+
+  @override
+  String get aiBuiltinLoginTitle => 'Sign in to Muxue';
+
+  @override
+  String get aiBuiltinLoginDesktopUnsupported =>
+      'The in-app browser is available on Android only. Sign in with a system browser, then enter the API key here.';
+
+  @override
+  String get aiBuiltinOpenSite => 'Open sign-in page';
+
+  @override
+  String get aiBuiltinLoginGuideTitle => 'Register or sign in here';
+
+  @override
+  String get aiBuiltinLoginGuideBody =>
+      'Email must be QQ / Gmail / 163. Make sure the account has credit. Existing accounts can sign in directly.';
+
+  @override
+  String get aiBuiltinLoginDetected => 'Signed in, loading groups';
+
+  @override
+  String get aiBuiltinCreating => 'Creating key';
+
+  @override
+  String get aiBuiltinLoginDoneTitle => 'Key saved to the built-in config';
+
+  @override
+  String get aiBuiltinLoginFailedTitle => 'Action not completed';
+
+  @override
+  String get aiBuiltinLoginLoadFailed => 'Page failed to load';
+
+  @override
+  String get aiBuiltinLoginLoadTimeout =>
+      'Page load timed out. Check your network and retry.';
+
+  @override
+  String get aiBuiltinRetry => 'Retry';
+
+  @override
+  String get aiBuiltinReload => 'Reload page';
+
+  @override
+  String get aiBuiltinCancel => 'Cancel';
+
+  @override
+  String get aiBuiltinContinue => 'Continue';
+
+  @override
+  String get aiBuiltinPlatformTitle => 'Choose a provider';
+
+  @override
+  String get aiBuiltinPlatformSearchHint => 'Search providers';
+
+  @override
+  String get aiBuiltinPlatformEmpty =>
+      'No providers available. You can enter a key manually.';
+
+  @override
+  String aiBuiltinPlatformMeta(int groups, int models) {
+    return '$groups groups · $models models';
+  }
+
+  @override
+  String get aiBuiltinGroupTitle => 'Choose a group';
+
+  @override
+  String get aiBuiltinGroupSearchHint => 'Search groups';
+
+  @override
+  String get aiBuiltinGroupEmpty =>
+      'No groups under this provider. Go back and pick another provider.';
+
+  @override
+  String get aiBuiltinMonitorHint =>
+      'Groups differ a lot in stability. Check the channel status first and pick the group with the most green (online) nodes.';
+
+  @override
+  String get aiBuiltinMonitorOpen => 'Channel status';
+
+  @override
+  String get aiBuiltinGroupExclusive => 'Exclusive';
+
+  @override
+  String aiBuiltinGroupMeta(String rate, int count) {
+    return 'rate x$rate · $count models';
+  }
+
+  @override
+  String get aiBuiltinModelTitle => 'Choose a model';
+
+  @override
+  String get aiBuiltinModelSearchHint => 'Search models';
+
+  @override
+  String get aiBuiltinModelEmpty =>
+      'No model in this group. Go back and pick another group.';
+
+  @override
+  String get aiBuiltinCopyKey => 'Copy key';
+
+  @override
+  String get aiBuiltinKeyCopied => 'Key copied';
+
+  @override
+  String get aiBuiltinFinish => 'Done';
+
+  @override
+  String get aiBuiltinCreateInWeb => 'Create manually on the web';
+
+  @override
+  String get aiBuiltinWalletTitle => 'Account credit';
+
+  @override
+  String get aiBuiltinWalletBalance => 'Current credit';
+
+  @override
+  String get aiBuiltinWalletLow =>
+      'Credit is low. Top up soon or requests will start failing.';
+
+  @override
+  String get aiBuiltinWalletGetCredit => 'Get credit';
+
+  @override
+  String get aiBuiltinWalletRedeem => 'Redeem code';
+
+  @override
+  String get aiBuiltinWalletRefresh => 'Refresh credit';
+
+  @override
+  String get aiBuiltinWalletFailed => 'Failed to load credit';
+
+  @override
+  String get aiBuiltinWalletRelogin => 'Sign in again';
+
+  @override
+  String get aiBuiltinWalletRedeemTitle => 'Redeem code';
+
+  @override
+  String get aiBuiltinWalletRedeemHint => 'Enter the redeem code';
+
+  @override
+  String get aiBuiltinWalletRedeemConfirm => 'Redeem';
+
+  @override
+  String get aiBuiltinWalletRedeemSuccess => 'Redeemed. Credit refreshed.';
+
+  @override
+  String aiBuiltinWalletRedeemFailed(String message) {
+    return 'Redeem failed: $message';
+  }
+
+  @override
+  String get aiConfigGetKey => 'Get Key';
+
+  @override
+  String get aiBuiltinGetKey => 'One-tap get key';
+
+  @override
+  String get aiBuiltinGroupUnbound => 'Group: not bound';
+
+  @override
+  String aiBuiltinCurrentGroup(String name) {
+    return 'Group: $name';
+  }
+
+  @override
+  String get aiBuiltinChangeGroup => 'Change group';
+
+  @override
+  String get aiBuiltinChangeGroupNoKey => 'Get a key before changing group';
+
+  @override
+  String aiBuiltinChangeGroupSuccess(String name) {
+    return 'Switched to $name';
+  }
+
+  @override
+  String aiBuiltinChangeGroupNeedModel(String name) {
+    return 'Switched to $name, please pick a model again';
+  }
+
+  @override
+  String aiBuiltinChangeGroupFailed(String message) {
+    return 'Failed to change group: $message';
+  }
+
+  @override
+  String get aiCancel => 'Cancel';
+
+  @override
+  String get chatPromptTitle => 'Reusable prompts';
+
+  @override
+  String get chatPromptAdd => 'New prompt';
+
+  @override
+  String get chatPromptEdit => 'Edit prompt';
+
+  @override
+  String get chatPromptDelete => 'Delete prompt';
+
+  @override
+  String chatPromptDeleteConfirm(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get chatPromptInsert => 'Insert';
+
+  @override
+  String get chatPromptEmpty => 'No saved prompts yet. Tap + to create one.';
+
+  @override
+  String get chatPromptLoading => 'Loading prompts…';
+
+  @override
+  String get chatPromptSaved => 'Prompt saved';
+
+  @override
+  String get chatPromptDeleted => 'Prompt deleted';
+
+  @override
+  String get chatPromptName => 'Title';
+
+  @override
+  String get chatPromptNameHint => 'Optional, defaults to the first line';
+
+  @override
+  String get chatPromptContent => 'Content';
+
+  @override
+  String get chatPromptContentHint => 'Enter the prompt text to reuse';
+
+  @override
+  String get chatPromptContentRequired => 'Prompt content cannot be empty';
 }

@@ -6037,6 +6037,432 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'删除失败'**
   String get deleteFailed;
+
+  /// No description provided for @aiBuiltinLoginTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录沐雪'**
+  String get aiBuiltinLoginTitle;
+
+  /// No description provided for @aiBuiltinLoginDesktopUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'内置浏览器仅在 Android 上可用。请用系统浏览器登录后，回到这里手动填写 API Key。'**
+  String get aiBuiltinLoginDesktopUnsupported;
+
+  /// No description provided for @aiBuiltinOpenSite.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开登录页'**
+  String get aiBuiltinOpenSite;
+
+  /// No description provided for @aiBuiltinLoginGuideTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'在这里完成注册或登录'**
+  String get aiBuiltinLoginGuideTitle;
+
+  /// No description provided for @aiBuiltinLoginGuideBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'邮箱仅支持 QQ / Gmail / 163；需要保证账号内有额度；已有账号可直接登录。'**
+  String get aiBuiltinLoginGuideBody;
+
+  /// No description provided for @aiBuiltinLoginDetected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已获取登录状态，正在读取分组'**
+  String get aiBuiltinLoginDetected;
+
+  /// No description provided for @aiBuiltinCreating.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在创建密钥'**
+  String get aiBuiltinCreating;
+
+  /// No description provided for @aiBuiltinLoginDoneTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'密钥已写入内置配置'**
+  String get aiBuiltinLoginDoneTitle;
+
+  /// No description provided for @aiBuiltinLoginFailedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'操作未完成'**
+  String get aiBuiltinLoginFailedTitle;
+
+  /// No description provided for @aiBuiltinLoginLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'页面加载失败'**
+  String get aiBuiltinLoginLoadFailed;
+
+  /// No description provided for @aiBuiltinLoginLoadTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'页面加载超时，请检查网络后重试'**
+  String get aiBuiltinLoginLoadTimeout;
+
+  /// No description provided for @aiBuiltinRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get aiBuiltinRetry;
+
+  /// No description provided for @aiBuiltinReload.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新页面'**
+  String get aiBuiltinReload;
+
+  /// No description provided for @aiBuiltinCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get aiBuiltinCancel;
+
+  /// No description provided for @aiBuiltinContinue.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续'**
+  String get aiBuiltinContinue;
+
+  /// No description provided for @aiBuiltinPlatformTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择模型厂商'**
+  String get aiBuiltinPlatformTitle;
+
+  /// No description provided for @aiBuiltinPlatformSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索厂商'**
+  String get aiBuiltinPlatformSearchHint;
+
+  /// No description provided for @aiBuiltinPlatformEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无可选厂商，可手动填写 Key'**
+  String get aiBuiltinPlatformEmpty;
+
+  /// No description provided for @aiBuiltinPlatformMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'{groups} 个分组 · {models} 个模型'**
+  String aiBuiltinPlatformMeta(int groups, int models);
+
+  /// No description provided for @aiBuiltinGroupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择分组'**
+  String get aiBuiltinGroupTitle;
+
+  /// No description provided for @aiBuiltinGroupSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索分组'**
+  String get aiBuiltinGroupSearchHint;
+
+  /// No description provided for @aiBuiltinGroupEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无可选分组，可返回换一个厂商'**
+  String get aiBuiltinGroupEmpty;
+
+  /// No description provided for @aiBuiltinMonitorHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'分组稳定性差别很大，建议先看渠道状态，选绿色（在线）节点最多的分组。'**
+  String get aiBuiltinMonitorHint;
+
+  /// No description provided for @aiBuiltinMonitorOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看渠道状态'**
+  String get aiBuiltinMonitorOpen;
+
+  /// No description provided for @aiBuiltinGroupExclusive.
+  ///
+  /// In zh, this message translates to:
+  /// **'专属'**
+  String get aiBuiltinGroupExclusive;
+
+  /// No description provided for @aiBuiltinGroupMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'倍率 x{rate} · {count} 个模型'**
+  String aiBuiltinGroupMeta(String rate, int count);
+
+  /// No description provided for @aiBuiltinModelTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择模型'**
+  String get aiBuiltinModelTitle;
+
+  /// No description provided for @aiBuiltinModelSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索模型'**
+  String get aiBuiltinModelSearchHint;
+
+  /// No description provided for @aiBuiltinModelEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'该分组下没有可选模型，可返回换一个分组'**
+  String get aiBuiltinModelEmpty;
+
+  /// No description provided for @aiBuiltinCopyKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制密钥'**
+  String get aiBuiltinCopyKey;
+
+  /// No description provided for @aiBuiltinKeyCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'密钥已复制'**
+  String get aiBuiltinKeyCopied;
+
+  /// No description provided for @aiBuiltinFinish.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get aiBuiltinFinish;
+
+  /// No description provided for @aiBuiltinCreateInWeb.
+  ///
+  /// In zh, this message translates to:
+  /// **'在网页中手动创建'**
+  String get aiBuiltinCreateInWeb;
+
+  /// No description provided for @aiBuiltinWalletTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账户额度'**
+  String get aiBuiltinWalletTitle;
+
+  /// No description provided for @aiBuiltinWalletBalance.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前额度'**
+  String get aiBuiltinWalletBalance;
+
+  /// No description provided for @aiBuiltinWalletLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'额度偏低，建议先充值，否则调用会很快失败。'**
+  String get aiBuiltinWalletLow;
+
+  /// No description provided for @aiBuiltinWalletGetCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'获取额度'**
+  String get aiBuiltinWalletGetCredit;
+
+  /// No description provided for @aiBuiltinWalletRedeem.
+  ///
+  /// In zh, this message translates to:
+  /// **'兑换码兑换'**
+  String get aiBuiltinWalletRedeem;
+
+  /// No description provided for @aiBuiltinWalletRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新额度'**
+  String get aiBuiltinWalletRefresh;
+
+  /// No description provided for @aiBuiltinWalletFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'额度获取失败'**
+  String get aiBuiltinWalletFailed;
+
+  /// No description provided for @aiBuiltinWalletRelogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新登录'**
+  String get aiBuiltinWalletRelogin;
+
+  /// No description provided for @aiBuiltinWalletRedeemTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'兑换码兑换'**
+  String get aiBuiltinWalletRedeemTitle;
+
+  /// No description provided for @aiBuiltinWalletRedeemHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入兑换码'**
+  String get aiBuiltinWalletRedeemHint;
+
+  /// No description provided for @aiBuiltinWalletRedeemConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'兑换'**
+  String get aiBuiltinWalletRedeemConfirm;
+
+  /// No description provided for @aiBuiltinWalletRedeemSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'兑换成功，额度已刷新'**
+  String get aiBuiltinWalletRedeemSuccess;
+
+  /// No description provided for @aiBuiltinWalletRedeemFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'兑换失败：{message}'**
+  String aiBuiltinWalletRedeemFailed(String message);
+
+  /// 跳转到内置服务站点获取 API Key
+  ///
+  /// In zh, this message translates to:
+  /// **'获取 Key'**
+  String get aiConfigGetKey;
+
+  /// 内置配置提示条上的主按钮：进入内置登录页自动获取 Key
+  ///
+  /// In zh, this message translates to:
+  /// **'网页一键获取'**
+  String get aiBuiltinGetKey;
+
+  /// 内置配置尚未绑定分组时的展示
+  ///
+  /// In zh, this message translates to:
+  /// **'分组：未绑定'**
+  String get aiBuiltinGroupUnbound;
+
+  /// 内置配置已绑定分组的展示
+  ///
+  /// In zh, this message translates to:
+  /// **'分组：{name}'**
+  String aiBuiltinCurrentGroup(String name);
+
+  /// 内置配置里把已绑定的密钥换到另一个分组
+  ///
+  /// In zh, this message translates to:
+  /// **'更换分组'**
+  String get aiBuiltinChangeGroup;
+
+  /// 没有登录态或没有密钥时点更换分组的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'请先获取 Key 后再更换分组'**
+  String get aiBuiltinChangeGroupNoKey;
+
+  /// 更换分组成功且模型仍可用时的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已切换到 {name}'**
+  String aiBuiltinChangeGroupSuccess(String name);
+
+  /// 更换分组成功但当前模型不在新分组里时的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'已切换到 {name}，请重新选择模型'**
+  String aiBuiltinChangeGroupNeedModel(String name);
+
+  /// 更换分组失败的兜底提示
+  ///
+  /// In zh, this message translates to:
+  /// **'更换分组失败：{message}'**
+  String aiBuiltinChangeGroupFailed(String message);
+
+  /// No description provided for @aiCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get aiCancel;
+
+  /// 聊天输入框工具条与提示词弹层的标题
+  ///
+  /// In zh, this message translates to:
+  /// **'常用提示词'**
+  String get chatPromptTitle;
+
+  /// 提示词弹层里新增一条提示词
+  ///
+  /// In zh, this message translates to:
+  /// **'新建提示词'**
+  String get chatPromptAdd;
+
+  /// 编辑已有提示词
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑提示词'**
+  String get chatPromptEdit;
+
+  /// 删除提示词的菜单项与确认标题
+  ///
+  /// In zh, this message translates to:
+  /// **'删除提示词'**
+  String get chatPromptDelete;
+
+  /// 删除提示词的二次确认文案
+  ///
+  /// In zh, this message translates to:
+  /// **'确定删除「{name}」吗？'**
+  String chatPromptDeleteConfirm(String name);
+
+  /// 把提示词插入输入框的按钮提示
+  ///
+  /// In zh, this message translates to:
+  /// **'插入'**
+  String get chatPromptInsert;
+
+  /// 提示词列表为空时的占位文案
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有常用提示词，点右上角 + 新建一条'**
+  String get chatPromptEmpty;
+
+  /// 首次读取提示词尚未完成时的占位文案
+  ///
+  /// In zh, this message translates to:
+  /// **'正在读取提示词…'**
+  String get chatPromptLoading;
+
+  /// 提示词保存成功的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'提示词已保存'**
+  String get chatPromptSaved;
+
+  /// 提示词删除成功的提示
+  ///
+  /// In zh, this message translates to:
+  /// **'提示词已删除'**
+  String get chatPromptDeleted;
+
+  /// 提示词编辑器的标题输入框标签
+  ///
+  /// In zh, this message translates to:
+  /// **'标题'**
+  String get chatPromptName;
+
+  /// 提示词标题输入框的占位提示
+  ///
+  /// In zh, this message translates to:
+  /// **'可选，不填则取正文首行'**
+  String get chatPromptNameHint;
+
+  /// 提示词编辑器正文输入框标签
+  ///
+  /// In zh, this message translates to:
+  /// **'内容'**
+  String get chatPromptContent;
+
+  /// 提示词正文输入框的占位提示
+  ///
+  /// In zh, this message translates to:
+  /// **'输入要复用的提示词内容'**
+  String get chatPromptContentHint;
+
+  /// 正文为空时编辑器报错
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写提示词内容'**
+  String get chatPromptContentRequired;
 }
 
 class _AppLocalizationsDelegate

@@ -1598,5 +1598,181 @@
   "shareFailed": "Share failed",
   "deleteScriptHint": "Confirm deletion of this script?",
   "deleteSuccess": "Deleted successfully",
-  "deleteFailed": "Deletion failed"
+  "deleteFailed": "Deletion failed",
+
+  "aiBuiltinLoginTitle": "Sign in to Muxue",
+  "aiBuiltinLoginDesktopUnsupported": "The in-app browser is available on Android only. Sign in with a system browser, then enter the API key here.",
+  "aiBuiltinOpenSite": "Open sign-in page",
+  "aiBuiltinLoginGuideTitle": "Register or sign in here",
+  "aiBuiltinLoginGuideBody": "Email must be QQ / Gmail / 163. Make sure the account has credit. Existing accounts can sign in directly.",
+  "aiBuiltinLoginDetected": "Signed in, loading groups",
+  "aiBuiltinCreating": "Creating key",
+  "aiBuiltinLoginDoneTitle": "Key saved to the built-in config",
+  "aiBuiltinLoginFailedTitle": "Action not completed",
+  "aiBuiltinLoginLoadFailed": "Page failed to load",
+  "aiBuiltinLoginLoadTimeout": "Page load timed out. Check your network and retry.",
+  "aiBuiltinRetry": "Retry",
+  "aiBuiltinReload": "Reload page",
+  "aiBuiltinCancel": "Cancel",
+  "aiBuiltinContinue": "Continue",
+  "aiBuiltinPlatformTitle": "Choose a provider",
+  "aiBuiltinPlatformSearchHint": "Search providers",
+  "aiBuiltinPlatformEmpty": "No providers available. You can enter a key manually.",
+  "aiBuiltinPlatformMeta": "{groups} groups · {models} models",
+  "@aiBuiltinPlatformMeta": {
+    "placeholders": {
+      "groups": { "type": "int" },
+      "models": { "type": "int" }
+    }
+  },
+  "aiBuiltinGroupTitle": "Choose a group",
+  "aiBuiltinGroupSearchHint": "Search groups",
+  "aiBuiltinGroupEmpty": "No groups under this provider. Go back and pick another provider.",
+  "aiBuiltinMonitorHint": "Groups differ a lot in stability. Check the channel status first and pick the group with the most green (online) nodes.",
+  "aiBuiltinMonitorOpen": "Channel status",
+  "aiBuiltinGroupExclusive": "Exclusive",
+  "aiBuiltinGroupMeta": "rate x{rate} · {count} models",
+  "@aiBuiltinGroupMeta": {
+    "placeholders": {
+      "rate": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "aiBuiltinModelTitle": "Choose a model",
+  "aiBuiltinModelSearchHint": "Search models",
+  "aiBuiltinModelEmpty": "No model in this group. Go back and pick another group.",
+  "aiBuiltinCopyKey": "Copy key",
+  "aiBuiltinKeyCopied": "Key copied",
+  "aiBuiltinFinish": "Done",
+  "aiBuiltinCreateInWeb": "Create manually on the web",
+  "aiBuiltinWalletTitle": "Account credit",
+  "aiBuiltinWalletBalance": "Current credit",
+  "aiBuiltinWalletLow": "Credit is low. Top up soon or requests will start failing.",
+  "aiBuiltinWalletGetCredit": "Get credit",
+  "aiBuiltinWalletRedeem": "Redeem code",
+  "aiBuiltinWalletRefresh": "Refresh credit",
+  "aiBuiltinWalletFailed": "Failed to load credit",
+  "aiBuiltinWalletRelogin": "Sign in again",
+  "aiBuiltinWalletRedeemTitle": "Redeem code",
+  "aiBuiltinWalletRedeemHint": "Enter the redeem code",
+  "aiBuiltinWalletRedeemConfirm": "Redeem",
+  "aiBuiltinWalletRedeemSuccess": "Redeemed. Credit refreshed.",
+  "aiBuiltinWalletRedeemFailed": "Redeem failed: {message}",
+  "@aiBuiltinWalletRedeemFailed": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "aiConfigGetKey": "Get Key",
+  "@aiConfigGetKey": {
+    "description": "Jump to the builtin service site to get an API key"
+  },
+  "aiBuiltinGetKey": "One-tap get key",
+  "@aiBuiltinGetKey": {
+    "description": "Primary button on the builtin config hint bar: open the login page to get a key"
+  },
+  "aiBuiltinGroupUnbound": "Group: not bound",
+  "@aiBuiltinGroupUnbound": {
+    "description": "Shown when the builtin config has no bound group"
+  },
+  "aiBuiltinCurrentGroup": "Group: {name}",
+  "@aiBuiltinCurrentGroup": {
+    "description": "Shown when the builtin config has a bound group",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroup": "Change group",
+  "@aiBuiltinChangeGroup": {
+    "description": "Move the bound key to another group in the builtin config"
+  },
+  "aiBuiltinChangeGroupNoKey": "Get a key before changing group",
+  "@aiBuiltinChangeGroupNoKey": {
+    "description": "Shown when tapping change group without login state or key"
+  },
+  "aiBuiltinChangeGroupSuccess": "Switched to {name}",
+  "@aiBuiltinChangeGroupSuccess": {
+    "description": "Shown when the group changed and the model is still available",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroupNeedModel": "Switched to {name}, please pick a model again",
+  "@aiBuiltinChangeGroupNeedModel": {
+    "description": "Shown when the group changed but the current model is unavailable",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroupFailed": "Failed to change group: {message}",
+  "@aiBuiltinChangeGroupFailed": {
+    "description": "Fallback message when changing group fails",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "aiCancel": "Cancel",
+  "chatPromptTitle": "Reusable prompts",
+  "@chatPromptTitle": {
+    "description": "Title of the prompt sheet and the input toolbar tooltip"
+  },
+  "chatPromptAdd": "New prompt",
+  "@chatPromptAdd": {
+    "description": "Add a prompt from the prompt sheet"
+  },
+  "chatPromptEdit": "Edit prompt",
+  "@chatPromptEdit": {
+    "description": "Edit an existing prompt"
+  },
+  "chatPromptDelete": "Delete prompt",
+  "@chatPromptDelete": {
+    "description": "Delete menu item and confirm dialog title"
+  },
+  "chatPromptDeleteConfirm": "Delete \"{name}\"?",
+  "@chatPromptDeleteConfirm": {
+    "description": "Confirmation text before deleting a prompt",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatPromptInsert": "Insert",
+  "@chatPromptInsert": {
+    "description": "Tooltip of the button that inserts a prompt"
+  },
+  "chatPromptEmpty": "No saved prompts yet. Tap + to create one.",
+  "@chatPromptEmpty": {
+    "description": "Placeholder when the prompt list is empty"
+  },
+  "chatPromptLoading": "Loading prompts…",
+  "@chatPromptLoading": {
+    "description": "Placeholder while prompts are loading from disk"
+  },
+  "chatPromptSaved": "Prompt saved",
+  "@chatPromptSaved": {
+    "description": "Toast after saving a prompt"
+  },
+  "chatPromptDeleted": "Prompt deleted",
+  "@chatPromptDeleted": {
+    "description": "Toast after deleting a prompt"
+  },
+  "chatPromptName": "Title",
+  "@chatPromptName": {
+    "description": "Label of the prompt title field"
+  },
+  "chatPromptNameHint": "Optional, defaults to the first line",
+  "@chatPromptNameHint": {
+    "description": "Hint of the prompt title field"
+  },
+  "chatPromptContent": "Content",
+  "@chatPromptContent": {
+    "description": "Label of the prompt content field"
+  },
+  "chatPromptContentHint": "Enter the prompt text to reuse",
+  "@chatPromptContentHint": {
+    "description": "Hint of the prompt content field"
+  },
+  "chatPromptContentRequired": "Prompt content cannot be empty",
+  "@chatPromptContentRequired": {
+    "description": "Validation error when prompt content is empty"
+  }
 }

@@ -7,16 +7,24 @@ import 'package:JsxposedX/common/widgets/ref_error.dart';
 import 'package:JsxposedX/core/enums/ai_api_type.dart';
 import 'package:JsxposedX/core/extensions/context_extensions.dart';
 import 'package:JsxposedX/core/models/ai_config.dart';
+import 'package:JsxposedX/core/network/api_exception.dart';
 import 'package:JsxposedX/core/utils/url_helper.dart';
 import 'package:JsxposedX/features/ai/domain/constants/builtin_ai_config.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_model.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
+import 'package:JsxposedX/features/ai/domain/models/builtin/ai_builtin_group.dart';
+import 'package:JsxposedX/features/ai/presentation/pages/ai_builtin_login_page.dart';
+import 'package:JsxposedX/features/ai/presentation/providers/builtin/ai_builtin_action_provider.dart';
+import 'package:JsxposedX/features/ai/presentation/providers/builtin/ai_builtin_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/chat/ai_chat_action_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_action_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/config/ai_config_query_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/runtime/ai_chat_runtime_provider.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/system/ai_system_providers.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_brand_icon.dart';
+import 'package:JsxposedX/features/ai/presentation/widgets/builtin/ai_builtin_group_picker_sheet.dart';
+import 'package:JsxposedX/features/ai/presentation/widgets/builtin/ai_builtin_platform_picker_sheet.dart';
+import 'package:JsxposedX/features/ai/presentation/widgets/builtin/ai_builtin_wallet_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -199,6 +207,27 @@ class _ConfigListView extends ConsumerWidget {
     }
   }
 
+  /// 列表里的「获取 Key」：走内置登录页拿密钥，成功后直接打开内置配置编辑。
+  Future<void> _getBuiltinKey(
+    BuildContext context,
+    WidgetRef ref,
+    AiConfig config,
+  ) async {
+    final String? issued = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(
+        builder: (BuildContext context) => const AiBuiltinLoginPage(),
+      ),
+    );
+    if (!context.mounted) return;
+    if ((issued ?? '').trim().isEmpty) return;
+    ref.invalidate(aiConfigProvider);
+    ref.invalidate(aiConfigListProvider);
+    ref.invalidate(aiChatRuntimeStatusProvider);
+    ref.invalidate(builtinWalletProvider);
+    ref.invalidate(builtinStoredGroupNameProvider);
+    ToastMessage.show(context.l10n.aiBuiltinLoginDoneTitle);
+  }
+
   Future<void> _delete(
     BuildContext context,
     WidgetRef ref,
@@ -278,6 +307,9 @@ class _ConfigListView extends ConsumerWidget {
                   isCurrent: isCurrent,
                   onEdit: () =>
                       AiConfigEditPage.show(context, configId: config.id),
+                  onGetKey: isBuiltin
+                      ? () => _getBuiltinKey(context, ref, config)
+                      : null,
                   onActivate: isCurrent
                       ? null
                       : () => _activate(context, ref, config),
@@ -300,6 +332,7 @@ class _ConfigCard extends StatelessWidget {
     required this.onEdit,
     required this.onActivate,
     required this.onDelete,
+    this.onGetKey,
   });
 
   final AiConfig config;
@@ -309,6 +342,9 @@ class _ConfigCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback? onActivate;
   final VoidCallback? onDelete;
+
+  /// 内置配置的「获取 Key」入口；其它配置为 `null`。
+  final VoidCallback? onGetKey;
 
   @override
   Widget build(BuildContext context) {
@@ -435,18 +471,40 @@ class _ConfigCard extends StatelessWidget {
                 SizedBox(height: 8.h),
                 // 内置配置的勋章保持单行，避免标签换行撑高供应商卡片。
                 if (isBuiltin) ...[
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: badgeLabels
-                          .map(
-                            (label) => Padding(
-                              padding: EdgeInsets.only(right: 6.w),
-                              child: _AiBadgePill(label: label),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: badgeLabels
+                                .map(
+                                  (label) => Padding(
+                                    padding: EdgeInsets.only(right: 6.w),
+                                    child: _AiBadgePill(label: label),
+                                  ),
+                                )
+                                .toList(growable: false),
+                          ),
+                        ),
+                      ),
+                      if (onGetKey != null)
+                        TextButton.icon(
+                          onPressed: onGetKey,
+                          icon: const Icon(Icons.key_rounded, size: 16),
+                          label: Text(context.l10n.aiConfigGetKey),
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            minimumSize: Size.zero,
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            textStyle: TextStyle(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
                             ),
-                          )
-                          .toList(growable: false),
-                    ),
+                          ),
+                        ),
+                    ],
                   ),
                 ] else ...[
                   Row(
@@ -527,6 +585,7 @@ class AiConfigEditPage extends HookConsumerWidget {
     final conn = useState<_ConnStatus>(const _ConnStatus(_ConnState.idle));
     final advancedOpen = useState(false);
     final saving = useState(false);
+    final changingGroup = useState(false);
     final loadedCatalogIds = useRef<Set<String>>(<String>{});
     final modelsSourceKey = useRef<String?>(null);
 
@@ -564,6 +623,10 @@ class AiConfigEditPage extends HookConsumerWidget {
 
     final isBuiltinEditing = !isNew && isBuiltinAiConfig(baseConfig);
     final builtinSpec = getBuiltinAiConfigSpecById(baseConfig.id);
+    // 内置配置已绑定的分组名，未绑定时为空串；仅编辑内置配置时才读取。
+    final builtinGroupName = isBuiltinEditing
+        ? (ref.watch(builtinStoredGroupNameProvider).value ?? '').trim()
+        : '';
 
     AiAssistantProfile? formAssistant;
     for (final assistant
@@ -773,9 +836,16 @@ class AiConfigEditPage extends HookConsumerWidget {
         }
         saving.value = true;
         try {
-          final builtinConfig = builtinSpec == null
-              ? baseConfig.copyWith(apiKey: apiKey)
-              : builtinSpec.toConfig(apiKey: apiKey);
+          // 内置配置的模型与协议以已落库的配置为准（由一键获取/更换分组写入），
+          // 这里只更新密钥，避免把用户选好的模型重置回默认值。
+          final builtinConfig = buildBuiltinAiConfig(
+            id: baseConfig.id,
+            apiKey: apiKey,
+            modelName: baseConfig.moduleName.trim().isEmpty
+                ? null
+                : baseConfig.moduleName.trim(),
+            apiType: baseConfig.apiType,
+          );
           final verified = await verify(builtinConfig);
           if (verified == null) {
             if (context.mounted) {
@@ -864,6 +934,90 @@ class AiConfigEditPage extends HookConsumerWidget {
       }
     }
 
+    /// 打开内置登录页「一键获取」密钥，成功后回填密钥框并刷新相关状态。
+    Future<void> openBuiltinLogin() async {
+      final String? issued = await Navigator.of(context).push<String>(
+        MaterialPageRoute<String>(
+          builder: (BuildContext context) => const AiBuiltinLoginPage(),
+        ),
+      );
+      if (!context.mounted) return;
+      final String key = (issued ?? '').trim();
+      if (key.isEmpty) return;
+      builtinKeyController.text = key;
+      ref.invalidate(aiConfigProvider);
+      ref.invalidate(aiConfigListProvider);
+      ref.invalidate(aiChatRuntimeStatusProvider);
+      ref.invalidate(builtinWalletProvider);
+      ref.invalidate(builtinStoredGroupNameProvider);
+      ref.invalidate(builtinStoredGroupIdProvider);
+      ref.invalidate(builtinStoredPlatformProvider);
+      ToastMessage.show(context.l10n.aiBuiltinLoginDoneTitle);
+    }
+
+    /// 把已绑定的密钥换到另一个分组：密钥不变，只改面板上的分组绑定。
+    Future<void> handleChangeGroup() async {
+      if (changingGroup.value) return;
+      if (builtinKeyController.text.trim().isEmpty) {
+        ToastMessage.show(context.l10n.aiBuiltinChangeGroupNoKey);
+        return;
+      }
+
+      changingGroup.value = true;
+      try {
+        final String token =
+            (await ref.read(aiBuiltinActionsProvider).readToken()).trim();
+        if (!context.mounted) return;
+        if (token.isEmpty) {
+          ToastMessage.show(context.l10n.aiBuiltinChangeGroupNoKey);
+          return;
+        }
+
+        final List<AiBuiltinGroup> groups = await ref.read(
+          builtinGroupsProvider(token: token).future,
+        );
+        if (!context.mounted) return;
+        if (groups.isEmpty) {
+          ToastMessage.show(context.l10n.aiBuiltinPlatformEmpty);
+          return;
+        }
+
+        final List<AiBuiltinGroup>? vendorGroups =
+            await showAiBuiltinPlatformPickerSheet(context, groups: groups);
+        if (vendorGroups == null || !context.mounted) return;
+
+        final AiBuiltinGroup? group = await showAiBuiltinGroupPickerSheet(
+          context,
+          groups: vendorGroups,
+        );
+        if (group == null || !context.mounted) return;
+
+        final bool modelCleared = await ref
+            .read(aiBuiltinActionsProvider)
+            .changeGroup(group: group);
+        if (!context.mounted) return;
+
+        // 配置已被重写：同步协议；模型被清空时一并清掉本页选择。
+        formKey.currentState?.patchValue({'api_type': group.apiType.name});
+        if (modelCleared) {
+          formKey.currentState?.patchValue({'module_name': ''});
+        }
+        ToastMessage.show(
+          modelCleared
+              ? context.l10n.aiBuiltinChangeGroupNeedModel(group.name)
+              : context.l10n.aiBuiltinChangeGroupSuccess(group.name),
+        );
+      } on ApiException catch (error) {
+        if (!context.mounted) return;
+        ToastMessage.show(error.message);
+      } catch (error) {
+        if (!context.mounted) return;
+        ToastMessage.show(context.l10n.aiBuiltinChangeGroupFailed('$error'));
+      } finally {
+        if (context.mounted) changingGroup.value = false;
+      }
+    }
+
     if (aiConfigAsync.isLoading ||
         (!isNew && (configListAsync.isLoading || editConfig == null))) {
       return Scaffold(
@@ -898,9 +1052,22 @@ class AiConfigEditPage extends HookConsumerWidget {
         child: ListView(
           padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
           children: [
-            if (isBuiltinEditing)
-              _builtinCard(context, builtinSpec, builtinKeyController)
-            else ...[
+            if (isBuiltinEditing) ...[
+              if (builtinGroupName.isNotEmpty) ...[
+                const AiBuiltinWalletCard(),
+                SizedBox(height: 16.h),
+              ],
+              _builtinCard(
+                context,
+                builtinSpec,
+                builtinKeyController,
+                modelName: baseConfig.moduleName.trim(),
+                groupName: builtinGroupName,
+                changingGroup: changingGroup.value,
+                onGetKey: () => unawaited(openBuiltinLogin()),
+                onChangeGroup: () => unawaited(handleChangeGroup()),
+              ),
+            ] else ...[
               if (isNew) ...[
                 _presetSection(context, formKey, conn),
                 SizedBox(height: 16.h),
@@ -929,8 +1096,13 @@ class AiConfigEditPage extends HookConsumerWidget {
   Widget _builtinCard(
     BuildContext context,
     BuiltinAiConfigSpec? spec,
-    TextEditingController apiKeyController,
-  ) {
+    TextEditingController apiKeyController, {
+    required String modelName,
+    required String groupName,
+    required bool changingGroup,
+    required VoidCallback onGetKey,
+    required VoidCallback onChangeGroup,
+  }) {
     final scheme = context.colorScheme;
     final configured = apiKeyController.text.trim().isNotEmpty;
     final purchaseUrl = spec?.purchaseUrl;
@@ -951,6 +1123,63 @@ class AiConfigEditPage extends HookConsumerWidget {
             color: configured ? scheme.primary : scheme.error,
           ),
         ),
+        SizedBox(height: 12.h),
+        // 分组行：展示已绑定的分组，并提供「更换分组」。
+        Row(
+          children: [
+            Icon(
+              Icons.layers_outlined,
+              size: 14.sp,
+              color: scheme.onSurfaceVariant,
+            ),
+            SizedBox(width: 6.w),
+            Expanded(
+              child: Text(
+                groupName.isEmpty
+                    ? context.l10n.aiBuiltinGroupUnbound
+                    : context.l10n.aiBuiltinCurrentGroup(groupName),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            if (groupName.isNotEmpty)
+              _InlineActionButton(
+                icon: Icons.swap_horiz_rounded,
+                label: context.l10n.aiBuiltinChangeGroup,
+                busy: changingGroup,
+                onTap: onChangeGroup,
+              ),
+          ],
+        ),
+        SizedBox(height: 8.h),
+        // 当前模型只读展示：模型在「一键获取」流程里选择，由面板分组决定。
+        Row(
+          children: [
+            Icon(
+              Icons.memory_rounded,
+              size: 14.sp,
+              color: scheme.onSurfaceVariant,
+            ),
+            SizedBox(width: 6.w),
+            Expanded(
+              child: Text(
+                modelName.isEmpty
+                    ? context.l10n.aiModelNameHint
+                    : modelName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5.sp,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+        ),
         SizedBox(height: 14.h),
         CustomTextField(
           controller: apiKeyController,
@@ -958,17 +1187,24 @@ class AiConfigEditPage extends HookConsumerWidget {
           hintText: context.l10n.aiApiKeyHint,
           keyboardType: TextInputType.visiblePassword,
         ),
-        if (purchaseUrl != null && purchaseUrl.isNotEmpty) ...[
-          SizedBox(height: 4.h),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () => UrlHelper.openUrlInBrowser(url: purchaseUrl),
-              icon: const Icon(Icons.shopping_cart_outlined, size: 18),
-              label: Text(context.l10n.aiBuyCardSecret),
+        SizedBox(height: 4.h),
+        Wrap(
+          spacing: 4.w,
+          children: [
+            // 一键获取：在内置登录页完成登录并自动建 Key，比手动粘贴更省事。
+            TextButton.icon(
+              onPressed: onGetKey,
+              icon: const Icon(Icons.key_rounded, size: 18),
+              label: Text(context.l10n.aiBuiltinGetKey),
             ),
-          ),
-        ],
+            if (purchaseUrl != null && purchaseUrl.isNotEmpty)
+              TextButton.icon(
+                onPressed: () => UrlHelper.openUrlInBrowser(url: purchaseUrl),
+                icon: const Icon(Icons.shopping_cart_outlined, size: 18),
+                label: Text(context.l10n.aiBuyCardSecret),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -1447,6 +1683,56 @@ class _AiBadgePill extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 字段说明行末尾的紧凑文字按钮。
+///
+/// 内置配置用它承载「更换分组」；[busy] 时换成同尺寸的进度圈，避免连点。
+class _InlineActionButton extends StatelessWidget {
+  const _InlineActionButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.busy = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+
+    if (busy) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+        child: SizedBox(
+          width: 13.w,
+          height: 13.w,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: scheme.primary,
+          ),
+        ),
+      );
+    }
+
+    return TextButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 13.sp),
+      label: Text(label),
+      style: TextButton.styleFrom(
+        foregroundColor: scheme.primary,
+        visualDensity: VisualDensity.compact,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        minimumSize: Size.zero,
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 0),
+        textStyle: TextStyle(fontSize: 11.5.sp, fontWeight: FontWeight.w600),
       ),
     );
   }

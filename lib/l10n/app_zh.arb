@@ -1606,5 +1606,181 @@
   "shareFailed": "分享失败",
   "deleteScriptHint": "确认删除此脚本？",
   "deleteSuccess": "删除成功",
-  "deleteFailed": "删除失败"
+  "deleteFailed": "删除失败",
+
+  "aiBuiltinLoginTitle": "登录沐雪",
+  "aiBuiltinLoginDesktopUnsupported": "内置浏览器仅在 Android 上可用。请用系统浏览器登录后，回到这里手动填写 API Key。",
+  "aiBuiltinOpenSite": "打开登录页",
+  "aiBuiltinLoginGuideTitle": "在这里完成注册或登录",
+  "aiBuiltinLoginGuideBody": "邮箱仅支持 QQ / Gmail / 163；需要保证账号内有额度；已有账号可直接登录。",
+  "aiBuiltinLoginDetected": "已获取登录状态，正在读取分组",
+  "aiBuiltinCreating": "正在创建密钥",
+  "aiBuiltinLoginDoneTitle": "密钥已写入内置配置",
+  "aiBuiltinLoginFailedTitle": "操作未完成",
+  "aiBuiltinLoginLoadFailed": "页面加载失败",
+  "aiBuiltinLoginLoadTimeout": "页面加载超时，请检查网络后重试",
+  "aiBuiltinRetry": "重试",
+  "aiBuiltinReload": "刷新页面",
+  "aiBuiltinCancel": "取消",
+  "aiBuiltinContinue": "继续",
+  "aiBuiltinPlatformTitle": "选择模型厂商",
+  "aiBuiltinPlatformSearchHint": "搜索厂商",
+  "aiBuiltinPlatformEmpty": "暂无可选厂商，可手动填写 Key",
+  "aiBuiltinPlatformMeta": "{groups} 个分组 · {models} 个模型",
+  "@aiBuiltinPlatformMeta": {
+    "placeholders": {
+      "groups": { "type": "int" },
+      "models": { "type": "int" }
+    }
+  },
+  "aiBuiltinGroupTitle": "选择分组",
+  "aiBuiltinGroupSearchHint": "搜索分组",
+  "aiBuiltinGroupEmpty": "暂无可选分组，可返回换一个厂商",
+  "aiBuiltinMonitorHint": "分组稳定性差别很大，建议先看渠道状态，选绿色（在线）节点最多的分组。",
+  "aiBuiltinMonitorOpen": "查看渠道状态",
+  "aiBuiltinGroupExclusive": "专属",
+  "aiBuiltinGroupMeta": "倍率 x{rate} · {count} 个模型",
+  "@aiBuiltinGroupMeta": {
+    "placeholders": {
+      "rate": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "aiBuiltinModelTitle": "选择模型",
+  "aiBuiltinModelSearchHint": "搜索模型",
+  "aiBuiltinModelEmpty": "该分组下没有可选模型，可返回换一个分组",
+  "aiBuiltinCopyKey": "复制密钥",
+  "aiBuiltinKeyCopied": "密钥已复制",
+  "aiBuiltinFinish": "完成",
+  "aiBuiltinCreateInWeb": "在网页中手动创建",
+  "aiBuiltinWalletTitle": "账户额度",
+  "aiBuiltinWalletBalance": "当前额度",
+  "aiBuiltinWalletLow": "额度偏低，建议先充值，否则调用会很快失败。",
+  "aiBuiltinWalletGetCredit": "获取额度",
+  "aiBuiltinWalletRedeem": "兑换码兑换",
+  "aiBuiltinWalletRefresh": "刷新额度",
+  "aiBuiltinWalletFailed": "额度获取失败",
+  "aiBuiltinWalletRelogin": "重新登录",
+  "aiBuiltinWalletRedeemTitle": "兑换码兑换",
+  "aiBuiltinWalletRedeemHint": "请输入兑换码",
+  "aiBuiltinWalletRedeemConfirm": "兑换",
+  "aiBuiltinWalletRedeemSuccess": "兑换成功，额度已刷新",
+  "aiBuiltinWalletRedeemFailed": "兑换失败：{message}",
+  "@aiBuiltinWalletRedeemFailed": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "aiConfigGetKey": "获取 Key",
+  "@aiConfigGetKey": {
+    "description": "跳转到内置服务站点获取 API Key"
+  },
+  "aiBuiltinGetKey": "网页一键获取",
+  "@aiBuiltinGetKey": {
+    "description": "内置配置提示条上的主按钮：进入内置登录页自动获取 Key"
+  },
+  "aiBuiltinGroupUnbound": "分组：未绑定",
+  "@aiBuiltinGroupUnbound": {
+    "description": "内置配置尚未绑定分组时的展示"
+  },
+  "aiBuiltinCurrentGroup": "分组：{name}",
+  "@aiBuiltinCurrentGroup": {
+    "description": "内置配置已绑定分组的展示",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroup": "更换分组",
+  "@aiBuiltinChangeGroup": {
+    "description": "内置配置里把已绑定的密钥换到另一个分组"
+  },
+  "aiBuiltinChangeGroupNoKey": "请先获取 Key 后再更换分组",
+  "@aiBuiltinChangeGroupNoKey": {
+    "description": "没有登录态或没有密钥时点更换分组的提示"
+  },
+  "aiBuiltinChangeGroupSuccess": "已切换到 {name}",
+  "@aiBuiltinChangeGroupSuccess": {
+    "description": "更换分组成功且模型仍可用时的提示",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroupNeedModel": "已切换到 {name}，请重新选择模型",
+  "@aiBuiltinChangeGroupNeedModel": {
+    "description": "更换分组成功但当前模型不在新分组里时的提示",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "aiBuiltinChangeGroupFailed": "更换分组失败：{message}",
+  "@aiBuiltinChangeGroupFailed": {
+    "description": "更换分组失败的兜底提示",
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
+  "aiCancel": "取消",
+  "chatPromptTitle": "常用提示词",
+  "@chatPromptTitle": {
+    "description": "聊天输入框工具条与提示词弹层的标题"
+  },
+  "chatPromptAdd": "新建提示词",
+  "@chatPromptAdd": {
+    "description": "提示词弹层里新增一条提示词"
+  },
+  "chatPromptEdit": "编辑提示词",
+  "@chatPromptEdit": {
+    "description": "编辑已有提示词"
+  },
+  "chatPromptDelete": "删除提示词",
+  "@chatPromptDelete": {
+    "description": "删除提示词的菜单项与确认标题"
+  },
+  "chatPromptDeleteConfirm": "确定删除「{name}」吗？",
+  "@chatPromptDeleteConfirm": {
+    "description": "删除提示词的二次确认文案",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatPromptInsert": "插入",
+  "@chatPromptInsert": {
+    "description": "把提示词插入输入框的按钮提示"
+  },
+  "chatPromptEmpty": "还没有常用提示词，点右上角 + 新建一条",
+  "@chatPromptEmpty": {
+    "description": "提示词列表为空时的占位文案"
+  },
+  "chatPromptLoading": "正在读取提示词…",
+  "@chatPromptLoading": {
+    "description": "首次读取提示词尚未完成时的占位文案"
+  },
+  "chatPromptSaved": "提示词已保存",
+  "@chatPromptSaved": {
+    "description": "提示词保存成功的提示"
+  },
+  "chatPromptDeleted": "提示词已删除",
+  "@chatPromptDeleted": {
+    "description": "提示词删除成功的提示"
+  },
+  "chatPromptName": "标题",
+  "@chatPromptName": {
+    "description": "提示词编辑器的标题输入框标签"
+  },
+  "chatPromptNameHint": "可选，不填则取正文首行",
+  "@chatPromptNameHint": {
+    "description": "提示词标题输入框的占位提示"
+  },
+  "chatPromptContent": "内容",
+  "@chatPromptContent": {
+    "description": "提示词编辑器正文输入框标签"
+  },
+  "chatPromptContentHint": "输入要复用的提示词内容",
+  "@chatPromptContentHint": {
+    "description": "提示词正文输入框的占位提示"
+  },
+  "chatPromptContentRequired": "请填写提示词内容",
+  "@chatPromptContentRequired": {
+    "description": "正文为空时编辑器报错"
+  }
 }

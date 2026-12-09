@@ -5,6 +5,9 @@ const String builtinAiConfigId = 'builtin_closeai_default';
 const String builtinAiConfigName = '沐雪接口';
 const String builtinAiConfigBaseUrl = 'https://v2.muxueai.pro';
 
+/// 沐雪官网首页，供界面上的站点入口跳转使用（API 走 [builtinAiConfigBaseUrl]）。
+const String builtinAiSiteUrl = 'https://muxueai.pro';
+
 /// 内置服务的历史域名 → 现役域名。
 ///
 /// 老版本会把 apiUrl 连同 override 一起落盘，仅改常量无法让已安装用户生效，
@@ -88,7 +91,7 @@ const List<BuiltinAiConfigSpec> builtinAiConfigSpecs = [
     apiKeyStorageKey: 'ai_builtin_api_key',
     statusLabel: 'GPT-MAX',
     badgeLabels: ['Claude', 'ChatGPT', '国产'],
-    purchaseUrl: 'https://muxueai.pro',
+    purchaseUrl: 'https://v2.muxueai.pro',
   ),
 ];
 
@@ -107,9 +110,15 @@ BuiltinAiConfigSpec? getBuiltinAiConfigSpecById(String id) {
 AiConfig buildBuiltinAiConfig({
   String id = builtinAiConfigId,
   String apiKey = '',
+  String? modelName,
+  AiApiType? apiType,
 }) {
   final spec = getBuiltinAiConfigSpecById(id) ?? defaultBuiltinAiConfigSpec;
-  return spec.toConfig(apiKey: apiKey);
+  final base = spec.toConfig(apiKey: apiKey);
+  return base.copyWith(
+    moduleName: modelName ?? base.moduleName,
+    apiType: apiType ?? base.apiType,
+  );
 }
 
 List<AiConfig> buildBuiltinAiConfigs() {
@@ -129,3 +138,17 @@ bool isRetiredBuiltinAiConfigId(String id) =>
     retiredBuiltinAiConfigIds.contains(id);
 
 bool isBuiltinAiConfig(AiConfig config) => isBuiltinAiConfigId(config.id);
+
+const String builtinAiConfigLoginUrl = 'https://v2.muxueai.pro/login';
+
+/// 渠道状态看板：选分组或排查故障前用它判断各分组的渠道健康状况。
+const String builtinAiStatusUrl = 'https://v2.muxueai.pro/monitor/public';
+const String builtinAiConfigApiPath = '/api/v1';
+const String builtinAiAuthTokenStorageKey = 'ai_builtin_auth_token';
+const String builtinAiGroupIdStorageKey = 'ai_builtin_group_id';
+const String builtinAiGroupNameStorageKey = 'ai_builtin_group_name';
+const String builtinAiPlatformStorageKey = 'ai_builtin_platform';
+const double builtinAiLowBalanceThreshold = 1.0;
+
+/// 在面板上创建密钥时使用的名称前缀，便于区分本应用创建的密钥。
+const String builtinAiConfigKeyNamePrefix = 'JsxposedX';
