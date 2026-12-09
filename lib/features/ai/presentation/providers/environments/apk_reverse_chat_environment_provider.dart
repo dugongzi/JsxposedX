@@ -30,7 +30,10 @@ class ApkReverseChatEnvironmentArgs {
   int get hashCode => Object.hash(packageName, isZh);
 }
 
-@riverpod
+// 适配器必须跨「进入/退出逆向页」存活。autoDispose 会在离开页面时销毁适配器，
+// 进而关闭底层 native APK 会话，导致每次重进都要重新开会话、解析清单与资产。
+// 因此改为 keepAlive：同一 (packageName, 语言) 在一个进程内只初始化一次。
+@Riverpod(keepAlive: true)
 ApkReverseChatEnvironmentAdapter apkReverseChatEnvironment(
   Ref ref,
   ApkReverseChatEnvironmentArgs args,

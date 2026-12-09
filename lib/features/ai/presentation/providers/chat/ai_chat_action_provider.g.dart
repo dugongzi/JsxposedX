@@ -101,7 +101,7 @@ final class AiChatActionProvider
   }) : super(
          retry: null,
          name: r'aiChatActionProvider',
-         isAutoDispose: true,
+         isAutoDispose: false,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -139,7 +139,7 @@ final class AiChatActionProvider
   }
 }
 
-String _$aiChatActionHash() => r'81a9cf4cc652358f12a6e8019938adeedcc3c405';
+String _$aiChatActionHash() => r'f62782d2883da4046e05751410ebeaf196808661';
 
 final class AiChatActionFamily extends $Family
     with
@@ -156,7 +156,7 @@ final class AiChatActionFamily extends $Family
         name: r'aiChatActionProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: true,
+        isAutoDispose: false,
       );
 
   AiChatActionProvider call({required String packageName}) =>

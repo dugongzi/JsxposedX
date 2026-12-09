@@ -26,7 +26,7 @@ final class ApkReverseChatEnvironmentProvider
   }) : super(
          retry: null,
          name: r'apkReverseChatEnvironmentProvider',
-         isAutoDispose: true,
+         isAutoDispose: false,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -76,7 +76,7 @@ final class ApkReverseChatEnvironmentProvider
 }
 
 String _$apkReverseChatEnvironmentHash() =>
-    r'08a445f12d7c240dd203d9668b7fac55301d26a9';
+    r'a6c1a080edd9387e04b2b451c3f860b39ec78a50';
 
 final class ApkReverseChatEnvironmentFamily extends $Family
     with
@@ -90,7 +90,7 @@ final class ApkReverseChatEnvironmentFamily extends $Family
         name: r'apkReverseChatEnvironmentProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: true,
+        isAutoDispose: false,
       );
 
   ApkReverseChatEnvironmentProvider call(ApkReverseChatEnvironmentArgs args) =>

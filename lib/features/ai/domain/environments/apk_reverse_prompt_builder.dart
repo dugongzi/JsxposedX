@@ -87,9 +87,7 @@ class ApkReversePromptBuilder {
   /// 按语言导出对应版本的 API 手册到设备本地（英文界面导英文手册，
   /// 避免模型在英文会话中检索中文手册）。
   static Future<AiManualBundle> exportManualBundle({bool isZh = true}) async {
-    final directory = await getApplicationSupportDirectory();
-    final manualDirectory = Directory('${directory.path}/ai_manuals');
-    await manualDirectory.create(recursive: true);
+    final manualDirectory = await _resolveManualDirectory();
 
     final xposedAsset = isZh
         ? 'assets/raws/JsxposedX_API.md'
@@ -107,8 +105,56 @@ class ApkReversePromptBuilder {
     );
   }
 
+  /// 手册目录优先落在外置私有目录
+  /// （`/storage/emulated/0/Android/data/<pkg>/files/ai_manuals`）。
+  ///
+  /// 内置目录 `/data/user/0/<pkg>/files` 是 0700 且归应用 uid，非 su 的
+  /// shell_exec 子进程读不到（Permission denied），模型只能拿到裸 exit 0；
+  /// 外置私有目录同属应用自身，无需 root 即可 grep/sed。外置不可用时
+  /// 回落到内置目录（此时只能靠 read_file 走 root 读取）。
+  static Future<Directory> _resolveManualDirectory() async {
+    try {
+      final external = await getExternalStorageDirectory();
+      if (external != null) {
+        final candidate = Directory('${external.path}/ai_manuals');
+        await candidate.create(recursive: true);
+        return candidate;
+      }
+    } catch (_) {
+      // 外置存储未挂载（或桌面端不支持），走回落分支。
+    }
+    final support = await getApplicationSupportDirectory();
+    final fallback = Directory('${support.path}/ai_manuals');
+    await fallback.create(recursive: true);
+    return fallback;
+  }
+
+  /// 进程内已确认「目标文件内容与资源一致」的组合键（资源路径|目标路径）。
+  ///
+  /// 手册动辄数百 KB，每次初始化都全量重写既慢又浪费闪存，因此首次比对
+  /// 通过后就跳过后续写盘。键里带上资源路径，避免中英文手册写到同一个
+  /// 目标文件名时互相误判（两个语言版本的落盘文件名相同）。
+  static final Set<String> _syncedTargets = <String>{};
+
   static Future<void> _copyAsset(String assetPath, String targetPath) async {
+    final syncKey = '$assetPath|$targetPath';
+    if (_syncedTargets.contains(syncKey)) {
+      return;
+    }
     final content = await rootBundle.loadString(assetPath);
-    await File(targetPath).writeAsString(content, flush: true);
+    final target = File(targetPath);
+    if (await target.exists()) {
+      try {
+        // 内容一致就不写：绝大多数重进页面命中这条分支。
+        if (await target.readAsString() == content) {
+          _syncedTargets.add(syncKey);
+          return;
+        }
+      } on FileSystemException {
+        // 读不出来就当作不一致，走下面的重写兜底。
+      }
+    }
+    await target.writeAsString(content, flush: true);
+    _syncedTargets.add(syncKey);
   }
 }

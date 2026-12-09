@@ -27,7 +27,6 @@ import 'package:JsxposedX/features/apk_analysis/presentation/pages/apk_analysis_
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class AiReversePage extends HookConsumerWidget {
@@ -91,9 +90,12 @@ class AiReversePage extends HookConsumerWidget {
       return null;
     }, []);
 
+    // 只在「没有可复用的环境」时才真正初始化。环境与聊天运行时都是
+    // keepAlive，正常重进页面直接复用，不会重复开会话 / 重建工具环境。
     Future<void> initializeReverseSession() async {
       sessionId.value = '';
-      SmartDialog.showLoading();
+      // 不再弹全屏 loading：初始化反馈交给页面顶部的横幅与输入框 hint 三态，
+      // 避免每次进入都卡一层遮罩。
       await initializeAiChatEnvironment(
         notifier: chatNotifier,
         environment: environment,
@@ -102,7 +104,6 @@ class AiReversePage extends HookConsumerWidget {
           sessionId.value = environment.sessionId ?? '';
         },
       );
-      SmartDialog.dismiss();
     }
 
     final followScheduled = useRef(false);
@@ -133,8 +134,20 @@ class AiReversePage extends HookConsumerWidget {
     }, [chatNotifier, scrollController]);
 
     useEffect(() {
+      final nativeSessionId = environment.sessionId;
+      final canReuse =
+          chatState.sessionInitState == AiSessionInitState.ready &&
+          nativeSessionId != null &&
+          nativeSessionId.isNotEmpty;
+      if (canReuse) {
+        // 复用已有环境：只把 native 会话句柄同步给 APK 分析页即可。
+        sessionId.value = nativeSessionId;
+        return null;
+      }
       Future.microtask(initializeReverseSession);
-      return () => unawaited(environment.dispose());
+      // 环境由 keepAlive provider 持有，页面卸载时不销毁适配器，
+      // 否则会把底层 APK 会话一并关掉，下次进入又得重新初始化。
+      return null;
     }, [environment]);
 
     // 搜索定位的高亮短暂显示后自动清除。

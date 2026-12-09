@@ -53,9 +53,9 @@ class ApkReverseChatEnvironmentAdapter implements AiChatEnvironmentAdapter {
 
   @override
   Future<AiChatEnvironmentSnapshot> initialize() async {
-    if (_isDisposed) {
-      throw StateError('APK reverse chat environment already disposed');
-    }
+    // 适配器现在是 keepAlive 复用的，但仍允许「销毁后再初始化」（例如重试、
+    // 或旧逻辑在卸载时调用过一次 dispose），因此这里复位而不是直接抛异常。
+    _isDisposed = false;
 
     final previousSessionId = _sessionId;
     if (previousSessionId != null && previousSessionId.isNotEmpty) {

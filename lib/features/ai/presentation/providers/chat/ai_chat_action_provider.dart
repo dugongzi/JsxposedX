@@ -61,7 +61,10 @@ AiConnectionTestService aiConnectionTestService(Ref ref) {
   return AiConnectionTestService(ref.watch(aiDioProvider));
 }
 
-@riverpod
+// 聊天运行时常驻：离开逆向页后状态、执行体与后台流式任务都继续存活
+// （与 Aisupass 的 keepAlive 同源）。否则页面卸载即销毁，重进时要重新
+// 加载会话、重建工具环境，表现为「每次进入都要初始化一遍」。
+@Riverpod(keepAlive: true)
 class AiChatAction extends _$AiChatAction {
   static const _viewMapper = AiChatViewMessageMapper();
   final StreamController<String> _streamingContentController =
