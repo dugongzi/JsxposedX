@@ -105,23 +105,23 @@ class DriftAiConversationRepository implements AiConversationRepository {
     AiMessageCursor? before,
     int limit = 50,
   }) async {
+    // 排序与游标都用 createdAtMicros：createdAt 列只存到秒，同秒的消息会并列，
+    // 排序退化到随机 UUID，按它翻页必然漏条/乱序。
+    final beforeMicros = before?.createdAt.toUtc().microsecondsSinceEpoch;
     final query = _database.select(_database.aiMessageRecords)
       ..where((table) {
         final conversation = table.conversationId.equals(conversationId);
-        return before == null
-            ? conversation
-            : conversation &
-                  (table.createdAt.isSmallerThanValue(
-                        before.createdAt.toUtc(),
-                      ) |
-                      (table.createdAt.equals(before.createdAt.toUtc()) &
-                          table.id.isSmallerThanValue(before.id)));
+        if (before == null || beforeMicros == null) return conversation;
+        return conversation &
+            (table.createdAtMicros.isSmallerThanValue(beforeMicros) |
+                (table.createdAtMicros.equals(beforeMicros) &
+                    table.id.isSmallerThanValue(before.id)));
       })
       ..orderBy([
-        (row) => OrderingTerm.desc(row.createdAt),
+        (row) => OrderingTerm.desc(row.createdAtMicros),
         (row) => OrderingTerm.desc(row.id),
       ])
-      ..limit(limit.clamp(1, 200));
+      ..limit(limit.clamp(1, 100000));
     final rows = await query.get();
     return rows.reversed
         .map((row) => _messageFromJson(row.payloadJson))
@@ -152,19 +152,19 @@ class DriftAiConversationRepository implements AiConversationRepository {
     await _database.batch((batch) {
       batch.insertAllOnConflictUpdate(
         _database.aiMessageRecords,
-        messages
-            .map(
-              (message) => AiMessageRecordsCompanion.insert(
-                id: message.id,
-                conversationId: message.conversationId,
-                createdAt: message.createdAt.toUtc(),
-                status: message.status.name,
-                payloadJson: jsonEncode(
-                  AiMessageRecordDto.fromEntity(message).toJson(),
-                ),
-              ),
-            )
-            .toList(growable: false),
+        messages.map((message) {
+          final createdUtc = message.createdAt.toUtc();
+          return AiMessageRecordsCompanion.insert(
+            id: message.id,
+            conversationId: message.conversationId,
+            createdAt: createdUtc,
+            createdAtMicros: Value(createdUtc.microsecondsSinceEpoch),
+            status: message.status.name,
+            payloadJson: jsonEncode(
+              AiMessageRecordDto.fromEntity(message).toJson(),
+            ),
+          );
+        }).toList(growable: false),
       );
     });
   }
@@ -177,7 +177,9 @@ class DriftAiConversationRepository implements AiConversationRepository {
     await (_database.delete(_database.aiMessageRecords)..where(
           (table) =>
               table.conversationId.equals(conversationId) &
-              table.createdAt.isBiggerThanValue(createdAt.toUtc()),
+              table.createdAtMicros.isBiggerThanValue(
+                createdAt.toUtc().microsecondsSinceEpoch,
+              ),
         ))
         .go();
   }
