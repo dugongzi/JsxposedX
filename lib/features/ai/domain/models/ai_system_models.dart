@@ -228,14 +228,14 @@ int resolveFallbackContextTokens(int configured) {
 /// 每轮用户消息可用的工具调用轮数预算。
 ///
 /// 逆向场景单轮任务常需要 10 次以上工具调用（检索类名 → 反编译 → 生成
-/// Hook → 校验脚本），历史默认值 8 偏小，会在任务中途触发上限终止。
-/// 默认使用允许的最大值 50 轮，避免复杂任务中途触发上限终止。
-const int kDefaultMaxToolRounds = 50;
+/// Hook → 校验脚本），历史默认值 8 / 50 偏小，会在任务中途触发上限终止。
+/// 默认使用允许的最大值 500 轮，避免复杂任务中途触发上限终止。
+const int kDefaultMaxToolRounds = 500;
 
 /// 合法区间下界：至少允许一轮工具调用，否则所有工具调用都会立即被判为
 /// 超限，等于静默禁用工具调用。
 const int kMinMaxToolRounds = 1;
-const int kMaxMaxToolRounds = 50;
+const int kMaxMaxToolRounds = 500;
 
 /// 解析工具调用轮数配置：非正值回落到 [kDefaultMaxToolRounds]，
 /// 其余取值收敛到 [kMinMaxToolRounds]~[kMaxMaxToolRounds]。
