@@ -813,13 +813,28 @@ class AiChatSessionController {
     AiMessage assistantMessage,
     int maxResultBytes,
   ) async {
+    final toolCalls = assistantMessage.parts
+        .whereType<AiToolCallPart>()
+        .map((part) => part.toolCall)
+        .toList(growable: false);
+    if (toolCalls.isEmpty) {
+      return const [];
+    }
+
+    // 同一轮里的多个工具调用彼此独立，并行执行以缩短总耗时；
+    // 结果仍按调用顺序逐条落库，parentId 链与 createdAt 单调递增不变。
+    final rawResults = await Future.wait(
+      toolCalls.map(_runToolCall),
+    );
+
     final results = <AiMessage>[];
     var previousTime =
         assistantMessage.completedAt ?? assistantMessage.createdAt;
     String? parentId = assistantMessage.id;
-    for (final part in assistantMessage.parts.whereType<AiToolCallPart>()) {
-      final message = await _executeToolCall(
-        part.toolCall,
+    for (var index = 0; index < toolCalls.length; index++) {
+      final message = await _persistToolResult(
+        toolCall: toolCalls[index],
+        rawResult: rawResults[index],
         maxResultBytes: maxResultBytes,
         parentId: parentId,
         previousTime: previousTime,
@@ -831,20 +846,15 @@ class AiChatSessionController {
     return results;
   }
 
-  Future<AiMessage> _executeToolCall(
-    AiToolCall toolCall, {
-    required int maxResultBytes,
-    required String? parentId,
-    required DateTime previousTime,
-  }) async {
+  /// 只执行工具、不落库，便于同一轮的多个调用并行跑。
+  Future<AiToolResult> _runToolCall(AiToolCall toolCall) async {
     final executor = environment!.toolExecutor!;
-    AiToolResult rawResult;
     final rawArguments = toolCall.arguments['_rawArguments'];
     if (rawArguments is String) {
       // 兜底重试：参数拼接并修复后仍不是合法 JSON 时不执行工具，
       // 把格式错误连同原始参数文本明确回传给模型，模型在下一轮
       // 自我修正后重新调用（受 maxToolRounds 约束，不会无限循环）。
-      rawResult = AiToolResult(
+      return AiToolResult(
         toolCallId: toolCall.id,
         name: toolCall.name,
         success: false,
@@ -854,24 +864,35 @@ class AiChatSessionController {
             'again with a complete JSON object, e.g. '
             '{"keyword": "value"}.',
       );
-    } else {
-      try {
-        rawResult = await executor.execute(
-          toolCall,
-          onProgress: (progress) {
-            _sendToolProgress(toolCall.id, progress);
-          },
-        );
-      } catch (error) {
-        rawResult = AiToolResult(
-          toolCallId: toolCall.id,
-          name: toolCall.name,
-          success: false,
-          content: 'Tool execution failed: $error',
-        );
-      }
     }
-    final content = _truncateUtf8Like(rawResult.content, maxResultBytes);
+    try {
+      return await executor.execute(
+        toolCall,
+        onProgress: (progress) {
+          _sendToolProgress(toolCall.id, progress);
+        },
+      );
+    } catch (error) {
+      return AiToolResult(
+        toolCallId: toolCall.id,
+        name: toolCall.name,
+        success: false,
+        content: 'Tool execution failed: $error',
+      );
+    }
+  }
+
+  Future<AiMessage> _persistToolResult({
+    required AiToolCall toolCall,
+    required AiToolResult rawResult,
+    required int maxResultBytes,
+    required String? parentId,
+    required DateTime previousTime,
+  }) async {
+    final content = _truncateUtf8Like(
+      rawResult.content,
+      resolveMaxToolResultBytes(maxResultBytes),
+    );
     final now = _now().toUtc();
     final createdAt = now.isAfter(previousTime)
         ? now
@@ -899,9 +920,41 @@ class AiChatSessionController {
     return message;
   }
 
+  Future<AiMessage> _executeToolCall(
+    AiToolCall toolCall, {
+    required int maxResultBytes,
+    required String? parentId,
+    required DateTime previousTime,
+  }) async {
+    return _persistToolResult(
+      toolCall: toolCall,
+      rawResult: await _runToolCall(toolCall),
+      maxResultBytes: maxResultBytes,
+      parentId: parentId,
+      previousTime: previousTime,
+    );
+  }
+
+  static const String _truncationMarker = '\n\n[tool result truncated]';
+
+  /// 按 UTF-8 字节数截断。
+  ///
+  /// 旧实现把字符数当字节数：中文等多字节字符会让实际体积达到预算的 3 倍，
+  /// 且 substring 可能把代理对切成半个字符。这里按真实字节裁剪，并保证不
+  /// 切断多字节字符。
   static String _truncateUtf8Like(String content, int maxBytes) {
-    if (maxBytes <= 0 || content.length <= maxBytes) return content;
-    return '${content.substring(0, maxBytes)}\n\n[tool result truncated]';
+    if (maxBytes <= 0) return content;
+    final bytes = utf8.encode(content);
+    if (bytes.length <= maxBytes) return content;
+    final budget = maxBytes - _truncationMarker.length;
+    if (budget <= 0) return _truncationMarker.trim();
+    var end = budget;
+    // 回退到字符起始字节，避免把多字节字符截成乱码。
+    while (end > 0 && (bytes[end] & 0xC0) == 0x80) {
+      end--;
+    }
+    final head = utf8.decode(bytes.sublist(0, end), allowMalformed: true);
+    return '$head$_truncationMarker';
   }
 
   void _sendToolProgress(String toolCallId, String progress) {

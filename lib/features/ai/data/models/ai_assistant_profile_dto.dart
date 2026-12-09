@@ -90,7 +90,7 @@ abstract class AiToolPolicyDto with _$AiToolPolicyDto {
   const factory AiToolPolicyDto({
     @Default('riskyOnly') String approvalMode,
     @Default(kDefaultMaxToolRounds) int maxRounds,
-    @Default(1024 * 1024) int maxResultBytes,
+    @Default(kDefaultMaxToolResultBytes) int maxResultBytes,
   }) = _AiToolPolicyDto;
 
   factory AiToolPolicyDto.fromJson(Map<String, Object?> json) =>
@@ -110,7 +110,8 @@ abstract class AiToolPolicyDto with _$AiToolPolicyDto {
     ),
     // 读取时统一解析轮数，确保用户自定义值和合法边界保持有效。
     maxRounds: resolveMaxToolRounds(maxRounds),
-    maxResultBytes: maxResultBytes,
+    // 同理收敛旧配置里残留的 1MB 上限。
+    maxResultBytes: resolveMaxToolResultBytes(maxResultBytes),
   );
 }
 

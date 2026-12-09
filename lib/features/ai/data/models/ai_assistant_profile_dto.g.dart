@@ -59,7 +59,9 @@ _AiToolPolicyDto _$AiToolPolicyDtoFromJson(Map<String, dynamic> json) =>
     _AiToolPolicyDto(
       approvalMode: json['approvalMode'] as String? ?? 'riskyOnly',
       maxRounds: (json['maxRounds'] as num?)?.toInt() ?? kDefaultMaxToolRounds,
-      maxResultBytes: (json['maxResultBytes'] as num?)?.toInt() ?? 1024 * 1024,
+      maxResultBytes:
+          (json['maxResultBytes'] as num?)?.toInt() ??
+          kDefaultMaxToolResultBytes,
     );
 
 Map<String, dynamic> _$AiToolPolicyDtoToJson(_AiToolPolicyDto instance) =>

@@ -247,12 +247,35 @@ int resolveMaxToolRounds(int configured) {
   return configured.clamp(kMinMaxToolRounds, kMaxMaxToolRounds);
 }
 
+/// 单条工具结果回传模型前的字节上限。
+///
+/// 历史默认 1MB 等同于「永不截断」：一次 decompile_class 就能塞进几十 KB
+/// 无关代码，多轮后把上下文预算挤满，模型反而抓不住重点。16KB 足以容纳
+/// 一份反编译后的类源码，超出部分会截断并显式标注。
+const int kDefaultMaxToolResultBytes = 16 * 1024;
+
+/// 合法区间下界：再小会把正常结果切碎。
+const int kMinMaxToolResultBytes = 1024;
+
+/// 合法区间上界：留出余量，但仍远小于历史 1MB。
+const int kMaxMaxToolResultBytes = 64 * 1024;
+
+/// 解析单条工具结果字节上限：非正值回落到 [kDefaultMaxToolResultBytes]，
+/// 其余取值收敛到 [kMinMaxToolResultBytes]~[kMaxMaxToolResultBytes]。
+/// 这样磁盘上残留的历史 1MB 配置也会被收敛到新上限。
+int resolveMaxToolResultBytes(int configured) {
+  if (configured <= 0) {
+    return kDefaultMaxToolResultBytes;
+  }
+  return configured.clamp(kMinMaxToolResultBytes, kMaxMaxToolResultBytes);
+}
+
 @freezed
 abstract class AiToolPolicy with _$AiToolPolicy {
   const factory AiToolPolicy({
     @Default(AiToolApprovalMode.riskyOnly) AiToolApprovalMode approvalMode,
     @Default(kDefaultMaxToolRounds) int maxRounds,
-    @Default(1024 * 1024) int maxResultBytes,
+    @Default(kDefaultMaxToolResultBytes) int maxResultBytes,
   }) = _AiToolPolicy;
 }
 

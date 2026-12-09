@@ -989,7 +989,8 @@ void main() {
     expect(resolveMaxToolRounds(12), 12);
     expect(resolveMaxToolRounds(1), kMinMaxToolRounds);
     expect(resolveMaxToolRounds(kMaxMaxToolRounds), kMaxMaxToolRounds);
-    expect(resolveMaxToolRounds(51), kMaxMaxToolRounds);
+    expect(resolveMaxToolRounds(51), 51);
+    expect(resolveMaxToolRounds(501), kMaxMaxToolRounds);
     expect(resolveMaxToolRounds(999), kMaxMaxToolRounds);
 
     // 用户保存的自定义值经过 DTO 往返后仍保持不变。
