@@ -882,6 +882,7 @@ class _AiOverlayViewport extends HookConsumerWidget {
                                                               onToolApprove,
                                                           onToolReject:
                                                               onToolReject,
+                                                          skills: message.skills,
                                                           imageSources:
                                                               imageSources,
                                                           pendingQuestion:

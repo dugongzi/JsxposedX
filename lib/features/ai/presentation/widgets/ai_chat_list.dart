@@ -598,6 +598,7 @@ class AiChatList extends HookConsumerWidget {
                                   rawDetails: message.rawDetails,
                                   toolInvocations: message.toolInvocations,
                                   imageSources: message.imageSources,
+                                  skills: message.skills,
                                   onToolApprove: hasApprovalActions
                                       ? () => chatNotifier.approvePendingTools()
                                       : null,

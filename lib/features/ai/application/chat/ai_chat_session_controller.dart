@@ -180,7 +180,10 @@ class AiChatSessionController {
     }
   }
 
-  Future<void> sendText(String text) async {
+  Future<void> sendText(
+    String text, {
+    List<String> skills = const <String>[],
+  }) async {
     await initialize();
     final content = text.trim();
     if (content.isEmpty) return;
@@ -191,6 +194,7 @@ class AiChatSessionController {
       conversationId: conversationId,
       role: AiMessageRole.user,
       parts: [AiContentPart.text(content)],
+      skills: List<String>.unmodifiable(skills),
       parentId: _state.messages.lastOrNull?.id,
       createdAt: createdAt,
     );

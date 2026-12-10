@@ -38,6 +38,9 @@ class BubbleState {
   /// 与正文一起图文混排展示。
   final List<String> imageSources;
 
+  /// 用户手动指定的技能名（仅用户消息），结构化字段，直接渲染为技能卡片。
+  final List<String> skills;
+
   const BubbleState({
     required this.content,
     required this.role,
@@ -59,6 +62,7 @@ class BubbleState {
     this.onAnswer,
     this.errorHint,
     this.imageSources = const <String>[],
+    this.skills = const <String>[],
   });
 
   bool get isUser => role == 'user';

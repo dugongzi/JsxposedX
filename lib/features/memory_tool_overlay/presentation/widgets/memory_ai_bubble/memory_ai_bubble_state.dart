@@ -21,6 +21,7 @@ class MemoryAiBubbleState extends BubbleState {
     super.onToolReject,
     super.errorHint,
     super.imageSources,
+    super.skills,
     super.pendingQuestion,
     super.onAnswer,
   });

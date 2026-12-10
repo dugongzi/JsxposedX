@@ -222,6 +222,9 @@ class AiChatViewMessageMapper {
           rawDetails: _historyDetails(message),
           transportTrace: message.transportTrace,
           imageSources: imageSources,
+          skills: message.role == AiMessageRole.user
+              ? message.skills
+              : const <String>[],
           usage: message.usage,
           duration: message.completedAt?.difference(message.createdAt),
           createdAt: message.createdAt,

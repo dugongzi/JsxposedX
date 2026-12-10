@@ -20,6 +20,7 @@ class AiChatViewMessage {
     this.toolInvocations = const <AiToolInvocationView>[],
     this.errorHint,
     this.imageSources = const <String>[],
+    this.skills = const <String>[],
     this.usage,
     this.duration,
     this.createdAt,
@@ -43,6 +44,9 @@ class AiChatViewMessage {
   /// AI 回复中携带的图片源（http(s) 链接、data URI 或本地绝对路径）。
   /// 对应领域层的 [AiContentPart.image]，用于图文混排展示。
   final List<String> imageSources;
+
+  /// 用户手动指定的技能名（仅用户消息），气泡据此渲染技能卡片。
+  final List<String> skills;
 
   /// 该轮回答的 token 用量，用于消息底部的信息行展示。
   final AiUsage? usage;

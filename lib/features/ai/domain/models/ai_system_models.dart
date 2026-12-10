@@ -102,6 +102,10 @@ abstract class AiMessage with _$AiMessage {
     required String conversationId,
     required AiMessageRole role,
     required List<AiContentPart> parts,
+
+    /// 用户在输入框手动指定的技能名（仅用户消息使用）。以结构化字段存储与展示，
+    /// 不拼进正文；发给模型时由 `AiSkillDirective` 在请求组装阶段翻译为加载指令。
+    @Default(<String>[]) List<String> skills,
     @Default(AiMessageStatus.completed) AiMessageStatus status,
     AiUsage? usage,
     AiFailure? failure,

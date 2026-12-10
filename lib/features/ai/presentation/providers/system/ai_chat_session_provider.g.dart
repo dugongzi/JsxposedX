@@ -50,7 +50,7 @@ final class AiChatSessionV2Provider
   }
 }
 
-String _$aiChatSessionV2Hash() => r'86e086aaae6e629656c272ae3ff8c2c7d6027906';
+String _$aiChatSessionV2Hash() => r'3de238646f463bcc1d1a00022c1750222a232385';
 
 final class AiChatSessionV2Family extends $Family
     with

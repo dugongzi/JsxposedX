@@ -67,6 +67,11 @@ _AiMessageRecordDto _$AiMessageRecordDtoFromJson(Map<String, dynamic> json) =>
       parts: (json['parts'] as List<dynamic>)
           .map((e) => AiContentPartDto.fromJson(e as Map<String, dynamic>))
           .toList(),
+      skills:
+          (json['skills'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const <String>[],
       status: json['status'] as String? ?? 'completed',
       parentId: json['parentId'] as String?,
       usage: json['usage'] == null
@@ -85,6 +90,7 @@ Map<String, dynamic> _$AiMessageRecordDtoToJson(_AiMessageRecordDto instance) =>
       'conversationId': instance.conversationId,
       'role': instance.role,
       'parts': instance.parts.map((e) => e.toJson()).toList(),
+      'skills': instance.skills,
       'status': instance.status,
       'parentId': instance.parentId,
       'usage': instance.usage?.toJson(),

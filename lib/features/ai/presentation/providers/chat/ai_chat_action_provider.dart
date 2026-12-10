@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show debugPrint;
+
 import 'package:JsxposedX/core/enums/ai_api_type.dart';
 import 'package:JsxposedX/core/models/ai_config.dart';
 import 'package:JsxposedX/core/providers/locale_provider.dart';
@@ -934,7 +936,10 @@ class AiChatAction extends _$AiChatAction {
     await _attachSession();
   }
 
-  Future<void> send(String text) async {
+  Future<void> send(
+    String text, {
+    List<String> skills = const <String>[],
+  }) async {
     if (text.trim().isEmpty) return;
     // 问答模式挂起期间，输入框内容即用户对该问题的自由作答，
     // 直接回灌给挂起的本轮，而不是开启新的一轮请求。
@@ -943,11 +948,32 @@ class AiChatAction extends _$AiChatAction {
       return;
     }
     // 只拦截「当前会话」正在执行的请求；其它会话的后台 job 不影响本会话发送。
-    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) return;
+    debugPrint(
+      '[AiSend] session=${state.currentSessionId} '
+      'job=${_currentJob?.status} ready=$_sessionReady '
+      'init=${state.sessionInitState} streaming=${state.isStreaming}',
+    );
+    if (_isBusyStatus(_currentJob?.status ?? AiSessionJobStatus.idle)) {
+      debugPrint('[AiSend] 被拦截：当前会话 job 仍处于 ${_currentJob?.status}');
+      return;
+    }
     if (state.currentSessionId == null) {
-      await createSession(
-        '新对话 ${DateTime.now().hour}:${DateTime.now().minute}',
-      );
+      // 建会话会首次打开数据库（可能触发迁移），失败必须提示，不能静默吞掉本轮发送。
+      try {
+        await createSession(
+          '新对话 ${DateTime.now().hour}:${DateTime.now().minute}',
+        );
+      } catch (error, stack) {
+        debugPrint('[AiSend] createSession 异常：$error\n$stack');
+        if (!_disposed) {
+          state = state.copyWith(
+            error: '创建会话失败：$error',
+            isStreaming: false,
+            lastResponseIssue: AiResponseIssue.toolInitError,
+          );
+        }
+        return;
+      }
     }
     if (state.sessionInitState == AiSessionInitState.initializing) {
       state = state.copyWith(
@@ -964,7 +990,11 @@ class AiChatAction extends _$AiChatAction {
       return;
     }
     final controller = _readyController();
-    if (controller == null) return;
+    if (controller == null) {
+      debugPrint('[AiSend] 被拦截：controller 未就绪');
+      return;
+    }
+    debugPrint('[AiSend] 开始 sendText');
     // 记录本轮是否带图片：若发送失败，需要提示用户为该模型配置图片能力，
     // 而不是让整轮对话无声作废。
     _lastSendHadImage = AiMultimodalMessageCodec.hasImageAttachments(text);
@@ -973,11 +1003,12 @@ class AiChatAction extends _$AiChatAction {
     final visionBlocked = _lastSendHadImage && !_currentModelAllowsVision();
     state = state.copyWith(visionConfigPromptPending: false);
     try {
-      await controller.sendText(text);
+      await controller.sendText(text, skills: skills);
       if (!_disposed && visionBlocked) {
         state = state.copyWith(visionConfigPromptPending: true);
       }
-    } catch (error) {
+    } catch (error, stack) {
+      debugPrint('[AiSend] sendText 异常：$error\n$stack');
       if (!_disposed) {
         state = state.copyWith(
           error: '消息发送失败：$error',

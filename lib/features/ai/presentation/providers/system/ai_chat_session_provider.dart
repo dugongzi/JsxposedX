@@ -50,7 +50,10 @@ class AiChatSessionV2 extends _$AiChatSessionV2 {
     return controller.state;
   }
 
-  Future<void> sendText(String text) => _requireController().sendText(text);
+  Future<void> sendText(
+    String text, {
+    List<String> skills = const <String>[],
+  }) => _requireController().sendText(text, skills: skills);
 
   void cancel() => _requireController().cancel();
 

@@ -1376,7 +1376,9 @@ as Map<String, Object?>,
 /// @nodoc
 mixin _$AiMessage {
 
- String get id; String get conversationId; AiMessageRole get role; List<AiContentPart> get parts; AiMessageStatus get status; AiUsage? get usage; AiFailure? get failure; AiTransportTrace? get transportTrace; String? get parentId; DateTime get createdAt; DateTime? get completedAt;
+ String get id; String get conversationId; AiMessageRole get role; List<AiContentPart> get parts;/// 用户在输入框手动指定的技能名（仅用户消息使用）。以结构化字段存储与展示，
+/// 不拼进正文；发给模型时由 `AiSkillDirective` 在请求组装阶段翻译为加载指令。
+ List<String> get skills; AiMessageStatus get status; AiUsage? get usage; AiFailure? get failure; AiTransportTrace? get transportTrace; String? get parentId; DateTime get createdAt; DateTime? get completedAt;
 /// Create a copy of AiMessage
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1388,20 +1390,20 @@ $AiMessageCopyWith<AiMessage> get copyWith => _$AiMessageCopyWithImpl<AiMessage>
 @override
 bool operator ==(Object other) {
   final _this = this as AiMessage;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.parts, _this.parts)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.usage, _this.usage) || other.usage == _this.usage)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.transportTrace, _this.transportTrace) || other.transportTrace == _this.transportTrace)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AiMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.conversationId, _this.conversationId) || other.conversationId == _this.conversationId)&&(identical(other.role, _this.role) || other.role == _this.role)&&const DeepCollectionEquality().equals(other.parts, _this.parts)&&const DeepCollectionEquality().equals(other.skills, _this.skills)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.usage, _this.usage) || other.usage == _this.usage)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.transportTrace, _this.transportTrace) || other.transportTrace == _this.transportTrace)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.completedAt, _this.completedAt) || other.completedAt == _this.completedAt));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AiMessage;
-  return Object.hash(runtimeType,_this.id,_this.conversationId,_this.role,const DeepCollectionEquality().hash(_this.parts),_this.status,_this.usage,_this.failure,_this.transportTrace,_this.parentId,_this.createdAt,_this.completedAt);
+  return Object.hash(runtimeType,_this.id,_this.conversationId,_this.role,const DeepCollectionEquality().hash(_this.parts),const DeepCollectionEquality().hash(_this.skills),_this.status,_this.usage,_this.failure,_this.transportTrace,_this.parentId,_this.createdAt,_this.completedAt);
 }
 
 @override
 String toString() {
   final _this = this as AiMessage;
-  return 'AiMessage(id: ${_this.id}, conversationId: ${_this.conversationId}, role: ${_this.role}, parts: ${_this.parts}, status: ${_this.status}, usage: ${_this.usage}, failure: ${_this.failure}, transportTrace: ${_this.transportTrace}, parentId: ${_this.parentId}, createdAt: ${_this.createdAt}, completedAt: ${_this.completedAt})';
+  return 'AiMessage(id: ${_this.id}, conversationId: ${_this.conversationId}, role: ${_this.role}, parts: ${_this.parts}, skills: ${_this.skills}, status: ${_this.status}, usage: ${_this.usage}, failure: ${_this.failure}, transportTrace: ${_this.transportTrace}, parentId: ${_this.parentId}, createdAt: ${_this.createdAt}, completedAt: ${_this.completedAt})';
 }
 
 
@@ -1412,7 +1414,7 @@ abstract mixin class $AiMessageCopyWith<$Res>  {
   factory $AiMessageCopyWith(AiMessage value, $Res Function(AiMessage) _then) = _$AiMessageCopyWithImpl;
 @useResult
 $Res call({
- String id, String conversationId, AiMessageRole role, List<AiContentPart> parts, AiMessageStatus status, AiUsage? usage, AiFailure? failure, AiTransportTrace? transportTrace, String? parentId, DateTime createdAt, DateTime? completedAt
+ String id, String conversationId, AiMessageRole role, List<AiContentPart> parts, List<String> skills, AiMessageStatus status, AiUsage? usage, AiFailure? failure, AiTransportTrace? transportTrace, String? parentId, DateTime createdAt, DateTime? completedAt
 });
 
 
@@ -1429,13 +1431,14 @@ class _$AiMessageCopyWithImpl<$Res>
 
 /// Create a copy of AiMessage
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? status = null,Object? usage = freezed,Object? failure = freezed,Object? transportTrace = freezed,Object? parentId = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? skills = null,Object? status = null,Object? usage = freezed,Object? failure = freezed,Object? transportTrace = freezed,Object? parentId = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
   return _then(AiMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as AiMessageRole,parts: null == parts ? _self.parts : parts // ignore: cast_nullable_to_non_nullable
-as List<AiContentPart>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as List<AiContentPart>,skills: null == skills ? _self.skills : skills // ignore: cast_nullable_to_non_nullable
+as List<String>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AiMessageStatus,usage: freezed == usage ? _self.usage : usage // ignore: cast_nullable_to_non_nullable
 as AiUsage?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AiFailure?,transportTrace: freezed == transportTrace ? _self.transportTrace : transportTrace // ignore: cast_nullable_to_non_nullable
@@ -1563,10 +1566,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  List<String> skills,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AiMessage() when $default != null:
-return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
+return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.skills,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
   return orElse();
 
 }
@@ -1584,10 +1587,10 @@ return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.statu
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  List<String> skills,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)  $default,) {final _that = this;
 switch (_that) {
 case _AiMessage():
-return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
+return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.skills,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1604,10 +1607,10 @@ return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.statu
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String conversationId,  AiMessageRole role,  List<AiContentPart> parts,  List<String> skills,  AiMessageStatus status,  AiUsage? usage,  AiFailure? failure,  AiTransportTrace? transportTrace,  String? parentId,  DateTime createdAt,  DateTime? completedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _AiMessage() when $default != null:
-return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
+return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.skills,_that.status,_that.usage,_that.failure,_that.transportTrace,_that.parentId,_that.createdAt,_that.completedAt);case _:
   return null;
 
 }
@@ -1619,7 +1622,7 @@ return $default(_that.id,_that.conversationId,_that.role,_that.parts,_that.statu
 
 
 class _AiMessage implements AiMessage {
-  const _AiMessage({required this.id, required this.conversationId, required this.role, required  List<AiContentPart> parts, this.status = AiMessageStatus.completed, this.usage, this.failure, this.transportTrace, this.parentId, required this.createdAt, this.completedAt}): _parts = parts;
+  const _AiMessage({required this.id, required this.conversationId, required this.role, required  List<AiContentPart> parts,  List<String> skills = const <String>[], this.status = AiMessageStatus.completed, this.usage, this.failure, this.transportTrace, this.parentId, required this.createdAt, this.completedAt}): _parts = parts,_skills = skills;
   
 
 @override final  String id;
@@ -1630,6 +1633,17 @@ class _AiMessage implements AiMessage {
   if (_parts is EqualUnmodifiableListView) return _parts;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_parts);
+}
+
+/// 用户在输入框手动指定的技能名（仅用户消息使用）。以结构化字段存储与展示，
+/// 不拼进正文；发给模型时由 `AiSkillDirective` 在请求组装阶段翻译为加载指令。
+ final  List<String> _skills;
+/// 用户在输入框手动指定的技能名（仅用户消息使用）。以结构化字段存储与展示，
+/// 不拼进正文；发给模型时由 `AiSkillDirective` 在请求组装阶段翻译为加载指令。
+@override@JsonKey() List<String> get skills {
+  if (_skills is EqualUnmodifiableListView) return _skills;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_skills);
 }
 
 @override@JsonKey() final  AiMessageStatus status;
@@ -1650,18 +1664,18 @@ _$AiMessageCopyWith<_AiMessage> get copyWith => __$AiMessageCopyWithImpl<_AiMess
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, _parts)&&(identical(other.status, status) || other.status == status)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AiMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.role, role) || other.role == role)&&const DeepCollectionEquality().equals(other.parts, _parts)&&const DeepCollectionEquality().equals(other.skills, _skills)&&(identical(other.status, status) || other.status == status)&&(identical(other.usage, usage) || other.usage == usage)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.transportTrace, transportTrace) || other.transportTrace == transportTrace)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.completedAt, completedAt) || other.completedAt == completedAt));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),status,usage,failure,transportTrace,parentId,createdAt,completedAt);
+    return Object.hash(runtimeType,id,conversationId,role,const DeepCollectionEquality().hash(_parts),const DeepCollectionEquality().hash(_skills),status,usage,failure,transportTrace,parentId,createdAt,completedAt);
 }
 
 @override
 String toString() {
-    return 'AiMessage(id: $id, conversationId: $conversationId, role: $role, parts: $parts, status: $status, usage: $usage, failure: $failure, transportTrace: $transportTrace, parentId: $parentId, createdAt: $createdAt, completedAt: $completedAt)';
+    return 'AiMessage(id: $id, conversationId: $conversationId, role: $role, parts: $parts, skills: $skills, status: $status, usage: $usage, failure: $failure, transportTrace: $transportTrace, parentId: $parentId, createdAt: $createdAt, completedAt: $completedAt)';
 }
 
 
@@ -1672,7 +1686,7 @@ abstract mixin class _$AiMessageCopyWith<$Res> implements $AiMessageCopyWith<$Re
   factory _$AiMessageCopyWith(_AiMessage value, $Res Function(_AiMessage) _then) = __$AiMessageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String conversationId, AiMessageRole role, List<AiContentPart> parts, AiMessageStatus status, AiUsage? usage, AiFailure? failure, AiTransportTrace? transportTrace, String? parentId, DateTime createdAt, DateTime? completedAt
+ String id, String conversationId, AiMessageRole role, List<AiContentPart> parts, List<String> skills, AiMessageStatus status, AiUsage? usage, AiFailure? failure, AiTransportTrace? transportTrace, String? parentId, DateTime createdAt, DateTime? completedAt
 });
 
 
@@ -1689,13 +1703,14 @@ class __$AiMessageCopyWithImpl<$Res>
 
 /// Create a copy of AiMessage
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? status = null,Object? usage = freezed,Object? failure = freezed,Object? transportTrace = freezed,Object? parentId = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? conversationId = null,Object? role = null,Object? parts = null,Object? skills = null,Object? status = null,Object? usage = freezed,Object? failure = freezed,Object? transportTrace = freezed,Object? parentId = freezed,Object? createdAt = null,Object? completedAt = freezed,}) {
   return _then(_AiMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as AiMessageRole,parts: null == parts ? _self._parts : parts // ignore: cast_nullable_to_non_nullable
-as List<AiContentPart>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as List<AiContentPart>,skills: null == skills ? _self._skills : skills // ignore: cast_nullable_to_non_nullable
+as List<String>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AiMessageStatus,usage: freezed == usage ? _self.usage : usage // ignore: cast_nullable_to_non_nullable
 as AiUsage?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AiFailure?,transportTrace: freezed == transportTrace ? _self.transportTrace : transportTrace // ignore: cast_nullable_to_non_nullable

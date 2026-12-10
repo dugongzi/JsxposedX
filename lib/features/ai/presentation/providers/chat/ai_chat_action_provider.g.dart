@@ -139,7 +139,7 @@ final class AiChatActionProvider
   }
 }
 
-String _$aiChatActionHash() => r'f62782d2883da4046e05751410ebeaf196808661';
+String _$aiChatActionHash() => r'ebaa5039e59535f12c425f11d5aab851e51a1313';
 
 final class AiChatActionFamily extends $Family
     with

@@ -148,6 +148,8 @@ abstract class AiMessageRecordDto with _$AiMessageRecordDto {
     required String conversationId,
     required String role,
     required List<AiContentPartDto> parts,
+    // 旧记录无该字段时反序列化为空列表，兼容历史数据。
+    @Default(<String>[]) List<String> skills,
     @Default('completed') String status,
     String? parentId,
     AiUsageDto? usage,
@@ -166,6 +168,7 @@ abstract class AiMessageRecordDto with _$AiMessageRecordDto {
     parts: entity.parts
         .map(AiContentPartDto.fromEntity)
         .toList(growable: false),
+    skills: entity.skills,
     status: entity.status.name,
     parentId: entity.parentId,
     usage: entity.usage == null ? null : AiUsageDto.fromEntity(entity.usage!),
@@ -181,6 +184,7 @@ abstract class AiMessageRecordDto with _$AiMessageRecordDto {
     conversationId: conversationId,
     role: _enumByName(AiMessageRole.values, role, AiMessageRole.user),
     parts: parts.map((part) => part.toEntity()).toList(growable: false),
+    skills: skills,
     status: _enumByName(
       AiMessageStatus.values,
       status,

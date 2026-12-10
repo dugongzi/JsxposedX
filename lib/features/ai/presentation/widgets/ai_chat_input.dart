@@ -13,6 +13,7 @@ import 'package:JsxposedX/features/ai/presentation/states/ai_chat_runtime_state.
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_chat_compact_scope.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_quick_actions.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/chat/chat_prompt_sheet.dart';
+import 'package:JsxposedX/features/skill/presentation/providers/skill_providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -22,6 +23,11 @@ final aiChatPendingAttachmentsProvider =
     StateProvider.family<List<PickedFileData>, String>(
       (ref, packageName) => const [],
     );
+
+/// 用户在输入框手动指定的技能（按会话包名隔离）
+final aiChatSelectedSkillsProvider = StateProvider.family<List<String>, String>(
+  (ref, packageName) => const [],
+);
 
 /// 自定义弹层宿主签名。悬浮窗是独立引擎，`AppBottomSheet` 无法正确呈现，
 /// 由悬浮窗侧注入基于 [OverlayPanelDialog] 的实现。
@@ -86,6 +92,10 @@ class AiChatInput extends HookConsumerWidget {
       aiChatRuntimeProvider(packageName: packageName),
     );
 
+    final selectedSkills = ref.watch(aiChatSelectedSkillsProvider(packageName));
+    final selectedSkillsNotifier = ref.read(
+      aiChatSelectedSkillsProvider(packageName).notifier,
+    );
     final textValue = useValueListenable(textController);
     final hasContent = textValue.text.trim().isNotEmpty;
     final hasAttachments = pendingAttachments.isNotEmpty;
@@ -144,7 +154,7 @@ class AiChatInput extends HookConsumerWidget {
         ? context.colorScheme.surface
         : context.theme.cardColor;
 
-    Future<void> handleSend() async {
+    Future<void> handleSendInner() async {
       final notifier = ref.read(
         aiChatRuntimeProvider(packageName: packageName).notifier,
       );
@@ -161,12 +171,15 @@ class AiChatInput extends HookConsumerWidget {
             text: outgoingText,
             attachments: pendingAttachments,
           );
+          // 技能以结构化字段随消息发送，不拼进正文。
+          final skills = List<String>.of(selectedSkills);
 
           textController.clear();
           pendingAttachmentsNotifier.state = const [];
+          selectedSkillsNotifier.state = const [];
           onSendCommitted?.call();
 
-          notifier.send(message); // Fire and forget
+          notifier.send(message, skills: skills); // Fire and forget
         } catch (error, stackTrace) {
           developer.log(
             'Failed to encode pending attachments before send.',
@@ -187,6 +200,20 @@ class AiChatInput extends HookConsumerWidget {
       }
       if (canRetryInitialization) {
         await onRetryInitialization?.call();
+      }
+    }
+
+    Future<void> handleSend() async {
+      debugPrint(
+        '[AiSend][input] tap streaming=$isStreaming canSend=$canSend '
+        'hasContent=$hasContent stateCanSend=${chatState.canSend} '
+        'init=${chatState.sessionInitState}',
+      );
+      try {
+        await handleSendInner();
+      } catch (error, stack) {
+        debugPrint('[AiSend][input] 异常：$error\n$stack');
+        rethrow;
       }
     }
 
@@ -214,6 +241,22 @@ class AiChatInput extends HookConsumerWidget {
         return;
       }
       await showChatPromptSheet(context, onPick: insertPrompt);
+    }
+
+    /// 打开技能选择器（多选）
+    Future<void> openSkillSheet() async {
+      final title = context.l10n.skills;
+      final child = _SkillPickerSheet(packageName: packageName);
+      final presenter = presentSheet;
+      if (presenter != null) {
+        await presenter(context: context, title: title, child: child);
+        return;
+      }
+      await AppBottomSheet.show<void>(
+        context: context,
+        title: title,
+        child: child,
+      );
     }
 
     Future<void> handleMenuAction(_AiInputMenuAction action) async {
@@ -366,6 +409,43 @@ class AiChatInput extends HookConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (selectedSkills.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      isEmbedded ? 0 : 14 * scopeScale,
+                      isEmbedded ? 4 * scopeScale : 10 * scopeScale,
+                      isEmbedded ? 0 : 14 * scopeScale,
+                      0,
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Wrap(
+                        spacing: 6 * scopeScale,
+                        runSpacing: 6 * scopeScale,
+                        children: [
+                          for (final skill in selectedSkills)
+                            InputChip(
+                              avatar: Icon(
+                                Icons.extension,
+                                size: 14 * scopeScale,
+                                color: context.colorScheme.primary,
+                              ),
+                              label: Text(
+                                skill,
+                                style: TextStyle(fontSize: 12 * scopeScale),
+                              ),
+                              visualDensity: VisualDensity.compact,
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
+                              onDeleted: () => selectedSkillsNotifier.state = [
+                                for (final s in selectedSkills)
+                                  if (s != skill) s,
+                              ],
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 if (pendingAttachments.isNotEmpty)
                   Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -392,9 +472,7 @@ class AiChatInput extends HookConsumerWidget {
                                   pendingAttachments,
                                 )..removeAt(index);
                                 pendingAttachmentsNotifier.state =
-                                    List<PickedFileData>.unmodifiable(
-                                      updated,
-                                    );
+                                    List<PickedFileData>.unmodifiable(updated);
                               },
                             ),
                         ],
@@ -470,9 +548,7 @@ class AiChatInput extends HookConsumerWidget {
                           borderRadius: BorderRadius.circular(14 * scopeScale),
                           side: BorderSide(
                             color: context.colorScheme.outlineVariant
-                                .withValues(
-                                  alpha: context.isDark ? 0.65 : 0.5,
-                                ),
+                                .withValues(alpha: context.isDark ? 0.65 : 0.5),
                           ),
                         ),
                         onSelected: handleMenuAction,
@@ -527,6 +603,19 @@ class AiChatInput extends HookConsumerWidget {
                                 AiSessionInitState.ready,
                         onTap: openPromptSheet,
                       ),
+                      SizedBox(width: 2 * scopeScale),
+                      // 手动指定技能
+                      _InputIconButton(
+                        icon: selectedSkills.isEmpty
+                            ? Icons.extension_outlined
+                            : Icons.extension,
+                        tooltip: context.l10n.skills,
+                        enabled:
+                            !isStreaming &&
+                            chatState.sessionInitState ==
+                                AiSessionInitState.ready,
+                        onTap: openSkillSheet,
+                      ),
                       SizedBox(width: 6 * scopeScale),
                       // 发送/停止：激活态实心 primary，非激活态淡灰底（对齐 Aisupass）。
                       GestureDetector(
@@ -576,6 +665,77 @@ class AiChatInput extends HookConsumerWidget {
 }
 
 enum _AiInputMenuAction { previewContext, uploadImage, uploadFile }
+
+/// 技能多选列表，勾选结果实时写入 [aiChatSelectedSkillsProvider]
+class _SkillPickerSheet extends ConsumerWidget {
+  const _SkillPickerSheet({required this.packageName});
+
+  final String packageName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final skills = ref.watch(skillListProvider);
+    final selected = ref.watch(aiChatSelectedSkillsProvider(packageName));
+    final notifier = ref.read(
+      aiChatSelectedSkillsProvider(packageName).notifier,
+    );
+
+    return skills.when(
+      loading: () => const Padding(
+        padding: EdgeInsets.all(24),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) =>
+          Padding(padding: const EdgeInsets.all(24), child: Text('$e')),
+      data: (list) {
+        if (list.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.all(24),
+            child: Center(
+              child: Text(
+                context.l10n.skillEmptyHint,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.5,
+          ),
+          // 底部弹窗容器自带白色 DecoratedBox，ListTile 的背景与水波纹画在最近的
+          // Material 上会被遮住（debug 下持续报断言），这里给列表补一层透明 Material。
+          child: Material(
+            type: MaterialType.transparency,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                for (final skill in list)
+                  CheckboxListTile(
+                    value: selected.contains(skill.name),
+                    title: Text(skill.name),
+                    subtitle: skill.description.isEmpty
+                        ? null
+                        : Text(
+                            skill.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                    onChanged: (checked) => notifier.state = checked == true
+                        ? [...selected, skill.name]
+                        : [
+                            for (final s in selected)
+                              if (s != skill.name) s,
+                          ],
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
 class _AiInputMenuItem extends StatelessWidget {
   const _AiInputMenuItem({
@@ -840,58 +1000,58 @@ class _ContextUsageIndicator extends HookWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-                Row(
-                  children: [
-                    Icon(
-                      isWarning
-                          ? Icons.warning_amber_rounded
-                          : Icons.data_usage_rounded,
-                      size: 15 * scopeScale,
-                      color: color,
-                    ),
-                    SizedBox(width: 6 * scopeScale),
-                    Expanded(
-                      child: Text(
-                        '${context.l10n.aiContextUsage}: ${(usageRatio * 100).round()}%  '
-                        '${stats.estimatedTokens}/${stats.tokenBudget}  '
-                        '${context.l10n.aiContextMemoryEntries}: ${stats.memoryEntryCount}',
-                        style: TextStyle(
-                          color: isWarning
-                              ? AppColors.warning
-                              : context.colorScheme.onSurfaceVariant,
-                          fontSize: 11 * scopeScale,
-                          fontWeight: isWarning
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Icon(
-                      Icons.expand_less_rounded,
-                      size: 15 * scopeScale,
-                      color: context.colorScheme.onSurfaceVariant,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4 * scopeScale),
-                progressBar,
-                if (isWarning)
-                  Padding(
-                    padding: EdgeInsets.only(top: 3 * scopeScale),
+              Row(
+                children: [
+                  Icon(
+                    isWarning
+                        ? Icons.warning_amber_rounded
+                        : Icons.data_usage_rounded,
+                    size: 15 * scopeScale,
+                    color: color,
+                  ),
+                  SizedBox(width: 6 * scopeScale),
+                  Expanded(
                     child: Text(
-                      context.l10n.aiContextHighWatermarkAlert,
+                      '${context.l10n.aiContextUsage}: ${(usageRatio * 100).round()}%  '
+                      '${stats.estimatedTokens}/${stats.tokenBudget}  '
+                      '${context.l10n.aiContextMemoryEntries}: ${stats.memoryEntryCount}',
                       style: TextStyle(
-                        color: AppColors.warning,
-                        fontSize: 10 * scopeScale,
+                        color: isWarning
+                            ? AppColors.warning
+                            : context.colorScheme.onSurfaceVariant,
+                        fontSize: 11 * scopeScale,
+                        fontWeight: isWarning
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                       ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-              ],
-            ),
+                  Icon(
+                    Icons.expand_less_rounded,
+                    size: 15 * scopeScale,
+                    color: context.colorScheme.onSurfaceVariant,
+                  ),
+                ],
+              ),
+              SizedBox(height: 4 * scopeScale),
+              progressBar,
+              if (isWarning)
+                Padding(
+                  padding: EdgeInsets.only(top: 3 * scopeScale),
+                  child: Text(
+                    context.l10n.aiContextHighWatermarkAlert,
+                    style: TextStyle(
+                      color: AppColors.warning,
+                      fontSize: 10 * scopeScale,
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
+      ),
     );
   }
 }

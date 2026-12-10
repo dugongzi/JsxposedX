@@ -26,6 +26,9 @@ abstract class BaseAiChatBubble extends StatelessWidget {
   final VoidCallback? onToolReject;
   final String? errorHint;
   final List<String> imageSources;
+
+  /// 用户手动指定的技能名（仅用户消息）。
+  final List<String> skills;
   final AiQuestion? pendingQuestion;
   final ValueChanged<List<String>>? onAnswer;
 
@@ -49,6 +52,7 @@ abstract class BaseAiChatBubble extends StatelessWidget {
     this.onToolReject,
     this.errorHint,
     this.imageSources = const <String>[],
+    this.skills = const <String>[],
     this.pendingQuestion,
     this.onAnswer,
   });
@@ -74,6 +78,7 @@ abstract class BaseAiChatBubble extends StatelessWidget {
       onToolReject: onToolReject,
       errorHint: errorHint,
       imageSources: imageSources,
+      skills: skills,
       pendingQuestion: pendingQuestion,
       onAnswer: onAnswer,
     );
@@ -130,6 +135,7 @@ class AiChatBubble extends BaseAiChatBubble {
     super.onToolReject,
     super.errorHint,
     super.imageSources,
+    super.skills,
     super.pendingQuestion,
     super.onAnswer,
   });

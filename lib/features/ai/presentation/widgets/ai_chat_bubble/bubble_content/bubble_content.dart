@@ -47,6 +47,24 @@ abstract class BaseBubbleContentPart {
     } else {
       body = buildMarkdown(context, state, toolbarPart: toolbarPart);
     }
+    // 手动指定的技能：来自结构化字段 [BubbleState.skills]，在正文上方渲染为技能卡片。
+    if (state.isUser) {
+      final skills = _userSkillMentions(state);
+      if (skills.isNotEmpty) {
+        final scale = AiChatCompactScope.scaleOf(context);
+        body = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _UserSkillCard(skills: skills),
+            if (_userHasVisibleContent(state)) ...[
+              SizedBox(height: 8 * scale),
+              body,
+            ],
+          ],
+        );
+      }
+    }
     final hint = state.errorHint?.trim() ?? '';
     if (hint.isEmpty || state.isUser) {
       return body;
@@ -114,21 +132,23 @@ abstract class BaseBubbleContentPart {
       return buildMarkdown(context, state, toolbarPart: toolbarPart);
     }
 
+    final text = parsed.text;
+    final hasText = text.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (parsed.hasText)
+        if (hasText)
           _buildMarkdownBody(
             context,
             state,
             toolbarPart: toolbarPart,
-            markdown: parsed.text,
+            markdown: text,
             actionTitle: context.l10n.aiBubbleUserTextTitle,
             showStreamingCursor: false,
           ),
         for (final attachment in parsed.attachments) ...[
-          if (parsed.hasText || attachment != parsed.attachments.first)
+          if (hasText || attachment != parsed.attachments.first)
             SizedBox(height: 10 * scale),
           if (attachment.isImage)
             _UserImageAttachmentCard(attachment: attachment)
@@ -236,7 +256,10 @@ abstract class BaseBubbleContentPart {
     if (state.isError && state.content.isEmpty) {
       return context.l10n.aiMessageSendFailed;
     }
-    if (state.isUser || state.isToolResult) {
+    if (state.isUser) {
+      return state.content;
+    }
+    if (state.isToolResult) {
       return state.content;
     }
     // 计划模式下 AI 会在正文里附带「执行计划」清单，该清单已由右侧计划
@@ -917,9 +940,7 @@ class _MarkdownImage extends StatelessWidget {
       width: 160 * uiScale,
       height: 100 * uiScale,
       alignment: Alignment.center,
-      color: context.isDark
-          ? Colors.white.withValues(alpha: 0.06)
-          : Colors.black.withValues(alpha: 0.05),
+      color: context.colorScheme.surfaceContainerHighest,
       child: Icon(
         Icons.broken_image_outlined,
         size: 24 * uiScale,
@@ -1021,6 +1042,7 @@ class _UserImageAttachmentCard extends StatelessWidget {
     if (bytes == null) {
       return _UserFileAttachmentCard(attachment: attachment);
     }
+    final scheme = context.colorScheme;
 
     return Container(
       constraints: BoxConstraints(
@@ -1029,10 +1051,11 @@ class _UserImageAttachmentCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14 * scale),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+        border: Border.all(color: scheme.outlineVariant),
       ),
-      child: Stack(
-        alignment: Alignment.bottomLeft,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Image.memory(
             bytes,
@@ -1041,11 +1064,11 @@ class _UserImageAttachmentCard extends StatelessWidget {
               return AspectRatio(
                 aspectRatio: 1.2,
                 child: ColoredBox(
-                  color: Colors.white.withValues(alpha: 0.10),
+                  color: scheme.surfaceContainerHighest,
                   child: Center(
                     child: Icon(
                       Icons.broken_image_outlined,
-                      color: Colors.white.withValues(alpha: 0.90),
+                      color: scheme.onSurfaceVariant,
                       size: 28 * scale,
                     ),
                   ),
@@ -1053,22 +1076,14 @@ class _UserImageAttachmentCard extends StatelessWidget {
               );
             },
           ),
+          // 文件名放在图片下方的说明栏，而不是压在图片上：说明栏用主题的
+          // 容器色与文字色，深浅主题下都可读，不依赖图片内容的明暗。
           Container(
-            width: double.infinity,
             padding: EdgeInsets.symmetric(
               horizontal: 12 * scale,
-              vertical: 10 * scale,
+              vertical: 8 * scale,
             ),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.64),
-                ],
-              ),
-            ),
+            color: scheme.surfaceContainerHighest,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -1078,7 +1093,7 @@ class _UserImageAttachmentCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: scheme.onSurface,
                     fontSize: 12.5 * scale,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1087,10 +1102,103 @@ class _UserImageAttachmentCard extends StatelessWidget {
                 Text(
                   attachment.formattedSize,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.86),
+                    color: scheme.onSurfaceVariant,
                     fontSize: 11 * scale,
                   ),
                 ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 用户消息正文（多模态消息取其文本部分）。
+String _userRawText(BubbleState state) {
+  if (!AiMultimodalMessageCodec.isEncoded(state.content)) return state.content;
+  return AiMultimodalMessageCodec.parse(state.content)?.text ?? '';
+}
+
+List<String> _userSkillMentions(BubbleState state) => state.skills;
+
+/// 技能卡片之外是否还有可见内容（正文或附件）。
+bool _userHasVisibleContent(BubbleState state) {
+  if (AiMultimodalMessageCodec.isEncoded(state.content)) {
+    final parsed = AiMultimodalMessageCodec.parse(state.content);
+    if (parsed != null && parsed.attachments.isNotEmpty) return true;
+  }
+  return _userRawText(state).trim().isNotEmpty;
+}
+
+/// 用户手动指定的技能卡片。
+///
+/// 用户侧气泡不画底色（直接落在页面背景上），所以颜色必须取主题色，
+/// 不能写死白色，否则浅色主题下白字白底完全看不见。
+class _UserSkillCard extends StatelessWidget {
+  const _UserSkillCard({required this.skills});
+
+  final List<String> skills;
+
+  @override
+  Widget build(BuildContext context) {
+    final isCompact = AiChatCompactScope.of(context);
+    final scale = AiChatCompactScope.scaleOf(context);
+    final scheme = context.colorScheme;
+    return Container(
+      constraints: BoxConstraints(
+        maxWidth: (isCompact ? 228.0 : 320.0) * scale,
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: 10 * scale,
+        vertical: 8 * scale,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12 * scale),
+        border: Border.all(color: scheme.primary.withValues(alpha: 0.24)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: 2 * scale),
+            child: Icon(
+              Icons.extension,
+              color: scheme.primary,
+              size: 15 * scale,
+            ),
+          ),
+          SizedBox(width: 6 * scale),
+          Flexible(
+            child: Wrap(
+              spacing: 6 * scale,
+              runSpacing: 4 * scale,
+              children: [
+                for (final skill in skills)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8 * scale,
+                      vertical: 2 * scale,
+                    ),
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      skill,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: scheme.primary,
+                        fontSize: 12 * scale,
+                        fontWeight: FontWeight.w600,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -1113,6 +1221,8 @@ class _UserFileAttachmentCard extends StatelessWidget {
     final excerpt = preview.length <= 180
         ? preview
         : '${preview.substring(0, 180)}...';
+    // 用户侧不画气泡底色，卡片直接落在页面背景上，颜色一律取主题。
+    final scheme = context.colorScheme;
 
     return Container(
       constraints: BoxConstraints(
@@ -1120,9 +1230,9 @@ class _UserFileAttachmentCard extends StatelessWidget {
       ),
       padding: EdgeInsets.all(12 * scale),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
+        color: scheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14 * scale),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1131,12 +1241,12 @@ class _UserFileAttachmentCard extends StatelessWidget {
             width: 36 * scale,
             height: 36 * scale,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
+              color: scheme.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10 * scale),
             ),
             child: Icon(
               Icons.description_outlined,
-              color: Colors.white,
+              color: scheme.primary,
               size: 18 * scale,
             ),
           ),
@@ -1151,7 +1261,7 @@ class _UserFileAttachmentCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: scheme.onSurface,
                     fontSize: 12.5 * scale,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1162,7 +1272,7 @@ class _UserFileAttachmentCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.82),
+                    color: scheme.onSurfaceVariant,
                     fontSize: 11 * scale,
                   ),
                 ),
@@ -1173,7 +1283,7 @@ class _UserFileAttachmentCard extends StatelessWidget {
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.92),
+                      color: scheme.onSurface.withValues(alpha: 0.86),
                       fontSize: 11.5 * scale,
                       height: 1.45,
                     ),

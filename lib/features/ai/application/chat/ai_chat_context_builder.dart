@@ -2,6 +2,7 @@ import 'package:JsxposedX/features/ai/domain/models/ai_chat_session_context.dart
 import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_chat_context_memory_compactor.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_multimodal_message_codec.dart';
+import 'package:JsxposedX/features/ai/domain/services/ai_skill_directive.dart';
 
 abstract interface class AiTokenEstimator {
   int estimate(AiMessage message);
@@ -115,6 +116,8 @@ class AiChatContextBuilder {
   }) {
     final completedMessages = messages
         .where((message) => message.status == AiMessageStatus.completed)
+        // 结构化的技能字段只在请求侧翻译为加载指令，不回写持久化消息。
+        .map(AiSkillDirective.apply)
         .toList(growable: false);
     // Tool results are part of the Responses protocol state. They cannot be
     // treated as optional context: removing them leaves function calls without
