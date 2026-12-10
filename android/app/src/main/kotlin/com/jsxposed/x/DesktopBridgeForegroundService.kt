@@ -490,7 +490,15 @@ class DesktopBridgeForegroundService : Service() {
     }
 
     private fun createNotification(): Notification {
-        val intent = Intent(this, MainActivity::class.java)
+        // 与桌面图标的启动 Intent 完全一致（MAIN + LAUNCHER），系统会把已有任务
+        // 带回前台而不是新建 MainActivity。MainActivity 是 singleTop + 空
+        // taskAffinity，普通 Intent 从服务里拉起会另开任务、新建实例和 Flutter
+        // 引擎，旧引擎仍在跑。
+        val intent = Intent(this, MainActivity::class.java).apply {
+            action = Intent.ACTION_MAIN
+            addCategory(Intent.CATEGORY_LAUNCHER)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        }
         val pendingIntent = PendingIntent.getActivity(
             this,
             0,

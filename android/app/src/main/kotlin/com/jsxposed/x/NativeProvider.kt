@@ -1,5 +1,6 @@
 package com.jsxposed.x
 
+import android.util.Log
 import com.jsxposed.x.core.bridge.apk_analysis_native.ApkAnalysisNative
 import com.jsxposed.x.core.bridge.apk_analysis_native.ApkAnalysisNativeImpl
 import com.jsxposed.x.core.bridge.app_native.AppNative
@@ -23,51 +24,67 @@ import com.jsxposed.x.core.bridge.lsposed_native.LSPosedNativeImpl
 import com.jsxposed.x.core.bridge.shell_native.ShellNative
 import com.jsxposed.x.core.bridge.shell_native.ShellNativeImpl
 import io.flutter.plugin.common.BinaryMessenger
+import java.util.IdentityHashMap
 
+/**
+ * 原生桥接注册中心。
+ *
+ * 有状态的实现（持有协程作用域、会话、守护进程连接）按 messenger 各自持有，
+ * 每个 Flutter 引擎一套，互不干扰。
+ *
+ * 原先是全局单例：任何一次 registerAll 都会先 cleanup 上一套实例。进程被前台
+ * 服务保活时，MainActivity 可能被再次创建（例如从通知重新进入），新引擎注册会
+ * 取消旧引擎仍在使用的协程作用域；旧引擎之后的 Pigeon 调用落到已取消的
+ * scope 上，launch 被静默丢弃、回调永不返回，Dart 侧工具全部卡在「加载中」
+ * 直到超时，打开 APK 会话则直接报「scope 已取消」。
+ */
 object NativeProvider {
     private const val TAG = "NativeProvider"
 
-    private var appNativeImpl: AppNativeImpl? = null
-    private var projectNativeImpl: ProjectNativeImpl? = null
-    private var apkAnalysisImpl: ApkAnalysisNativeImpl? = null
-    private var soAnalysisImpl: SoAnalysisNativeImpl? = null
-    private var memoryToolImpl: MemoryToolNativeImpl? = null
+    /** 单个引擎持有的有状态实现，随该引擎所属 Activity 销毁一起清理。 */
+    private class Registration(
+        val app: AppNativeImpl,
+        val project: ProjectNativeImpl,
+        val apkAnalysis: ApkAnalysisNativeImpl,
+        val soAnalysis: SoAnalysisNativeImpl,
+        val memoryTool: MemoryToolNativeImpl,
+    ) {
+        fun dispose() {
+            app.dispose()
+            project.cleanup()
+            soAnalysis.cleanup()
+            apkAnalysis.cleanup()
+            memoryTool.cleanup()
+        }
+    }
 
-    /** 当前生效的 messenger；只有注册者本人销毁时才清理，避免旧 Activity 的 onDestroy 取消新实例的协程作用域 */
-    private var activeMessenger: BinaryMessenger? = null
+    /** 按 messenger 身份（而非 equals）区分引擎。 */
+    private val registrations = IdentityHashMap<BinaryMessenger, Registration>()
 
     @Synchronized
     fun registerAll(context: android.content.Context, messenger: BinaryMessenger) {
-        android.util.Log.d(
+        // 同一引擎重复 configure 时只替换它自己的旧实例，不触碰其它引擎。
+        registrations.remove(messenger)?.dispose()
+
+        val app = AppNativeImpl(context)
+        val project = ProjectNativeImpl(context)
+        val apkAnalysis = ApkAnalysisNativeImpl(context)
+        val soAnalysis = SoAnalysisNativeImpl(context, apkAnalysis.sharedSession)
+        val memoryTool = MemoryToolNativeImpl(context)
+        registrations[messenger] = Registration(app, project, apkAnalysis, soAnalysis, memoryTool)
+        Log.d(
             TAG,
             "registerAll messenger=${System.identityHashCode(messenger)} " +
-                "prevActive=${activeMessenger?.let { System.identityHashCode(it) }} " +
-                "prevApkImpl=${apkAnalysisImpl?.let { System.identityHashCode(it) }}",
+                "engines=${registrations.size}",
         )
-        activeMessenger = messenger
+
         PiniaNative.setUp(messenger, PiniaNativeImpl(context))
         StatusManagementNative.setUp(messenger, StatusManagementNativeImpl(context))
-        appNativeImpl?.dispose()
-        appNativeImpl = AppNativeImpl(context)
-        AppNative.setUp(messenger, appNativeImpl)
-        projectNativeImpl?.cleanup()
-        projectNativeImpl = ProjectNativeImpl(context)
-        ProjectNative.setUp(messenger, projectNativeImpl)
-        soAnalysisImpl?.cleanup()
-        apkAnalysisImpl?.cleanup()
-        memoryToolImpl?.cleanup()
-        val nextApkAnalysisImpl = ApkAnalysisNativeImpl(context)
-        val nextSoAnalysisImpl = SoAnalysisNativeImpl(
-            context,
-            nextApkAnalysisImpl.sharedSession,
-        )
-        val nextMemoryToolImpl = MemoryToolNativeImpl(context)
-        apkAnalysisImpl = nextApkAnalysisImpl
-        soAnalysisImpl = nextSoAnalysisImpl
-        memoryToolImpl = nextMemoryToolImpl
-        ApkAnalysisNative.setUp(messenger, nextApkAnalysisImpl)
-        SoAnalysisNative.setUp(messenger, nextSoAnalysisImpl)
-        MemoryToolNative.setUp(messenger, nextMemoryToolImpl)
+        AppNative.setUp(messenger, app)
+        ProjectNative.setUp(messenger, project)
+        ApkAnalysisNative.setUp(messenger, apkAnalysis)
+        SoAnalysisNative.setUp(messenger, soAnalysis)
+        MemoryToolNative.setUp(messenger, memoryTool)
         LSPosedNative.setUp(messenger, LSPosedNativeImpl(context))
         ZygiskFridaNative.setUp(messenger, ZygiskFridaNativeImpl(context))
         OverlayFilePickerNative.register(context, messenger)
@@ -75,25 +92,16 @@ object NativeProvider {
         ShellNative.setUp(messenger, ShellNativeImpl(context))
     }
 
+    /** 只清理 [messenger] 所属引擎的实例；其它仍存活的引擎不受影响。 */
     @Synchronized
     fun dispose(messenger: BinaryMessenger?) {
-        android.util.Log.d(
+        if (messenger == null) return
+        val registration = registrations.remove(messenger) ?: return
+        Log.d(
             TAG,
-            "dispose messenger=${messenger?.let { System.identityHashCode(it) }} " +
-                "active=${activeMessenger?.let { System.identityHashCode(it) }}",
+            "dispose messenger=${System.identityHashCode(messenger)} " +
+                "engines=${registrations.size}",
         )
-        // 已被新的引擎/Activity 重新注册，旧实例销毁不得清理新实例
-        if (messenger == null || messenger !== activeMessenger) return
-        activeMessenger = null
-        appNativeImpl?.dispose()
-        appNativeImpl = null
-        projectNativeImpl?.cleanup()
-        projectNativeImpl = null
-        soAnalysisImpl?.cleanup()
-        soAnalysisImpl = null
-        apkAnalysisImpl?.cleanup()
-        apkAnalysisImpl = null
-        memoryToolImpl?.cleanup()
-        memoryToolImpl = null
+        registration.dispose()
     }
 }
