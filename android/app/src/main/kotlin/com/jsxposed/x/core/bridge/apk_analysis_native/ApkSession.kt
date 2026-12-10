@@ -8,11 +8,12 @@ import java.util.UUID
 class ApkSession(private val context: Context) {
     private val sessions = mutableMapOf<String, String>()
 
-    @Synchronized
+    /** 耗时的路径解析（可能走 su 复制）在锁外执行，避免一个慢调用堵死所有会话操作 */
     fun openSession(packageName: String): String {
         val sessionId = UUID.randomUUID().toString()
         val apkPath = context.packageManager.getApplicationInfo(packageName, 0).publicSourceDir
-        sessions[sessionId] = resolveLocalPath(apkPath, sessionId)
+        val localPath = resolveLocalPath(apkPath, sessionId)
+        synchronized(this) { sessions[sessionId] = localPath }
         return sessionId
     }
 
@@ -40,7 +41,11 @@ class ApkSession(private val context: Context) {
             apkPath
         } catch (e: Exception) {
             val tmp = File(context.cacheDir, "apk_session_$sessionId.apk")
-            Shell(su = true).copy(apkPath, tmp.absolutePath)
+            val result = Shell(su = true).copy(apkPath, tmp.absolutePath)
+            if (!tmp.exists()) {
+                throw IllegalStateException("无法读取 APK（root 复制失败）：$result")
+            }
+            Shell(su = true).execute("chmod 644 '${tmp.absolutePath}'")
             tmp.absolutePath
         }
     }

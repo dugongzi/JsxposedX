@@ -60,7 +60,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         pendingLsposedCheck?.let { mainHandler.removeCallbacks(it) }
-        NativeProvider.dispose()
+        NativeProvider.dispose(flutterEngine?.dartExecutor?.binaryMessenger)
         super.onDestroy()
     }
 

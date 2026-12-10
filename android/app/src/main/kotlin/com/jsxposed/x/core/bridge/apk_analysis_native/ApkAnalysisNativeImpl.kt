@@ -1,10 +1,12 @@
 package com.jsxposed.x.core.bridge.apk_analysis_native
 
 import android.content.Context
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -15,9 +17,24 @@ class ApkAnalysisNativeImpl(val context: Context, internal val sharedSession: Ap
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun openApkSession(packageName: String, callback: (Result<String>) -> Unit) {
+        val implId = System.identityHashCode(this)
+        Log.d(TAG, "openApkSession recv pkg=$packageName impl=$implId scopeActive=${scope.isActive}")
+        // 作用域已被 cleanup 取消时 launch 会被静默丢弃、回调永不返回，
+        // Dart 端将无限挂起；这里立即失败，让上层显示明确的初始化错误。
+        if (!scope.isActive) {
+            Log.e(TAG, "openApkSession rejected: scope cancelled, impl=$implId")
+            callback(
+                Result.failure(
+                    IllegalStateException("APK 分析原生实例已被清理（scope 已取消），impl=$implId")
+                )
+            )
+            return
+        }
         scope.launch {
+            Log.d(TAG, "openApkSession start pkg=$packageName impl=$implId")
             try {
                 val result = apkAnalysis.openSession(packageName)
+                Log.d(TAG, "openApkSession done session=$result impl=$implId")
                 withContext(Dispatchers.Main) {
                     callback(Result.success(result))
                 }
@@ -177,7 +194,13 @@ class ApkAnalysisNativeImpl(val context: Context, internal val sharedSession: Ap
 
     // 清理资源
     fun cleanup() {
+        // 附带调用栈：定位是谁取消了仍在使用的实例
+        Log.w(TAG, "cleanup impl=${System.identityHashCode(this)}", Throwable("cleanup caller"))
         scope.cancel()
         apkAnalysis.clearCaches()
+    }
+
+    companion object {
+        private const val TAG = "ApkAnalysisNative"
     }
 }

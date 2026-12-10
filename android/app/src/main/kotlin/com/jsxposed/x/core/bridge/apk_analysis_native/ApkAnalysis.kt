@@ -25,18 +25,25 @@ class ApkAnalysis(private val context: Context, private val session: ApkSession 
 
     fun openSession(packageName: String): String = session.openSession(packageName)
 
-    @Synchronized
+    /**
+     * 关闭会话不再与反编译/解析争用 this 锁：会话映射立即移除（ApkSession 自身的短锁），
+     * 缓存清理放到后台线程，等正在进行的反编译结束后再执行，调用方立即返回。
+     */
     fun closeSession(sessionId: String) {
-        val prefix = "$sessionId::"
-        classDexIndex.remove(sessionId)
-        dexCache.keys.filter { it.startsWith(prefix) }.forEach(dexCache::remove)
-        jadxCache.keys.filter { it.startsWith(prefix) }.forEach { key ->
-            jadxCache.remove(key)?.let { runCatching { it.close() } }
-        }
-        File(context.cacheDir, "dex_extract")
-            .listFiles { file -> file.name.startsWith("${sessionId}_") }
-            ?.forEach { it.delete() }
         session.closeSession(sessionId)
+        Thread({
+            synchronized(this) {
+                val prefix = "$sessionId::"
+                classDexIndex.remove(sessionId)
+                dexCache.keys.filter { it.startsWith(prefix) }.forEach(dexCache::remove)
+                jadxCache.keys.filter { it.startsWith(prefix) }.forEach { key ->
+                    jadxCache.remove(key)?.let { runCatching { it.close() } }
+                }
+                File(context.cacheDir, "dex_extract")
+                    .listFiles { file -> file.name.startsWith("${sessionId}_") }
+                    ?.forEach { it.delete() }
+            }
+        }, "apk-session-cleanup").apply { isDaemon = true }.start()
     }
 
     @Synchronized

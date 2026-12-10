@@ -30,10 +30,18 @@ class Shell(private val su: Boolean = false) {
 
         return try {
             val process = Runtime.getRuntime().exec(finalExecArray)
+            // 关闭 stdin：部分 su 实现在 stdin 未关闭时会一直等待输入
+            runCatching { process.outputStream.close() }
 
-            // 使用 use 确保流正确关闭，防止内存泄漏
+            // stderr 在独立线程并发读取，避免任一管道缓冲区写满导致子进程阻塞（死锁）
+            var error = ""
+            val errReader = Thread {
+                error = runCatching {
+                    process.errorStream.use { it.bufferedReader().readText() }
+                }.getOrDefault("")
+            }.apply { isDaemon = true; start() }
             val output = process.inputStream.use { it.bufferedReader().readText() }
-            val error = process.errorStream.use { it.bufferedReader().readText() }
+            errReader.join()
 
             val exitCode = process.waitFor()
 

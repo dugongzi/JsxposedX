@@ -25,13 +25,26 @@ import com.jsxposed.x.core.bridge.shell_native.ShellNativeImpl
 import io.flutter.plugin.common.BinaryMessenger
 
 object NativeProvider {
+    private const val TAG = "NativeProvider"
+
     private var appNativeImpl: AppNativeImpl? = null
     private var projectNativeImpl: ProjectNativeImpl? = null
     private var apkAnalysisImpl: ApkAnalysisNativeImpl? = null
     private var soAnalysisImpl: SoAnalysisNativeImpl? = null
     private var memoryToolImpl: MemoryToolNativeImpl? = null
 
+    /** 当前生效的 messenger；只有注册者本人销毁时才清理，避免旧 Activity 的 onDestroy 取消新实例的协程作用域 */
+    private var activeMessenger: BinaryMessenger? = null
+
+    @Synchronized
     fun registerAll(context: android.content.Context, messenger: BinaryMessenger) {
+        android.util.Log.d(
+            TAG,
+            "registerAll messenger=${System.identityHashCode(messenger)} " +
+                "prevActive=${activeMessenger?.let { System.identityHashCode(it) }} " +
+                "prevApkImpl=${apkAnalysisImpl?.let { System.identityHashCode(it) }}",
+        )
+        activeMessenger = messenger
         PiniaNative.setUp(messenger, PiniaNativeImpl(context))
         StatusManagementNative.setUp(messenger, StatusManagementNativeImpl(context))
         appNativeImpl?.dispose()
@@ -62,7 +75,16 @@ object NativeProvider {
         ShellNative.setUp(messenger, ShellNativeImpl(context))
     }
 
-    fun dispose() {
+    @Synchronized
+    fun dispose(messenger: BinaryMessenger?) {
+        android.util.Log.d(
+            TAG,
+            "dispose messenger=${messenger?.let { System.identityHashCode(it) }} " +
+                "active=${activeMessenger?.let { System.identityHashCode(it) }}",
+        )
+        // 已被新的引擎/Activity 重新注册，旧实例销毁不得清理新实例
+        if (messenger == null || messenger !== activeMessenger) return
+        activeMessenger = null
         appNativeImpl?.dispose()
         appNativeImpl = null
         projectNativeImpl?.cleanup()
