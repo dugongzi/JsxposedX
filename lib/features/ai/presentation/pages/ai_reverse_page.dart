@@ -63,7 +63,10 @@ class AiReversePage extends HookConsumerWidget {
     final logcat = ref.read(logcatProvider.notifier);
 
     useEffect(() {
-      unawaited(logcat.start(packageName));
+      // start() 会同步改写 provider 状态；useEffect 首次执行处于 build 阶段，
+      // 直接调用会抛「Tried to modify a provider while the widget tree was
+      // building」并让 _isStarting 永久卡在 true，因此推迟到 build 之后。
+      unawaited(Future.microtask(() => logcat.start(packageName)));
       final repository = ref.read(scriptLogRepositoryProvider);
       unawaited(
         repository
@@ -333,9 +336,13 @@ class AiReversePage extends HookConsumerWidget {
                 children: [
                   Column(
                     children: [
-                      _ReverseInitBanner(
-                        chatState: chatState,
-                        onRetry: initializeReverseSession,
+                      ValueListenableBuilder<String>(
+                        valueListenable: environment.progress,
+                        builder: (_, progress, _) => _ReverseInitBanner(
+                          chatState: chatState,
+                          progress: progress,
+                          onRetry: initializeReverseSession,
+                        ),
                       ),
                       Expanded(
                         child: PageView(
@@ -584,9 +591,14 @@ class _QuoteReplyBar extends StatelessWidget {
 }
 
 class _ReverseInitBanner extends StatelessWidget {
-  const _ReverseInitBanner({required this.chatState, required this.onRetry});
+  const _ReverseInitBanner({
+    required this.chatState,
+    required this.onRetry,
+    this.progress = '',
+  });
 
   final AiChatRuntimeState chatState;
+  final String progress;
   final Future<void> Function() onRetry;
 
   @override
@@ -603,7 +615,9 @@ class _ReverseInitBanner extends StatelessWidget {
         ? context.colorScheme.onPrimaryContainer
         : context.colorScheme.onErrorContainer;
     final message = isInitializing
-        ? context.l10n.aiReverseSessionInitializingBanner
+        ? (progress.isEmpty
+              ? context.l10n.aiReverseSessionInitializingBanner
+              : '${context.l10n.aiReverseSessionInitializingBanner}\n$progress')
         : (chatState.error ?? context.l10n.aiReverseSessionInitFailedBanner);
     return Container(
       width: double.infinity,
