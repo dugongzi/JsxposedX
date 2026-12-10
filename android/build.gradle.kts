@@ -56,6 +56,15 @@ subprojects {
     } else {
         project.afterEvaluate(disableAndroidResources)
     }
+
+    // 部分插件（如 image_picker_android）的 lintVitalAnalyzeRelease 会在新版 lint 上崩溃
+    // （NoSuchMethodError: java.util.List.removeLast()，lint 自身 bug），导致 release 构建中断。
+    // lintVital 只是发布前的静态检查，禁用后不影响产物本身。
+    tasks.configureEach {
+        if (name.contains("lintVital")) {
+            enabled = false
+        }
+    }
 }
 
 tasks.register<Delete>("clean") {
