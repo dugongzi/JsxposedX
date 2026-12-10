@@ -825,28 +825,36 @@ class AiChatSessionController {
       return const [];
     }
 
-    // 同一轮里的多个工具调用彼此独立，并行执行以缩短总耗时；
-    // 结果仍按调用顺序逐条落库，parentId 链与 createdAt 单调递增不变。
-    final rawResults = await Future.wait(
-      toolCalls.map(_runToolCall),
-    );
-
+    // 同一轮里的多个工具调用彼此独立，并行执行以缩短总耗时。
+    //
+    // 每个工具一完成就立即落库并刷新界面，不等同轮其它工具：原先先
+    // Future.wait 全部结束再统一落库，一个慢工具会让同轮所有工具卡片一起
+    // 停在「加载中」。落库经 [tail] 串行化，按完成先后接到 parentId 链尾，
+    // createdAt 依然单调递增；工具结果靠 toolCallId 与调用配对，不依赖顺序。
     final results = <AiMessage>[];
     var previousTime =
         assistantMessage.completedAt ?? assistantMessage.createdAt;
     String? parentId = assistantMessage.id;
-    for (var index = 0; index < toolCalls.length; index++) {
-      final message = await _persistToolResult(
-        toolCall: toolCalls[index],
-        rawResult: rawResults[index],
-        maxResultBytes: maxResultBytes,
-        parentId: parentId,
-        previousTime: previousTime,
-      );
-      results.add(message);
-      parentId = message.id;
-      previousTime = message.completedAt ?? message.createdAt;
-    }
+    var tail = Future<void>.value();
+    await Future.wait(
+      toolCalls.map((toolCall) async {
+        final rawResult = await _runToolCall(toolCall);
+        final persisted = tail.then((_) async {
+          final message = await _persistToolResult(
+            toolCall: toolCall,
+            rawResult: rawResult,
+            maxResultBytes: maxResultBytes,
+            parentId: parentId,
+            previousTime: previousTime,
+          );
+          results.add(message);
+          parentId = message.id;
+          previousTime = message.completedAt ?? message.createdAt;
+        });
+        tail = persisted;
+        await persisted;
+      }),
+    );
     return results;
   }
 
