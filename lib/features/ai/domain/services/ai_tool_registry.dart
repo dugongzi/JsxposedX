@@ -7,6 +7,7 @@ import 'package:JsxposedX/features/ai/domain/environments/data_analysis_tool_han
 import 'package:JsxposedX/features/ai/domain/environments/system_control_tool_handlers.dart';
 import 'package:JsxposedX/features/ai/domain/environments/multimodal_tool_handlers.dart';
 import 'package:JsxposedX/features/ai/domain/environments/shell_exec_tool_handler.dart';
+import 'package:JsxposedX/features/ai/domain/environments/skill_tool_handlers.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_tool_definition.dart';
 
 /// 工具类别（封装标准 §2.1，快捷菜单按此分组）
@@ -990,6 +991,93 @@ class AiToolRegistry {
 
   // 注意：capture_screenshot 已从 AI 可用工具中移除（用户要求不让 AI 截屏），
   // 需要时不要把截图工具重新注册回来。
+  /// 用户技能（SKILL.md）工具：按需读取（只读）+ 创建（写入，需确认）
+  static List<AiToolRegistration> skills() => [
+    AiToolRegistration(
+      definition: AiToolDefinition(
+        name: 'read_skill',
+        description: '读取已安装技能的完整 SKILL.md 说明及其文件清单。技能清单见系统提示词。',
+        descriptionEn:
+            'Read the full SKILL.md instructions and file list of an installed skill. Skills are listed in the system prompt.',
+        parameters:
+            (ToolParametersBuilder()
+                  ..addString('name', '技能名 / Skill name', required: true))
+                .build(),
+      ),
+      category: AiToolCategory.systemControl,
+      danger: AiToolDangerLevel.read,
+      handlerFactory: ReadSkillHandler.new,
+      timeout: const Duration(seconds: 10),
+      retryable: true,
+    ),
+    AiToolRegistration(
+      definition: AiToolDefinition(
+        name: 'read_skill_file',
+        description: '读取技能目录内的文件（如 references/xxx.md、scripts/xxx），路径相对于技能根目录。',
+        descriptionEn:
+            'Read a file inside a skill directory (e.g. references/xxx.md, scripts/xxx); path is relative to the skill root.',
+        parameters:
+            (ToolParametersBuilder()
+                  ..addString('name', '技能名 / Skill name', required: true)
+                  ..addString(
+                    'path',
+                    '相对路径 / Relative path',
+                    required: true,
+                  ))
+                .build(),
+      ),
+      category: AiToolCategory.systemControl,
+      danger: AiToolDangerLevel.read,
+      handlerFactory: ReadSkillFileHandler.new,
+      timeout: const Duration(seconds: 10),
+      retryable: true,
+    ),
+    AiToolRegistration(
+      definition: AiToolDefinition(
+        name: 'create_skill',
+        description:
+            '创建或覆盖一个本地技能（SKILL.md 目录格式）。仅在用户明确要求创建/保存技能时调用。'
+            'frontmatter 由工具自动生成，content 只写 Markdown 正文；'
+            'description 要写清技能做什么、何时使用，它会出现在技能清单中用于匹配请求。',
+        descriptionEn:
+            'Create or overwrite a local skill (SKILL.md directory format). Call only when the user explicitly asks to create/save a skill. '
+            'Frontmatter is generated automatically; content is the Markdown body only. '
+            'description should state what the skill does and when to use it, since it is listed in the skill catalog for matching.',
+        parameters:
+            (ToolParametersBuilder()
+                  ..addString(
+                    'name',
+                    '技能名（目录名，建议 kebab-case，如 frida-ssl-bypass） / Skill name (directory name, kebab-case recommended)',
+                    required: true,
+                  )
+                  ..addString(
+                    'description',
+                    '技能用途与触发场景，一两句话 / What the skill does and when to use it',
+                    required: true,
+                  )
+                  ..addString(
+                    'content',
+                    'SKILL.md 正文（Markdown，不含 frontmatter） / SKILL.md body (Markdown, without frontmatter)',
+                    required: true,
+                  )
+                  ..addString(
+                    'files',
+                    '可选附属文件，JSON 对象：{"references/api.md": "...", "scripts/hook.js": "..."}，路径相对技能根目录 / Optional extra files as a JSON object of relative path -> text content',
+                  )
+                  ..addBoolean(
+                    'overwrite',
+                    '同名技能已存在时是否覆盖，默认 false / Overwrite an existing skill with the same name (default false)',
+                  ))
+                .build(),
+        isRisky: true,
+      ),
+      category: AiToolCategory.systemControl,
+      danger: AiToolDangerLevel.write,
+      handlerFactory: CreateSkillHandler.new,
+      timeout: const Duration(seconds: 20),
+    ),
+  ];
+
   static List<AiToolRegistration> multimodal() => [
     AiToolRegistration(
       definition: _dumpUiHierarchy,
@@ -1014,6 +1102,7 @@ class AiToolRegistry {
     for (final r in dataAnalysis()) r.definition.name: r,
     for (final r in systemControl()) r.definition.name: r,
     for (final r in multimodal()) r.definition.name: r,
+    for (final r in skills()) r.definition.name: r,
   };
 
   /// 按工具名查找注册项（不限场景）

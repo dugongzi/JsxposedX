@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:JsxposedX/features/ai/application/chat/ai_chat_session_environment.dart';
 import 'package:JsxposedX/features/ai/domain/environments/apk_reverse_prompt_builder.dart';
 import 'package:JsxposedX/features/ai/domain/environments/ai_tool_runtime_context.dart';
+import 'package:JsxposedX/features/ai/domain/environments/skill_tool_handlers.dart';
 import 'package:JsxposedX/features/ai/domain/services/ai_tool_registry.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_context.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_system_models.dart'
@@ -54,10 +57,20 @@ class ApkReverseAiEnvironment {
     }
     final previous = _sessionId;
     if (previous != null && previous.isNotEmpty) {
-      await _apkActionRepository.closeApkSession(previous);
+      // 旧会话关闭不阻塞新会话打开
+      unawaited(
+        _apkActionRepository.closeApkSession(previous).catchError((_) {}),
+      );
     }
 
     final sessionId = await _apkActionRepository.openApkSession(packageName);
+    if (_disposed) {
+      // 初始化期间页面已离开：关闭刚打开的会话，避免泄漏
+      unawaited(
+        _apkActionRepository.closeApkSession(sessionId).catchError((_) {}),
+      );
+      throw StateError('APK reverse environment has been disposed');
+    }
     _sessionId = sessionId;
     final manifest = await _apkQueryRepository.parseManifest(sessionId);
     final assets = await _apkQueryRepository.getApkAssets(sessionId);
@@ -74,12 +87,17 @@ class ApkReverseAiEnvironment {
     final manualBundle = await ApkReversePromptBuilder.exportManualBundle(
       isZh: isZh,
     );
-    final prompt = ApkReversePromptBuilder(isZh: isZh)
+    final basePrompt = ApkReversePromptBuilder(isZh: isZh)
         .withApkContext(apkContext)
         .withManualBundle(manualBundle)
         .withTools()
         .buildSystemPrompt();
+    final skillPrompt = await SkillPromptBuilder.build(isZh: isZh);
+    final prompt = skillPrompt.isEmpty
+        ? basePrompt
+        : '$basePrompt\n\n$skillPrompt';
     final allRegs = [
+      ...AiToolRegistry.skills(),
       ...AiToolRegistry.apkReverse(includeSoTools: true),
       ...AiToolRegistry.scriptLifecycle(),
       ...AiToolRegistry.contentProduction(),
