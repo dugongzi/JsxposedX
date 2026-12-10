@@ -983,7 +983,10 @@ class AiToolRegistry {
       category: AiToolCategory.systemControl,
       danger: AiToolDangerLevel.write,
       handlerFactory: ShellExecToolHandler.new,
-      timeout: const Duration(seconds: 60),
+      // 命令自身超时上限为 60s（handler 内 clamp），原生侧超时后还要杀进程、
+      // 收尾读管道；外层留出余量，保证返回的是带部分输出的 TIMEOUT 结果，
+      // 而不是被外层抢先截断成无内容的通用超时。
+      timeout: const Duration(seconds: 70),
     ),
   ];
 
