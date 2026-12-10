@@ -37,7 +37,9 @@ on:
         type: boolean
 
 env:
-  FLUTTER_VERSION: '3.41.9'
+  # 需与 pubspec.lock 的 sdks 约束一致（当前要求 dart >=3.13.0 / flutter >=3.47.0，
+  # freezed 4.x 起不再支持 Dart 3.11），升级依赖时要同步调整此版本
+  FLUTTER_VERSION: '3.50.2'
   JAVA_VERSION: '17'
   # LIEF 预编译库只提供 arm64-v8a / armeabi-v7a，x86 系列产物不含原生工具库
   ANDROID_TARGET_PLATFORMS: 'android-arm,android-arm64'
