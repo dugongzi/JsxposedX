@@ -5,6 +5,7 @@ import 'package:JsxposedX/features/ai/presentation/widgets/ai_method_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_permission_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_question_card.dart';
 import 'package:JsxposedX/features/ai/presentation/widgets/ai_steps_card.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zuraffa_markdown/zuraffa_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
@@ -97,7 +98,6 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
       );
     }
 
-    final controller = _CodeControllerCache.obtain(codeContent);
     final extraActions = toolbarPart.buildCodeActions(
       state: state,
       language: language,
@@ -106,53 +106,90 @@ class AiCodeElementBuilder extends MarkdownElementBuilder {
       suggestedFileName: suggestedFileName,
     );
 
-    if (language == 'javascript' || language == 'js') {
-      return Padding(
-        padding: EdgeInsets.symmetric(vertical: 4 * uiScale),
-        child: AppCodeEditor(
-          controller: controller,
-          language: language,
-          readOnly: true,
-          initialFontSize: (initialFontSize ?? 12) * uiScale,
-          // 对齐 Aisupass 聊天代码块：正文 12、移动端最高 320、桌面 380。
-          readOnlyMaxHeight: (isCompact ? 320 : 380) * uiScale,
-          extraActions: extraActions,
-        ),
-      );
-    }
-
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 4 * uiScale),
-      child: AppCodeEditor(
-        controller: controller,
+      child: _ChatCodeBlock(
+        code: codeContent,
         language: language,
-        readOnly: true,
-        initialFontSize: (initialFontSize ?? 12) * uiScale,
-        readOnlyMaxHeight: (isCompact ? 320 : 380) * uiScale,
+        fontSize: (initialFontSize ?? 12) * uiScale,
+        // 对齐 Aisupass 聊天代码块：正文 12、移动端最高 320、桌面 380。
+        maxHeight: (isCompact ? 320 : 380) * uiScale,
         extraActions: extraActions,
       ),
     );
   }
 }
 
-/// 代码块控制器缓存。
+/// 聊天气泡里的只读代码块。
+///
+/// 每个代码块独占一个 [CodeLineEditingController]：re_editor 的控制器不能同时
+/// 挂在多个 CodeEditor 上——新编辑器 initState 接管 delegate 时会同步通知
+/// 旧编辑器，旧编辑器在 build 期间 setState，触发
+/// 「setState() or markNeedsBuild() called during build」。
+/// 解析成本由 [_CodeLinesCache] 承担，这里只基于缓存的行数据创建控制器。
+class _ChatCodeBlock extends HookWidget {
+  const _ChatCodeBlock({
+    required this.code,
+    required this.language,
+    required this.fontSize,
+    required this.maxHeight,
+    required this.extraActions,
+  });
+
+  final String code;
+  final String language;
+  final double fontSize;
+  final double maxHeight;
+  final List<Widget> extraActions;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = useMemoized(
+      () => CodeLineEditingController(
+        codeLines: CodeLines.from(_CodeLinesCache.obtain(code)),
+      ),
+      [code],
+    );
+    useEffect(
+      () => () {
+        // 延后到帧末释放：内容变化时子级 CodeEditor 会在本帧 didUpdateWidget
+        // 中从旧控制器 removeListener，立即 dispose 会抛「used after disposed」。
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => controller.dispose(),
+        );
+      },
+      [controller],
+    );
+    return AppCodeEditor(
+      controller: controller,
+      language: language,
+      readOnly: true,
+      initialFontSize: fontSize,
+      readOnlyMaxHeight: maxHeight,
+      extraActions: extraActions,
+    );
+  }
+}
+
+/// 代码块解析结果缓存。
 ///
 /// 流式输出期间 Markdown 数据每 24ms 变化一次，`MarkdownWidget` 会重新解析
 /// 整条消息并逐个调用 [AiCodeElementBuilder.visitElementAfter]；若每次都
-/// `CodeLineEditingController.fromText` 重新解析正文并分配 `CodeLines`，
-/// 长会话里所有历史代码块都会被逐帧重解析，这是聊天卡顿的直接来源之一。
+/// 从文本重新解析 `CodeLines`，长会话里所有历史代码块都会被逐帧重解析，
+/// 这是聊天卡顿的直接来源之一。
 ///
-/// 因此按代码内容做 LRU 缓存，让内容已稳定的历史代码块只解析一次。
-class _CodeControllerCache {
-  _CodeControllerCache._();
+/// 因此按代码内容做 LRU 缓存。注意缓存的是行数据而非控制器：控制器不可在
+/// 多个编辑器间共享（见 [_ChatCodeBlock]），行数据经 [CodeLines.from] 复制后
+/// 各自使用。
+class _CodeLinesCache {
+  _CodeLinesCache._();
 
   /// 最多缓存的代码块数量。屏幕上同时可见的代码块通常远少于该值。
   static const int maxEntries = 8;
 
-  static final Map<String, CodeLineEditingController> _entries =
-      <String, CodeLineEditingController>{};
+  static final Map<String, CodeLines> _entries = <String, CodeLines>{};
 
-  static CodeLineEditingController obtain(String content) {
+  static CodeLines obtain(String content) {
     final cached = _entries.remove(content);
     if (cached != null) {
       // 命中后重新插入，用 Map 的插入序维持「最近使用在末尾」的 LRU 语义。
@@ -160,16 +197,11 @@ class _CodeControllerCache {
       return cached;
     }
 
-    final controller = CodeLineEditingController.fromText(content);
-    _entries[content] = controller;
+    final lines = CodeLines.fromText(content);
+    _entries[content] = lines;
     if (_entries.length > maxEntries) {
-      // 淘汰最久未使用的一条。这里只解除缓存引用、不调用 dispose：
-      // 被淘汰的控制器可能仍挂在已渲染的 CodeEditor 上，一旦 dispose，
-      // 该编辑器之后的 addListener / notifyListeners 会抛
-      // 「used after being disposed」。仅丢弃引用与改造前「从不 dispose」
-      // 的行为一致，编辑器卸载后即可被正常回收。
       _entries.remove(_entries.keys.first);
     }
-    return controller;
+    return lines;
   }
 }
