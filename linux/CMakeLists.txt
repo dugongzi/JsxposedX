@@ -42,6 +42,10 @@ endif()
 function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_features(${TARGET} PUBLIC cxx_std_14)
   target_compile_options(${TARGET} PRIVATE -Wall -Werror)
+  # 新版 clang 把第三方头文件（如 flutter_secure_storage_linux 内置的 json.hpp）
+  # 中的 `operator""_json` 写法判为 -Wdeprecated-literal-operator，配合 -Werror 会直接编译失败，
+  # 这里显式关闭该诊断（注意必须放在 -Werror 之后才能覆盖）
+  target_compile_options(${TARGET} PRIVATE -Wno-deprecated-literal-operator)
   target_compile_options(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:-O3>")
   target_compile_definitions(${TARGET} PRIVATE "$<$<NOT:$<CONFIG:Debug>>:NDEBUG>")
 endfunction()
