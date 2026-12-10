@@ -399,7 +399,7 @@ class GetJniFunctionsToolHandler extends ApkReverseToolHandlerBase {
     final buffer = StringBuffer();
     buffer.writeln('共找到 ${jniFunctions.length} 个 JNI 函数：\n');
     for (final function in jniFunctions) {
-      buffer.writeln('${function.javaClass}.${function.javaMethod}');
+      buffer.writeln('${function.javaClassName}.${function.javaMethod}');
       buffer.writeln('  符号: ${function.symbolName}');
       buffer.writeln('  地址: 0x${function.address.toRadixString(16)}');
       buffer.writeln('  类型: ${function.isDynamic ? "动态注册" : "静态注册"}');

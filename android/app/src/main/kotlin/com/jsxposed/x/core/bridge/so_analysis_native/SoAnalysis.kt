@@ -241,7 +241,7 @@ class SoAnalysis(private val context: Context) {
             SoAnalysisJni.getJniFunctions(bytes).asSequence().take(MAX_RESULT_ENTRIES).map {
                 SoJniFunction(
                     symbolName = it.symbolName,
-                    javaClass = it.javaClass,
+                    javaClassName = it.javaClass,
                     javaMethod = it.javaMethod,
                     signature = it.signature,
                     address = it.address,

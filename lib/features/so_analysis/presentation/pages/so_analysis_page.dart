@@ -317,7 +317,7 @@ class _JniTab extends HookConsumerWidget {
                     ),
                   ),
                   subtitle: Text(
-                    '${fn.javaClass}\n0x${fn.address.toRadixString(16)}'
+                    '${fn.javaClassName}\n0x${fn.address.toRadixString(16)}'
                     '${fn.isDynamic ? ' • dynamic' : ' • static'}',
                     style: TextStyle(
                       fontSize: 10,
@@ -330,7 +330,7 @@ class _JniTab extends HookConsumerWidget {
                     tooltip: context.l10n.soAskAi,
                     onPressed: () {
                       final soName = soPath.split('/').last;
-                      final prompt = '分析 $soName 中的 JNI 函数 ${fn.symbolName}，对应 Java 方法 ${fn.javaClass}.${fn.javaMethod}，地址 0x${fn.address.toRadixString(16)}，请解释其用途并生成 Frida Hook 代码';
+                      final prompt = '分析 $soName 中的 JNI 函数 ${fn.symbolName}，对应 Java 方法 ${fn.javaClassName}.${fn.javaMethod}，地址 0x${fn.address.toRadixString(16)}，请解释其用途并生成 Frida Hook 代码';
                       ref.read(aiChatRuntimeProvider(packageName: packageName).notifier).send(prompt);
                       ToastMessage.show(context.l10n.soSentToAi(fn.symbolName));
                     },

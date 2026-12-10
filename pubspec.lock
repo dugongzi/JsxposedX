@@ -1037,7 +1037,7 @@ packages:
     source: hosted
     version: "1.13.0"
   meta:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: meta
       sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
@@ -1232,10 +1232,10 @@ packages:
     dependency: "direct main"
     description:
       name: pigeon
-      sha256: "5c2ac8dd19571590eaf4c178bf4a093b5646dc376d2d2619943ce2aa0aa860d0"
+      sha256: d7850c5b3edfc6ed16075f09433efc50aaaf21af52978e325a7dd73364852cc9
       url: "https://pub.dev"
     source: hosted
-    version: "30.0.4"
+    version: "27.3.2"
   platform:
     dependency: transitive
     description:

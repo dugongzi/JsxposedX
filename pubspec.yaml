@@ -1,4 +1,4 @@
-# ignore: package_names
+﻿# ignore: package_names
 name: JsxposedX
 description: "flutter for hook"
 
@@ -40,7 +40,9 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   flutter_cache_manager: ^3.4.1
   package_info_plus: ^9.0.0
-  pigeon: ^30.0.4
+  pigeon: 27.3.2
+  # Pigeon 27.x 生成的代码会 import package:meta/meta.dart，需显式声明依赖
+  meta: ^1.15.0
   flutter_screenutil: ^5.9.3
   freezed_annotation: ^3.1.0
   device_info_plus: ^12.3.0

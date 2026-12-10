@@ -76,7 +76,9 @@ class SoDependency {
 
 class SoJniFunction {
   final String symbolName;
-  final String javaClass;
+  // 不能命名为 javaClass：Pigeon 生成的 Kotlin 类里该属性会遮蔽 Any.javaClass，
+  // 导致生成的 equals() 出现 `other.javaClass != javaClass`（Class<Any> 与 String 比较）编译失败。
+  final String javaClassName;
   final String javaMethod;
   final String? signature;
   final int address;
@@ -84,7 +86,7 @@ class SoJniFunction {
 
   SoJniFunction({
     required this.symbolName,
-    required this.javaClass,
+    required this.javaClassName,
     required this.javaMethod,
     this.signature,
     required this.address,
