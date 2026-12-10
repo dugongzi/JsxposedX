@@ -165,16 +165,45 @@ class AiDatabase extends _$AiDatabase {
   ///
   /// 旧行只存到秒，微秒精度只保留在 payloadJson 的 ISO 时间串里；不回填的话，
   /// 同一秒内的历史消息依旧并列，排序还是错的。
+  ///
+  /// 本步在 v5「秒转文本」之前执行，此时 created_at 仍是 INTEGER 秒；而
+  /// [DriftDatabaseOptions.storeDateTimeAsText] 已开启，类型化 select 会把整数
+  /// 当文本解析 DateTime 而出错，导致迁移中断、库永久打不开。
+  /// 因此这里绕过类型映射，直接读写原始列值，且可安全重跑。
   Future<void> _backfillMessageCreatedAtMicros() async {
-    final rows = await select(aiMessageRecords).get();
+    final table = aiMessageRecords.actualTableName;
+    final idCol = aiMessageRecords.id.name;
+    final payloadCol = aiMessageRecords.payloadJson.name;
+    final createdAtCol = aiMessageRecords.createdAt.name;
+    final microsCol = aiMessageRecords.createdAtMicros.name;
+    final rows = await customSelect(
+      'SELECT "$idCol" AS id, "$payloadCol" AS payload, '
+      '"$createdAtCol" AS created FROM "$table"',
+    ).get();
     for (final row in rows) {
+      final payload = row.data['payload'];
       final micros =
-          _extractCreatedAtMicros(row.payloadJson) ??
-          row.createdAt.microsecondsSinceEpoch;
-      await (update(aiMessageRecords)
-            ..where((table) => table.id.equals(row.id)))
-          .write(AiMessageRecordsCompanion(createdAtMicros: Value(micros)));
+          (payload is String ? _extractCreatedAtMicros(payload) : null) ??
+          _rawCreatedAtMicros(row.data['created']) ??
+          0;
+      await customUpdate(
+        'UPDATE "$table" SET "$microsCol" = ? WHERE "$idCol" = ?',
+        variables: [
+          Variable<int>(micros),
+          Variable<String>(row.read<String>('id')),
+        ],
+        updates: {aiMessageRecords},
+      );
     }
+  }
+
+  /// 兼容 created_at 的两种历史存储：INTEGER（unix 秒）或 ISO-8601 文本。
+  static int? _rawCreatedAtMicros(Object? raw) {
+    if (raw is int) return raw * Duration.microsecondsPerSecond;
+    if (raw is String) {
+      return DateTime.tryParse(raw)?.toUtc().microsecondsSinceEpoch;
+    }
+    return null;
   }
 
   /// 从消息 payload 的 `createdAt`（ISO-8601，带微秒）取出 epoch micros。
@@ -300,6 +329,12 @@ class AiDatabase extends _$AiDatabase {
     );
   }
 
+  /// 查询表中是否已存在指定列，用于让加列迁移可重跑。
+  Future<bool> _hasColumn(String table, String column) async {
+    final rows = await customSelect('PRAGMA table_info("$table")').get();
+    return rows.any((row) => row.read<String>('name') == column);
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) async {
@@ -318,10 +353,18 @@ class AiDatabase extends _$AiDatabase {
         await _createScriptLogIndexes();
       }
       if (from < 4) {
-        await migrator.addColumn(
-          aiMessageRecords,
-          aiMessageRecords.createdAtMicros,
+        // 上次升级若在加列之后中断，列已存在但 user_version 未写入，
+        // 下次打开会重跑本步；先查列是否存在，保证可安全重跑。
+        final hasColumn = await _hasColumn(
+          aiMessageRecords.actualTableName,
+          aiMessageRecords.createdAtMicros.name,
         );
+        if (!hasColumn) {
+          await migrator.addColumn(
+            aiMessageRecords,
+            aiMessageRecords.createdAtMicros,
+          );
+        }
         await _backfillMessageCreatedAtMicros();
       }
       if (from < 5) {
