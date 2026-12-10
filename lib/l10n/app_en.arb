@@ -267,73 +267,58 @@
   "@repository": {
     "description": "Repository"
   },
-  "news": "News",
-  "@news": {
-    "description": "News tab"
+  "skills": "Skills",
+  "@skills": {
+    "description": "Skill tab title"
   },
-  "star": "Star",
-  "@star": {
-    "description": "Star tab"
+  "skillImport": "Import",
+  "@skillImport": {
+    "description": "Import skill button"
   },
-  "repositoryAccountInfo": "Account Info",
-  "@repositoryAccountInfo": {
-    "description": "Repository token login account info title"
+  "skillExport": "Export",
+  "@skillExport": {
+    "description": "Export skill button"
   },
-  "repositoryTokenLogin": "Token Login",
-  "@repositoryTokenLogin": {
-    "description": "Repository token login title"
+  "skillDelete": "Delete",
+  "@skillDelete": {
+    "description": "Delete skill button"
   },
-  "repositoryReplaceToken": "Replace Token",
-  "@repositoryReplaceToken": {
-    "description": "Repository replace token button"
+  "skillEmpty": "No skills yet",
+  "@skillEmpty": {
+    "description": "Empty skill list title"
   },
-  "repositoryTokenHint": "Enter token",
-  "@repositoryTokenHint": {
-    "description": "Repository token input hint"
+  "skillEmptyHint": "Tap import to add a ZIP skill package (must contain SKILL.md)",
+  "@skillEmptyHint": {
+    "description": "Empty skill list hint"
   },
-  "repositoryTokenEmpty": "Token cannot be empty",
-  "@repositoryTokenEmpty": {
-    "description": "Repository empty token prompt"
+  "skillImportSuccess": "Imported skill: {name}",
+  "@skillImportSuccess": {
+    "description": "Skill import success",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryVerifyAndLogin": "Verify & Login",
-  "@repositoryVerifyAndLogin": {
-    "description": "Repository token login confirm button"
+  "skillImportFailed": "Import failed: {error}",
+  "@skillImportFailed": {
+    "description": "Skill import failed",
+    "placeholders": {"error": {"type": "String"}}
   },
-  "repositoryTokenLoginSuccess": "Token login successful",
-  "@repositoryTokenLoginSuccess": {
-    "description": "Repository token login success prompt"
+  "skillExportFailed": "Export failed: {error}",
+  "@skillExportFailed": {
+    "description": "Skill export failed",
+    "placeholders": {"error": {"type": "String"}}
   },
-  "repositoryTokenInvalid": "Invalid or expired token",
-  "@repositoryTokenInvalid": {
-    "description": "Repository token login failed prompt"
+  "skillDeleteConfirm": "Delete skill \"{name}\"?",
+  "@skillDeleteConfirm": {
+    "description": "Skill delete confirm",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryUnnamedUser": "Unnamed User",
-  "@repositoryUnnamedUser": {
-    "description": "Repository unnamed user placeholder"
+  "skillOverwriteConfirm": "Skill \"{name}\" already exists. Overwrite?",
+  "@skillOverwriteConfirm": {
+    "description": "Skill overwrite confirm",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryMxid": "MXID",
-  "@repositoryMxid": {
-    "description": "Repository user MXID label"
-  },
-  "repositoryVip": "VIP",
-  "@repositoryVip": {
-    "description": "Repository user VIP label"
-  },
-  "repositoryVipActive": "Active",
-  "@repositoryVipActive": {
-    "description": "Repository user VIP active status"
-  },
-  "repositoryVipInactive": "Inactive",
-  "@repositoryVipInactive": {
-    "description": "Repository user VIP inactive status"
-  },
-  "repositoryFavoriteLoginRequired": "Login Required",
-  "@repositoryFavoriteLoginRequired": {
-    "description": "Repository favorites page login required title"
-  },
-  "repositoryFavoriteLoginHint": "Log in to view your favorites",
-  "@repositoryFavoriteLoginHint": {
-    "description": "Repository favorites page login required hint"
+  "skillExportSuccess": "Exported successfully",
+  "@skillExportSuccess": {
+    "description": "Skill export success"
   },
   "settings": "Settings",
   "@settings": {

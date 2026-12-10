@@ -6,8 +6,8 @@ import 'package:JsxposedX/core/providers/theme_provider.dart';
 import 'package:JsxposedX/core/utils/procedure_utils.dart';
 import 'package:JsxposedX/features/home/presentation/pages/tabs/home_tab.dart';
 import 'package:JsxposedX/features/home/presentation/pages/tabs/project_tab.dart';
-import 'package:JsxposedX/features/home/presentation/pages/tabs/repository_tab/repository_tab.dart';
 import 'package:JsxposedX/features/home/presentation/pages/tabs/settings_tab.dart';
+import 'package:JsxposedX/features/home/presentation/pages/tabs/skill_tab.dart';
 import 'package:JsxposedX/features/home/presentation/providers/check_query_provider.dart';
 import 'package:JsxposedX/features/home/presentation/utils/update_check_helper.dart';
 import 'package:JsxposedX/features/home/presentation/widgets/home_bottom_bar.dart';
@@ -44,7 +44,7 @@ class HomePage extends HookConsumerWidget {
     final pages = [
       const HomeTab(),
       const ProjectTab(),
-      const RepositoryTab(),
+      const SkillTab(),
       const SettingsTab(),
     ];
 
@@ -52,7 +52,7 @@ class HomePage extends HookConsumerWidget {
     final tabTitles = [
       context.l10n.home,
       context.l10n.project,
-      context.l10n.repository,
+      context.l10n.skills,
       context.l10n.settings,
     ];
 
@@ -68,9 +68,9 @@ class HomePage extends HookConsumerWidget {
         filledIcon: Icons.folder,
       ),
       HomeBottomNavItemData(
-        label: context.l10n.repository,
-        outlinedIcon: Icons.storage_outlined,
-        filledIcon: Icons.storage,
+        label: context.l10n.skills,
+        outlinedIcon: Icons.extension_outlined,
+        filledIcon: Icons.extension,
       ),
       HomeBottomNavItemData(
         label: context.l10n.settings,
@@ -201,6 +201,11 @@ class HomePage extends HookConsumerWidget {
                 );
               },
               icon: Icon(Icons.add),
+            ),
+            2 => IconButton(
+              tooltip: context.l10n.skillImport,
+              onPressed: () => SkillTab.importSkill(context, ref),
+              icon: const Icon(Icons.file_download_outlined),
             ),
             _ => SizedBox.shrink(),
           },

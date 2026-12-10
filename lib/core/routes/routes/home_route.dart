@@ -3,7 +3,6 @@ import 'package:JsxposedX/core/models/app_info.dart';
 import 'package:JsxposedX/features/ai/presentation/pages/ai_reverse_page.dart';
 import 'package:JsxposedX/features/ai/presentation/pages/file_viewer_page.dart';
 import 'package:JsxposedX/features/home/presentation/pages/desktop_home_page.dart';
-import 'package:JsxposedX/features/home/presentation/pages/tabs/repository_tab/pages/script_detail_page.dart';
 import 'package:JsxposedX/features/so_analysis/presentation/pages/so_analysis_page.dart';
 import 'package:JsxposedX/features/home/presentation/pages/home_page.dart';
 import 'package:JsxposedX/features/project/presentation/pages/crypto/crypto_audit_js_editor_page.dart';
@@ -40,7 +39,6 @@ class HomeRoute {
   static const aiApiManual = '/aiApiManual/:apiType';
   static const fridaApiManual = '/fridaApiManual';
   static const soAnalysis = '/soAnalysis/:packageName';
-  static const scriptDetail = '/scriptDetail/:id';
   static const fileViewer = '/fileViewer';
   static const login = 'login';
 
@@ -72,8 +70,6 @@ class HomeRoute {
 
   static String toSoAnalysis({required String packageName}) =>
       '/soAnalysis/$packageName';
-
-  static String toScriptDetail({required int id}) => '/scriptDetail/$id';
 
   static String toFileViewer({required String path}) => '/fileViewer';
 }
@@ -182,13 +178,6 @@ List<GoRoute> homeRoutes = [
         soPath: extra['soPath']!,
         packageName: packageName,
       );
-    },
-  ),
-  GoRoute(
-    path: HomeRoute.scriptDetail,
-    builder: (context, state) {
-      final id = state.pathParameters["id"]!;
-      return ScriptDetailPage(id: int.tryParse(id) ?? -1);
     },
   ),
   GoRoute(

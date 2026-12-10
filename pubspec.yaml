@@ -74,6 +74,8 @@ dependencies:
   permission_handler: ^11.3.1
   super_sliver_list: ^0.4.1
   material_ui: ^1.13.0
+  archive: ^4.7.1
+  yaml: ^3.1.4
 
 
 

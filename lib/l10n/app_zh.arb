@@ -267,73 +267,58 @@
   "@repository": {
     "description": "仓库"
   },
-  "news": "最新",
-  "@news": {
-    "description": "最新标签"
+  "skills": "技能",
+  "@skills": {
+    "description": "Skill Tab 标题"
   },
-  "star": "收藏",
-  "@star": {
-    "description": "收藏标签"
+  "skillImport": "导入",
+  "@skillImport": {
+    "description": "导入 Skill 按钮"
   },
-  "repositoryAccountInfo": "账号信息",
-  "@repositoryAccountInfo": {
-    "description": "仓库 Token 登录账号信息标题"
+  "skillExport": "导出",
+  "@skillExport": {
+    "description": "导出 Skill 按钮"
   },
-  "repositoryTokenLogin": "Token 登录",
-  "@repositoryTokenLogin": {
-    "description": "仓库 Token 登录标题"
+  "skillDelete": "删除",
+  "@skillDelete": {
+    "description": "删除 Skill 按钮"
   },
-  "repositoryReplaceToken": "更换 Token",
-  "@repositoryReplaceToken": {
-    "description": "仓库更换 Token 按钮"
+  "skillEmpty": "暂无技能",
+  "@skillEmpty": {
+    "description": "Skill 列表为空标题"
   },
-  "repositoryTokenHint": "请输入 Token",
-  "@repositoryTokenHint": {
-    "description": "仓库 Token 输入框提示"
+  "skillEmptyHint": "点击右上角导入 ZIP 技能包（需包含 SKILL.md）",
+  "@skillEmptyHint": {
+    "description": "Skill 列表为空提示"
   },
-  "repositoryTokenEmpty": "Token 不能为空",
-  "@repositoryTokenEmpty": {
-    "description": "仓库 Token 为空提示"
+  "skillImportSuccess": "已导入技能：{name}",
+  "@skillImportSuccess": {
+    "description": "Skill 导入成功提示",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryVerifyAndLogin": "验证并登录",
-  "@repositoryVerifyAndLogin": {
-    "description": "仓库 Token 登录确认按钮"
+  "skillImportFailed": "导入失败：{error}",
+  "@skillImportFailed": {
+    "description": "Skill 导入失败提示",
+    "placeholders": {"error": {"type": "String"}}
   },
-  "repositoryTokenLoginSuccess": "Token 登录成功",
-  "@repositoryTokenLoginSuccess": {
-    "description": "仓库 Token 登录成功提示"
+  "skillExportFailed": "导出失败：{error}",
+  "@skillExportFailed": {
+    "description": "Skill 导出失败提示",
+    "placeholders": {"error": {"type": "String"}}
   },
-  "repositoryTokenInvalid": "Token 无效或已失效",
-  "@repositoryTokenInvalid": {
-    "description": "仓库 Token 登录失败提示"
+  "skillDeleteConfirm": "确定删除技能「{name}」吗？",
+  "@skillDeleteConfirm": {
+    "description": "Skill 删除确认",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryUnnamedUser": "未命名用户",
-  "@repositoryUnnamedUser": {
-    "description": "仓库未命名用户占位"
+  "skillOverwriteConfirm": "技能「{name}」已存在，是否覆盖？",
+  "@skillOverwriteConfirm": {
+    "description": "Skill 覆盖确认",
+    "placeholders": {"name": {"type": "String"}}
   },
-  "repositoryMxid": "MXID",
-  "@repositoryMxid": {
-    "description": "仓库用户 MXID 标签"
-  },
-  "repositoryVip": "VIP",
-  "@repositoryVip": {
-    "description": "仓库用户 VIP 标签"
-  },
-  "repositoryVipActive": "已开通",
-  "@repositoryVipActive": {
-    "description": "仓库用户 VIP 已开通状态"
-  },
-  "repositoryVipInactive": "未开通",
-  "@repositoryVipInactive": {
-    "description": "仓库用户 VIP 未开通状态"
-  },
-  "repositoryFavoriteLoginRequired": "请先登录",
-  "@repositoryFavoriteLoginRequired": {
-    "description": "仓库收藏页未登录提示标题"
-  },
-  "repositoryFavoriteLoginHint": "登录后才能查看收藏内容",
-  "@repositoryFavoriteLoginHint": {
-    "description": "仓库收藏页未登录提示说明"
+  "skillExportSuccess": "导出成功",
+  "@skillExportSuccess": {
+    "description": "Skill 导出成功"
   },
   "settings": "设置",
   "@settings": {

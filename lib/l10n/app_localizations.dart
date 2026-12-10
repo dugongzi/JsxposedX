@@ -701,107 +701,77 @@ abstract class AppLocalizations {
   /// **'仓库'**
   String get repository;
 
-  /// 最新标签
+  /// Skill Tab 标题
   ///
   /// In zh, this message translates to:
-  /// **'最新'**
-  String get news;
+  /// **'技能'**
+  String get skills;
 
-  /// 收藏标签
+  /// 导入 Skill 按钮
   ///
   /// In zh, this message translates to:
-  /// **'收藏'**
-  String get star;
+  /// **'导入'**
+  String get skillImport;
 
-  /// 仓库 Token 登录账号信息标题
+  /// 导出 Skill 按钮
   ///
   /// In zh, this message translates to:
-  /// **'账号信息'**
-  String get repositoryAccountInfo;
+  /// **'导出'**
+  String get skillExport;
 
-  /// 仓库 Token 登录标题
+  /// 删除 Skill 按钮
   ///
   /// In zh, this message translates to:
-  /// **'Token 登录'**
-  String get repositoryTokenLogin;
+  /// **'删除'**
+  String get skillDelete;
 
-  /// 仓库更换 Token 按钮
+  /// Skill 列表为空标题
   ///
   /// In zh, this message translates to:
-  /// **'更换 Token'**
-  String get repositoryReplaceToken;
+  /// **'暂无技能'**
+  String get skillEmpty;
 
-  /// 仓库 Token 输入框提示
+  /// Skill 列表为空提示
   ///
   /// In zh, this message translates to:
-  /// **'请输入 Token'**
-  String get repositoryTokenHint;
+  /// **'点击右上角导入 ZIP 技能包（需包含 SKILL.md）'**
+  String get skillEmptyHint;
 
-  /// 仓库 Token 为空提示
+  /// Skill 导入成功提示
   ///
   /// In zh, this message translates to:
-  /// **'Token 不能为空'**
-  String get repositoryTokenEmpty;
+  /// **'已导入技能：{name}'**
+  String skillImportSuccess(String name);
 
-  /// 仓库 Token 登录确认按钮
+  /// Skill 导入失败提示
   ///
   /// In zh, this message translates to:
-  /// **'验证并登录'**
-  String get repositoryVerifyAndLogin;
+  /// **'导入失败：{error}'**
+  String skillImportFailed(String error);
 
-  /// 仓库 Token 登录成功提示
+  /// Skill 导出失败提示
   ///
   /// In zh, this message translates to:
-  /// **'Token 登录成功'**
-  String get repositoryTokenLoginSuccess;
+  /// **'导出失败：{error}'**
+  String skillExportFailed(String error);
 
-  /// 仓库 Token 登录失败提示
+  /// Skill 删除确认
   ///
   /// In zh, this message translates to:
-  /// **'Token 无效或已失效'**
-  String get repositoryTokenInvalid;
+  /// **'确定删除技能「{name}」吗？'**
+  String skillDeleteConfirm(String name);
 
-  /// 仓库未命名用户占位
+  /// Skill 覆盖确认
   ///
   /// In zh, this message translates to:
-  /// **'未命名用户'**
-  String get repositoryUnnamedUser;
+  /// **'技能「{name}」已存在，是否覆盖？'**
+  String skillOverwriteConfirm(String name);
 
-  /// 仓库用户 MXID 标签
+  /// Skill 导出成功
   ///
   /// In zh, this message translates to:
-  /// **'MXID'**
-  String get repositoryMxid;
-
-  /// 仓库用户 VIP 标签
-  ///
-  /// In zh, this message translates to:
-  /// **'VIP'**
-  String get repositoryVip;
-
-  /// 仓库用户 VIP 已开通状态
-  ///
-  /// In zh, this message translates to:
-  /// **'已开通'**
-  String get repositoryVipActive;
-
-  /// 仓库用户 VIP 未开通状态
-  ///
-  /// In zh, this message translates to:
-  /// **'未开通'**
-  String get repositoryVipInactive;
-
-  /// 仓库收藏页未登录提示标题
-  ///
-  /// In zh, this message translates to:
-  /// **'请先登录'**
-  String get repositoryFavoriteLoginRequired;
-
-  /// 仓库收藏页未登录提示说明
-  ///
-  /// In zh, this message translates to:
-  /// **'登录后才能查看收藏内容'**
-  String get repositoryFavoriteLoginHint;
+  /// **'导出成功'**
+  String get skillExportSuccess;
 
   /// 设置页面
   ///

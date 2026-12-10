@@ -338,55 +338,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repository => 'Repository';
 
   @override
-  String get news => 'News';
+  String get skills => 'Skills';
 
   @override
-  String get star => 'Star';
+  String get skillImport => 'Import';
 
   @override
-  String get repositoryAccountInfo => 'Account Info';
+  String get skillExport => 'Export';
 
   @override
-  String get repositoryTokenLogin => 'Token Login';
+  String get skillDelete => 'Delete';
 
   @override
-  String get repositoryReplaceToken => 'Replace Token';
+  String get skillEmpty => 'No skills yet';
 
   @override
-  String get repositoryTokenHint => 'Enter token';
+  String get skillEmptyHint =>
+      'Tap import to add a ZIP skill package (must contain SKILL.md)';
 
   @override
-  String get repositoryTokenEmpty => 'Token cannot be empty';
+  String skillImportSuccess(String name) {
+    return 'Imported skill: $name';
+  }
 
   @override
-  String get repositoryVerifyAndLogin => 'Verify & Login';
+  String skillImportFailed(String error) {
+    return 'Import failed: $error';
+  }
 
   @override
-  String get repositoryTokenLoginSuccess => 'Token login successful';
+  String skillExportFailed(String error) {
+    return 'Export failed: $error';
+  }
 
   @override
-  String get repositoryTokenInvalid => 'Invalid or expired token';
+  String skillDeleteConfirm(String name) {
+    return 'Delete skill \"$name\"?';
+  }
 
   @override
-  String get repositoryUnnamedUser => 'Unnamed User';
+  String skillOverwriteConfirm(String name) {
+    return 'Skill \"$name\" already exists. Overwrite?';
+  }
 
   @override
-  String get repositoryMxid => 'MXID';
-
-  @override
-  String get repositoryVip => 'VIP';
-
-  @override
-  String get repositoryVipActive => 'Active';
-
-  @override
-  String get repositoryVipInactive => 'Inactive';
-
-  @override
-  String get repositoryFavoriteLoginRequired => 'Login Required';
-
-  @override
-  String get repositoryFavoriteLoginHint => 'Log in to view your favorites';
+  String get skillExportSuccess => 'Exported successfully';
 
   @override
   String get settings => 'Settings';

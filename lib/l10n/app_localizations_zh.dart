@@ -325,55 +325,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repository => '仓库';
 
   @override
-  String get news => '最新';
+  String get skills => '技能';
 
   @override
-  String get star => '收藏';
+  String get skillImport => '导入';
 
   @override
-  String get repositoryAccountInfo => '账号信息';
+  String get skillExport => '导出';
 
   @override
-  String get repositoryTokenLogin => 'Token 登录';
+  String get skillDelete => '删除';
 
   @override
-  String get repositoryReplaceToken => '更换 Token';
+  String get skillEmpty => '暂无技能';
 
   @override
-  String get repositoryTokenHint => '请输入 Token';
+  String get skillEmptyHint => '点击右上角导入 ZIP 技能包（需包含 SKILL.md）';
 
   @override
-  String get repositoryTokenEmpty => 'Token 不能为空';
+  String skillImportSuccess(String name) {
+    return '已导入技能：$name';
+  }
 
   @override
-  String get repositoryVerifyAndLogin => '验证并登录';
+  String skillImportFailed(String error) {
+    return '导入失败：$error';
+  }
 
   @override
-  String get repositoryTokenLoginSuccess => 'Token 登录成功';
+  String skillExportFailed(String error) {
+    return '导出失败：$error';
+  }
 
   @override
-  String get repositoryTokenInvalid => 'Token 无效或已失效';
+  String skillDeleteConfirm(String name) {
+    return '确定删除技能「$name」吗？';
+  }
 
   @override
-  String get repositoryUnnamedUser => '未命名用户';
+  String skillOverwriteConfirm(String name) {
+    return '技能「$name」已存在，是否覆盖？';
+  }
 
   @override
-  String get repositoryMxid => 'MXID';
-
-  @override
-  String get repositoryVip => 'VIP';
-
-  @override
-  String get repositoryVipActive => '已开通';
-
-  @override
-  String get repositoryVipInactive => '未开通';
-
-  @override
-  String get repositoryFavoriteLoginRequired => '请先登录';
-
-  @override
-  String get repositoryFavoriteLoginHint => '登录后才能查看收藏内容';
+  String get skillExportSuccess => '导出成功';
 
   @override
   String get settings => '设置';
