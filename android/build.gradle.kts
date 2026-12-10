@@ -42,6 +42,12 @@ subprojects {
         }
         extensions.findByType(com.android.build.api.dsl.LibraryExtension::class.java)?.apply {
             testOptions.unitTests.isIncludeAndroidResources = false
+            // fluttertoast 8.2.14 等老插件把 compileSdk 写死为 33，构建 release 变体时
+            // AAR metadata 检查（androidx.fragment 1.7.1 / window 1.2.0 等要求 >=34）会直接失败，
+            // 这里把插件库的 compileSdk 统一抬到 35（只影响编译期，不改 minSdk/targetSdk）
+            if ((compileSdk ?: 0) < 35) {
+                compileSdk = 35
+            }
         }
     }
 
