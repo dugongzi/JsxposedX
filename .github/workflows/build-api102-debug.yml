@@ -1,0 +1,74 @@
+name: Build API102 Debug (Fix Branch)
+
+on:
+  push:
+    branches:
+      - fix/jadx-android-package-null
+    paths:
+      - '.github/workflows/build-api102-debug.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: '3.50.2'
+  JAVA_VERSION: '17'
+  ANDROID_TARGET_PLATFORMS: 'android-arm,android-arm64'
+
+jobs:
+  build-api102-debug:
+    name: Android api102 debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout fix branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/jadx-android-package-null
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Install CMake 3.22.1
+        run: sdkmanager --install "cmake;3.22.1"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Resolve Flutter packages
+        run: flutter pub get
+
+      - name: Generate Pigeon code
+        run: ./.buildScript/pigen_watch.sh --once
+
+      - name: Build API102 debug APK
+        run: |
+          flutter build apk \
+            --flavor api102 \
+            --debug \
+            --target-platform ${{ env.ANDROID_TARGET_PLATFORMS }}
+
+      - name: Show APK outputs
+        run: ls -lh build/app/outputs/flutter-apk/
+
+      - name: Upload API102 debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-api102-debug
+          path: build/app/outputs/flutter-apk/*.apk
+          if-no-files-found: error
+          retention-days: 30
