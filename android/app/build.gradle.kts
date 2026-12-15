@@ -160,8 +160,9 @@ dependencies {
     implementation("wang.harlon.quickjs:wrapper-android:3.2.0")
 
     // DEX decompilation
-    implementation("io.github.skylot:jadx-core:1.5.1") { isTransitive = true }
-    implementation("io.github.skylot:jadx-dex-input:1.5.1") { isTransitive = true }
+    // Patched JADX build: avoids Class.getPackage() returning null on Android.
+    implementation("com.github.whidpdonk-lgtm.jadx:jadx-core:0428048337055763e24d33d93d82874b09a42f2a") { isTransitive = true }
+    implementation("com.github.whidpdonk-lgtm.jadx:jadx-dex-input:0428048337055763e24d33d93d82874b09a42f2a") { isTransitive = true }
     implementation("org.smali:baksmali:2.5.2")
     implementation("org.smali:dexlib2:2.5.2")
     add("api100CompileOnly", project(":libxposed:api"))
