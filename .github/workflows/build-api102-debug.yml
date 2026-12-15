@@ -6,6 +6,7 @@ on:
       - fix/jadx-android-package-null
     paths:
       - '.github/workflows/build-api102-debug.yml'
+      - 'android/app/build.gradle.kts'
   workflow_dispatch:
 
 permissions:
