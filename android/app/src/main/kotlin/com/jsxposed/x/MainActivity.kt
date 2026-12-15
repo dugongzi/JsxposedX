@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import com.jsxposed.x.bridge.DesktopBridgeMessengerHolder
 import com.jsxposed.x.bridge.DesktopConnectionReporter
@@ -18,30 +19,42 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val TAG = "FINDBUGS"
+        private const val STARTUP_TAG = "JSX_STARTUP"
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        val startedAt = SystemClock.elapsedRealtime()
         super.configureFlutterEngine(flutterEngine)
-        Log.d(TAG, "========== MainActivity.configureFlutterEngine ==========")
+        Log.i(STARTUP_TAG, "configureFlutterEngine: super=${SystemClock.elapsedRealtime() - startedAt}ms")
+
+        var stageStartedAt = SystemClock.elapsedRealtime()
         NativeProvider.registerAll(this, flutterEngine.dartExecutor.binaryMessenger)
+        Log.i(STARTUP_TAG, "NativeProvider.registerAll=${SystemClock.elapsedRealtime() - stageStartedAt}ms")
+
+        stageStartedAt = SystemClock.elapsedRealtime()
         DesktopConnectionReporter.attach(flutterEngine.dartExecutor.binaryMessenger)
         DesktopBridgeMessengerHolder.attach(flutterEngine.dartExecutor.binaryMessenger)
+        Log.i(STARTUP_TAG, "Desktop bridge messenger attach=${SystemClock.elapsedRealtime() - stageStartedAt}ms")
         Log.d(TAG, "NativeProvider registered")
     }
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        val startedAt = SystemClock.elapsedRealtime()
         super.onCreate(savedInstanceState)
+        Log.i(STARTUP_TAG, "MainActivity.onCreate super total=${SystemClock.elapsedRealtime() - startedAt}ms")
         Log.d(TAG, "MainActivity.onCreate")
         startDesktopBridgeService()
     }
 
     private fun startDesktopBridgeService() {
+        val startedAt = SystemClock.elapsedRealtime()
         val serviceIntent = Intent(this, DesktopBridgeForegroundService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             startForegroundService(serviceIntent)
         } else {
             startService(serviceIntent)
         }
+        Log.i(STARTUP_TAG, "startDesktopBridgeService call=${SystemClock.elapsedRealtime() - startedAt}ms")
         Log.d(TAG, "Desktop bridge service started")
     }
 
