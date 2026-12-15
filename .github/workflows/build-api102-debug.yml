@@ -7,6 +7,10 @@ on:
     paths:
       - '.github/workflows/build-api102-debug.yml'
       - 'android/app/build.gradle.kts'
+      - 'android/app/src/main/kotlin/com/jsxposed/x/App.kt'
+      - 'android/app/src/main/kotlin/com/jsxposed/x/MainActivity.kt'
+      - 'android/app/src/main/kotlin/com/jsxposed/x/DesktopBridgeForegroundService.kt'
+      - 'lib/main.dart'
   workflow_dispatch:
 
 permissions:
