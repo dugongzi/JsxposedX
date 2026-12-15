@@ -18,8 +18,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+final Stopwatch _startupStopwatch = Stopwatch()..start();
+
+void _logStartup(String stage) {
+  debugPrint('[JSX_STARTUP] $stage at ${_startupStopwatch.elapsedMilliseconds}ms');
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _logStartup('Flutter main entered');
   // PC 端使用独立启动链，与手机端 Android 原生业务完全隔离
   if (isDesktopPlatform) {
     runApp(const ProviderScope(child: DesktopApp()));
@@ -30,6 +37,7 @@ Future<void> main() async {
   // 注意：WebSocket 服务器现在由前台服务中的原生实现托管，不再在主 Activity 中启动 Dart 版本
   final container = ProviderContainer();
   setupDesktopBridgeHandler(container);
+  _logStartup('Desktop bridge handler registered');
   // 监听原生前台服务上报的连接数，首页据此显示电脑端连接状态
   const desktopConnectionChannel = MethodChannel('com.jsxposed.x/desktop_connection');
   desktopConnectionChannel.setMethodCallHandler((call) async {
@@ -39,6 +47,7 @@ Future<void> main() async {
     }
   });
   
+  _logStartup('Before runApp');
   runApp(UncontrolledProviderScope(
     container: container,
     child: const MainApp(),
@@ -74,6 +83,10 @@ class _MainAppState extends ConsumerState<MainApp> {
   @override
   void initState() {
     super.initState();
+    _logStartup('MainApp.initState');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _logStartup('First Flutter frame rendered');
+    });
     unawaited(ref.read(scriptLogRepositoryProvider).recoverInterruptedRuns());
   }
 
