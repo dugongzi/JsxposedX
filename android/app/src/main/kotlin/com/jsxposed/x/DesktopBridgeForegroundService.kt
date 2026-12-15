@@ -29,6 +29,7 @@ class DesktopBridgeForegroundService : Service() {
 
     companion object {
         private const val TAG = "DesktopBridgeService"
+        private const val STARTUP_TAG = "JSX_STARTUP"
         private const val CHANNEL_ID = "desktop_bridge"
         private const val NOTIFICATION_ID = 1001
 
@@ -46,26 +47,39 @@ class DesktopBridgeForegroundService : Service() {
     private var shellSession: NativeShellSession? = null
 
     override fun onCreate() {
+        val startedAt = android.os.SystemClock.elapsedRealtime()
         super.onCreate()
         Log.d(TAG, "Service onCreate")
         val appContext = applicationContext
+        var stageStartedAt = android.os.SystemClock.elapsedRealtime()
         statusManagement = StatusManagement(appContext)
+        Log.i(STARTUP_TAG, "Service StatusManagement init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
+        stageStartedAt = android.os.SystemClock.elapsedRealtime()
         project = Project(appContext)
+        Log.i(STARTUP_TAG, "Service Project init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
+        stageStartedAt = android.os.SystemClock.elapsedRealtime()
         pinia = Pinia(appContext)
-        // 原生后台能力：broadcast 委托给 WebSocket 服务器（可能尚未启动，回调动态取值）
+        Log.i(STARTUP_TAG, "Service Pinia init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
+        stageStartedAt = android.os.SystemClock.elapsedRealtime()
         logHistory = NativeLogHistory(appContext)
         shellSession = NativeShellSession { event, payload -> webSocketServer?.broadcast(event, payload) }
         consoleCenter = NativeConsoleCenter { event, payload -> webSocketServer?.broadcast(event, payload) }
+        Log.i(STARTUP_TAG, "Service console/log/shell init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
+        stageStartedAt = android.os.SystemClock.elapsedRealtime()
         createNotificationChannel()
+        Log.i(STARTUP_TAG, "Service notification channel init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
+        Log.i(STARTUP_TAG, "Service.onCreate total=${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val startedAt = android.os.SystemClock.elapsedRealtime()
         Log.d(TAG, "Service onStartCommand")
-
         val notification = createNotification()
         startForeground(NOTIFICATION_ID, notification)
-
+        Log.i(STARTUP_TAG, "Service startForeground=${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
+        val serverStartedAt = android.os.SystemClock.elapsedRealtime()
         startWebSocketServer()
+        Log.i(STARTUP_TAG, "Service startWebSocketServer=${android.os.SystemClock.elapsedRealtime() - serverStartedAt}ms")
 
         return START_STICKY
     }
