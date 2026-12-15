@@ -55,6 +55,13 @@ jobs:
       - name: Generate Pigeon code
         run: ./.buildScript/pigen_watch.sh --once
 
+      - name: Diagnose JCommander dependency paths
+        working-directory: android
+        run: |
+          ./gradlew :app:dependencyInsight \
+            --configuration api102DebugRuntimeClasspath \
+            --dependency jcommander
+
       - name: Build API102 debug APK
         run: |
           flutter build apk \
