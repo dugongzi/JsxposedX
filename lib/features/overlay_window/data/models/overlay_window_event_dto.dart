@@ -65,6 +65,7 @@ abstract class OverlayWindowEventDto with _$OverlayWindowEventDto {
   }
 
   static OverlayWindowEventType? _eventTypeFromRaw(Object? raw) {
+    if (raw is OverlayWindowEventType) return raw;
     return switch (raw?.toString()) {
       'bubbleTap' => OverlayWindowEventType.bubbleTap,
       'bubbleDragEnd' => OverlayWindowEventType.bubbleDragEnd,

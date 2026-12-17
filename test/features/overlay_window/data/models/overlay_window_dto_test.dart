@@ -1,4 +1,3 @@
-
 import 'package:JsxposedX/features/overlay_window/data/models/overlay_host_layout_dto.dart';
 import 'package:JsxposedX/features/overlay_window/data/models/overlay_window_event_dto.dart';
 import 'package:JsxposedX/features/overlay_window/data/models/overlay_window_payload_dto.dart';
@@ -12,6 +11,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('OverlayWindowPayloadDto', () {
+    test('parses the serialized display mode name', () {
+      final dto = OverlayWindowPayloadDto.fromRaw({
+        'sceneId': 7,
+        'displayMode': 'panel',
+      });
+      expect(dto.displayMode, OverlayWindowDisplayMode.panel);
+      expect(OverlayWindowPayloadDto.fromRaw(dto.toRaw()), dto);
+    });
+
     test('parses payload map and serializes back', () {
       final dto = OverlayWindowPayloadDto.fromRaw(<String, dynamic>{
         'sceneId': 7,
@@ -59,6 +67,24 @@ void main() {
   });
 
   group('OverlayWindowEventDto', () {
+    test('parses serialized event names and rejects unknown events', () {
+      expect(
+        OverlayWindowEventDto.maybeFromRaw({'event': 'bubbleTap'})?.type,
+        OverlayWindowEventType.bubbleTap,
+      );
+      final drag = OverlayWindowEventDto.maybeFromRaw({
+        'event': 'bubbleDragEnd',
+        'x': 12.5,
+        'y': 30,
+      });
+      expect(drag?.toEntity().hostPosition, const Offset(12.5, 30));
+      expect(OverlayWindowEventDto.maybeFromRaw({'event': 'unknown'}), isNull);
+      expect(
+        OverlayWindowEventDto.maybeFromRaw({'event': 'bubbleDragEnd'}),
+        isNull,
+      );
+    });
+
     test('parses bubble tap event', () {
       final event = OverlayWindowEventDto.maybeFromRaw(<String, dynamic>{
         'event': OverlayWindowEventType.bubbleTap,

@@ -136,8 +136,11 @@ void main() {
             .toList();
 
         // 空对话应直接以网关错误失败，而不是误报 protocolTruncated。
-        expect(values, hasLength(1));
+        expect(values, hasLength(2));
+        expect(values.first, isA<AiResponseStarted>());
         final failure = values.whereType<AiResponseFailed>().single;
+        expect(values.last, same(failure));
+        expect(failure.failure.code, AiFailureCode.serverFailure);
         expect(failure.failure.messageKey, contains('account balance'));
       },
     );

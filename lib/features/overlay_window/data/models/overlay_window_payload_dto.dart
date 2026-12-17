@@ -93,6 +93,7 @@ abstract class OverlayWindowPayloadDto with _$OverlayWindowPayloadDto {
   }
 
   static OverlayWindowDisplayMode _displayModeFromRaw(Object? raw) {
+    if (raw is OverlayWindowDisplayMode) return raw;
     return raw?.toString() == OverlayWindowDisplayMode.panel.name
         ? OverlayWindowDisplayMode.panel
         : OverlayWindowDisplayMode.bubble;

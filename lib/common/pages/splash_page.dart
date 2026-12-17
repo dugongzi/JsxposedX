@@ -55,7 +55,10 @@ class SplashPage extends HookConsumerWidget {
 
       // 1秒后显示跳过按钮
       Future.microtask(() async {
-        versionName.value = await ProcedureUtils.getVersionName();
+        final version = await ProcedureUtils.getVersionName();
+        if (!isCancelled && context.mounted) {
+          versionName.value = version;
+        }
       });
 
       Future.delayed(const Duration(seconds: 1), () {

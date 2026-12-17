@@ -62,16 +62,20 @@ void main() {
       };
       for (final r in registrations) {
         if (retryableSoNames.contains(r.definition.name)) {
-          expect(r.retryable, isTrue,
-              reason: '${r.definition.name} should be retryable');
+          expect(
+            r.retryable,
+            isTrue,
+            reason: '${r.definition.name} should be retryable',
+          );
         }
       }
     });
 
     test('generate_so_hook is pure danger level', () {
       final registrations = AiToolRegistry.apkReverse(includeSoTools: true);
-      final gen =
-          registrations.firstWhere((r) => r.definition.name == 'generate_so_hook');
+      final gen = registrations.firstWhere(
+        (r) => r.definition.name == 'generate_so_hook',
+      );
       expect(gen.danger, AiToolDangerLevel.pure);
       expect(gen.timeout, const Duration(seconds: 10));
     });
@@ -91,8 +95,10 @@ void main() {
 
     test('categoryOf returns correct category', () {
       expect(AiToolRegistry.categoryOf('get_manifest'), AiToolCategory.reverse);
-      expect(AiToolRegistry.categoryOf('generate_so_hook'),
-          AiToolCategory.reverse);
+      expect(
+        AiToolRegistry.categoryOf('generate_so_hook'),
+        AiToolCategory.reverse,
+      );
     });
 
     test('categoryOf returns null for unknown tool', () {
@@ -101,7 +107,10 @@ void main() {
 
     test('dangerOf returns correct danger level', () {
       expect(AiToolRegistry.dangerOf('get_manifest'), AiToolDangerLevel.read);
-      expect(AiToolRegistry.dangerOf('generate_so_hook'), AiToolDangerLevel.pure);
+      expect(
+        AiToolRegistry.dangerOf('generate_so_hook'),
+        AiToolDangerLevel.pure,
+      );
     });
 
     test('dangerOf returns read as default for unknown tool', () {
@@ -119,17 +128,33 @@ void main() {
     test('every handler name matches its definition name', () {
       for (final r in AiToolRegistry.apkReverse()) {
         final byName = AiToolRegistry.byName(r.definition.name);
-        expect(byName, isNotNull,
-            reason: '${r.definition.name} not found via byName');
+        expect(
+          byName,
+          isNotNull,
+          reason: '${r.definition.name} not found via byName',
+        );
         expect(byName!.definition.name, r.definition.name);
       }
     });
   });
 
   group('AiToolRegistry scriptLifecycle()', () {
-    test('registers exactly 8 tools', () {
+    test('registers the script lifecycle tools including persisted logs', () {
       final registrations = AiToolRegistry.scriptLifecycle();
-      expect(registrations.length, 8);
+      expect(
+        registrations.map((tool) => tool.definition.name),
+        unorderedEquals([
+          'get_script_logs',
+          'generate_xposed_hook',
+          'generate_frida_hook',
+          'validate_script',
+          'save_script',
+          'list_scripts',
+          'toggle_script',
+          'read_script',
+          'delete_script',
+        ]),
+      );
     });
 
     test('all script tools are categorized as scriptLifecycle', () {
@@ -139,16 +164,19 @@ void main() {
     });
 
     test('generate tools are pure', () {
-      expect(AiToolRegistry.dangerOf('generate_xposed_hook'),
-          AiToolDangerLevel.pure);
-      expect(AiToolRegistry.dangerOf('generate_frida_hook'),
-          AiToolDangerLevel.pure);
+      expect(
+        AiToolRegistry.dangerOf('generate_xposed_hook'),
+        AiToolDangerLevel.pure,
+      );
+      expect(
+        AiToolRegistry.dangerOf('generate_frida_hook'),
+        AiToolDangerLevel.pure,
+      );
     });
 
     test('save_script and toggle_script are write', () {
       expect(AiToolRegistry.dangerOf('save_script'), AiToolDangerLevel.write);
-      expect(
-          AiToolRegistry.dangerOf('toggle_script'), AiToolDangerLevel.write);
+      expect(AiToolRegistry.dangerOf('toggle_script'), AiToolDangerLevel.write);
     });
 
     test('list_scripts is read', () {
@@ -157,22 +185,31 @@ void main() {
 
     test('validate_script is pure', () {
       expect(
-          AiToolRegistry.dangerOf('validate_script'), AiToolDangerLevel.pure);
+        AiToolRegistry.dangerOf('validate_script'),
+        AiToolDangerLevel.pure,
+      );
     });
 
     test('script tools present in _allByName lookup', () {
       for (final r in AiToolRegistry.scriptLifecycle()) {
         final byName = AiToolRegistry.byName(r.definition.name);
-        expect(byName, isNotNull,
-            reason: '${r.definition.name} not found via byName');
+        expect(
+          byName,
+          isNotNull,
+          reason: '${r.definition.name} not found via byName',
+        );
       }
     });
 
     test('categoryOf works for script tools', () {
-      expect(AiToolRegistry.categoryOf('generate_xposed_hook'),
-          AiToolCategory.scriptLifecycle);
-      expect(AiToolRegistry.categoryOf('save_script'),
-          AiToolCategory.scriptLifecycle);
+      expect(
+        AiToolRegistry.categoryOf('generate_xposed_hook'),
+        AiToolCategory.scriptLifecycle,
+      );
+      expect(
+        AiToolRegistry.categoryOf('save_script'),
+        AiToolCategory.scriptLifecycle,
+      );
     });
   });
 }

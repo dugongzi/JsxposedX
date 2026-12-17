@@ -30,6 +30,21 @@ void main() {
         hasMatchingSearchSessionProvider.overrideWith(
           (ref) => ref.watch(_hasMatchingSearchSessionStateProvider),
         ),
+        currentSearchResultsProvider.overrideWith(
+          (ref) => AsyncData([_searchResult(address: 0x1000)]),
+        ),
+        currentSearchResultLivePreviewsProvider.overrideWith(
+          (ref) async => <int, MemoryValuePreview>{},
+        ),
+        currentBrowseResultLivePreviewsProvider.overrideWith(
+          (ref) async => <int, MemoryValuePreview>{},
+        ),
+        currentSavedItemLivePreviewsProvider.overrideWith(
+          (ref) async => <int, MemoryValuePreview>{},
+        ),
+        currentSavedInstructionPreviewsProvider.overrideWith(
+          (ref) async => <int, MemoryInstructionPreview>{},
+        ),
         currentBrowseResultsProvider.overrideWith(
           (ref) => ref.watch(_browseResultsStateProvider),
         ),

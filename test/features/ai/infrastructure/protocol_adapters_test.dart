@@ -17,7 +17,7 @@ void main() {
             {'kind': 'image', 'file_name': 'sample.png', 'mime_type': 'image/png', 'size': 3, 'data_base64': 'YWJj'},
           ],
         })}';
-    final request = _request(providerId: 'openai').copyWith(
+    final request = _request(providerId: 'openai', visionInput: true).copyWith(
       messages: [
         AiMessage(
           id: 'image-user',
@@ -77,6 +77,42 @@ void main() {
       expect(failure.messageKey, '模型暂不支持该接口');
     },
   );
+
+  test('keeps image data out of requests to text-only models', () {
+    final encoded =
+        '[ai_multimodal_v1]${jsonEncode({
+          'text': 'inspect this',
+          'attachments': [
+            {'kind': 'image', 'file_name': 'sample.png', 'mime_type': 'image/png', 'size': 3, 'data_base64': 'YWJj'},
+          ],
+        })}';
+    final adapters = [
+      const OpenAiChatAdapter(),
+      const OpenAiResponsesAdapter(),
+      const AnthropicMessagesAdapter(),
+    ];
+    for (final adapter in adapters) {
+      final prepared = adapter.prepare(
+        _request(providerId: 'test').copyWith(
+          messages: [
+            AiMessage(
+              id: 'image-user',
+              conversationId: 'conversation',
+              role: AiMessageRole.user,
+              parts: [AiContentPart.text(encoded)],
+              createdAt: _epoch,
+            ),
+          ],
+        ),
+        context: _adapterContext('test', adapter.id),
+      );
+      final body = jsonEncode(prepared.body);
+      expect(body, contains('inspect this'), reason: adapter.id);
+      expect(body, isNot(contains('YWJj')), reason: adapter.id);
+      expect(body, isNot(contains('image_url')), reason: adapter.id);
+      expect(body, isNot(contains('input_image')), reason: adapter.id);
+    }
+  });
 
   test('keeps error detail from an OpenAI Responses failure event', () async {
     final payload = jsonEncode({
@@ -422,7 +458,11 @@ AiAdapterContext _adapterContext(String providerId, String adapterId) {
   );
 }
 
-AiRequest _request({required String providerId, bool includeSystem = false}) {
+AiRequest _request({
+  required String providerId,
+  bool includeSystem = false,
+  bool visionInput = false,
+}) {
   return AiRequest(
     requestId: 'request',
     connection: AiProviderConnection(
@@ -431,11 +471,15 @@ AiRequest _request({required String providerId, bool includeSystem = false}) {
       displayName: providerId,
       baseUri: Uri.parse('https://example.test/v1/'),
     ),
-    model: const AiModelDefinition(
+    model: AiModelDefinition(
       id: 'model',
       connectionId: 'connection',
       displayName: 'Model',
-      capabilities: AiModelCapabilities(streaming: true, toolCalling: true),
+      capabilities: AiModelCapabilities(
+        streaming: true,
+        toolCalling: true,
+        visionInput: visionInput,
+      ),
       limits: AiModelLimits(maxOutputTokens: 1024),
     ),
     messages: [

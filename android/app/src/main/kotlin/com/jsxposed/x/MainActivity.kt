@@ -16,6 +16,7 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingLsposedCheck: Runnable? = null
+    private var desktopBridgeStartRequested = false
 
     companion object {
         private const val TAG = "FINDBUGS"
@@ -43,7 +44,18 @@ class MainActivity : FlutterActivity() {
         super.onCreate(savedInstanceState)
         Log.i(STARTUP_TAG, "MainActivity.onCreate super total=${SystemClock.elapsedRealtime() - startedAt}ms")
         Log.d(TAG, "MainActivity.onCreate")
-        startDesktopBridgeService()
+    }
+
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
+        // Cold engine startup can block the main loop beyond the foreground-service deadline.
+        // Request the service once the first frame is visible and the loop can create it.
+        if (!desktopBridgeStartRequested) {
+            desktopBridgeStartRequested = true
+            mainHandler.post {
+                if (!isFinishing && !isDestroyed) startDesktopBridgeService()
+            }
+        }
     }
 
     private fun startDesktopBridgeService() {

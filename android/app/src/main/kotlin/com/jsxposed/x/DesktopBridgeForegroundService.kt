@@ -49,6 +49,10 @@ class DesktopBridgeForegroundService : Service() {
     override fun onCreate() {
         val startedAt = android.os.SystemClock.elapsedRealtime()
         super.onCreate()
+        // Complete foreground promotion before initialization or another main-loop task.
+        createNotificationChannel()
+        startForeground(NOTIFICATION_ID, createNotification())
+        Log.i(STARTUP_TAG, "Service startForeground=${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
         Log.d(TAG, "Service onCreate")
         val appContext = applicationContext
         var stageStartedAt = android.os.SystemClock.elapsedRealtime()
@@ -65,18 +69,11 @@ class DesktopBridgeForegroundService : Service() {
         shellSession = NativeShellSession { event, payload -> webSocketServer?.broadcast(event, payload) }
         consoleCenter = NativeConsoleCenter { event, payload -> webSocketServer?.broadcast(event, payload) }
         Log.i(STARTUP_TAG, "Service console/log/shell init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
-        stageStartedAt = android.os.SystemClock.elapsedRealtime()
-        createNotificationChannel()
-        Log.i(STARTUP_TAG, "Service notification channel init=${android.os.SystemClock.elapsedRealtime() - stageStartedAt}ms")
         Log.i(STARTUP_TAG, "Service.onCreate total=${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val startedAt = android.os.SystemClock.elapsedRealtime()
         Log.d(TAG, "Service onStartCommand")
-        val notification = createNotification()
-        startForeground(NOTIFICATION_ID, notification)
-        Log.i(STARTUP_TAG, "Service startForeground=${android.os.SystemClock.elapsedRealtime() - startedAt}ms")
         val serverStartedAt = android.os.SystemClock.elapsedRealtime()
         startWebSocketServer()
         Log.i(STARTUP_TAG, "Service startWebSocketServer=${android.os.SystemClock.elapsedRealtime() - serverStartedAt}ms")

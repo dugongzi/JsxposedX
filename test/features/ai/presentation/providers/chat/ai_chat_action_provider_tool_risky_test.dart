@@ -1,5 +1,7 @@
 import 'package:JsxposedX/core/enums/ai_api_type.dart';
 import 'package:JsxposedX/core/models/ai_config.dart';
+import 'package:JsxposedX/core/providers/locale_provider.dart';
+import 'package:flutter/widgets.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_chat_environment_snapshot.dart';
 import 'package:JsxposedX/features/ai/domain/models/ai_tool_definition.dart';
 import 'package:JsxposedX/features/ai/presentation/providers/chat/ai_chat_action_provider.dart';
@@ -16,9 +18,14 @@ void main() {
   }) {
     final container = ProviderContainer(
       overrides: [
-        aiConfigProvider.overrideWith((ref) async => _testConfig()),
-        disabledToolsStoreProvider.overrideWith(() => _FakeDisabledToolsStore(disabledTools)),
-        userRiskyToolsStoreProvider.overrideWith(() => _FakeUserRiskyToolsStore(userRiskyTools)),
+        aiConfigProvider.overrideWithValue(AsyncData(_testConfig())),
+        localeProvider.overrideWith(_TestLocaleNotifier.new),
+        disabledToolsStoreProvider.overrideWith(
+          () => _FakeDisabledToolsStore(disabledTools),
+        ),
+        userRiskyToolsStoreProvider.overrideWith(
+          () => _FakeUserRiskyToolsStore(userRiskyTools),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -34,8 +41,9 @@ void main() {
         userRiskyTools: <String, bool>{'generate_so_hook': false},
       );
 
-      final notifier =
-          container.read(aiChatActionProvider(packageName: 'pkg').notifier);
+      final notifier = container.read(
+        aiChatActionProvider(packageName: 'pkg').notifier,
+      );
       notifier.applyEnvironmentSnapshot(
         AiChatEnvironmentSnapshot.ready(
           scopeId: 'pkg',
@@ -52,8 +60,9 @@ void main() {
         ),
       );
 
-      final generateHook = notifier.state.toolDefinitions
-          .firstWhere((d) => d.name == 'generate_so_hook');
+      final generateHook = notifier.state.toolDefinitions.firstWhere(
+        (d) => d.name == 'generate_so_hook',
+      );
       expect(
         generateHook.isRisky,
         isFalse,
@@ -73,8 +82,9 @@ void main() {
         },
       );
 
-      final notifier =
-          container.read(aiChatActionProvider(packageName: 'pkg').notifier);
+      final notifier = container.read(
+        aiChatActionProvider(packageName: 'pkg').notifier,
+      );
       notifier.applyEnvironmentSnapshot(
         AiChatEnvironmentSnapshot.ready(
           scopeId: 'pkg',
@@ -102,54 +112,101 @@ void main() {
       );
 
       final toolDefs = notifier.state.toolDefinitions;
-      final decompile =
-          toolDefs.firstWhere((d) => d.name == 'decompile_class');
-      final generateHook =
-          toolDefs.firstWhere((d) => d.name == 'generate_so_hook');
-      final listPackages =
-          toolDefs.firstWhere((d) => d.name == 'list_packages');
-
-      expect(decompile.isRisky, isTrue, reason: 'user-marked risky stays risky');
-      expect(generateHook.isRisky, isFalse, reason: 'user-marked safe overrides system default');
-      expect(listPackages.isRisky, isFalse, reason: 'unconfigured non-risky tool stays safe');
-    },
-  );
-
-  test(
-    'unconfigured tool falls back to system default',
-    () {
-      final container = createContainer(
-        disabledTools: <String>{},
-        userRiskyTools: <String, bool>{'other_tool': true},
+      final decompile = toolDefs.firstWhere((d) => d.name == 'decompile_class');
+      final generateHook = toolDefs.firstWhere(
+        (d) => d.name == 'generate_so_hook',
+      );
+      final listPackages = toolDefs.firstWhere(
+        (d) => d.name == 'list_packages',
       );
 
-      final notifier =
-          container.read(aiChatActionProvider(packageName: 'pkg').notifier);
-      notifier.applyEnvironmentSnapshot(
-        AiChatEnvironmentSnapshot.ready(
-          scopeId: 'pkg',
-          environmentVersion: '3',
-          systemPrompt: '',
-          toolDefinitions: [
-            AiToolDefinition(
-              name: 'generate_so_hook',
-              description: '',
-              parameters: const {},
-              isRisky: true,
-            ),
-          ],
-        ),
+      expect(
+        decompile.isRisky,
+        isTrue,
+        reason: 'user-marked risky stays risky',
       );
-
-      final generateHook = notifier.state.toolDefinitions
-          .firstWhere((d) => d.name == 'generate_so_hook');
       expect(
         generateHook.isRisky,
-        isTrue,
-        reason: 'without user choice, system default applies — even when user configured other tools',
+        isFalse,
+        reason: 'user-marked safe overrides system default',
+      );
+      expect(
+        listPackages.isRisky,
+        isFalse,
+        reason: 'unconfigured non-risky tool stays safe',
       );
     },
   );
+
+  test('updates displayed risk when the user changes a tool setting', () {
+    final container = createContainer(
+      disabledTools: <String>{},
+      userRiskyTools: <String, bool>{},
+    );
+    final notifier = container.read(
+      aiChatActionProvider(packageName: 'pkg').notifier,
+    );
+    notifier.applyEnvironmentSnapshot(
+      AiChatEnvironmentSnapshot.ready(
+        scopeId: 'pkg',
+        environmentVersion: 'live',
+        systemPrompt: '',
+        toolDefinitions: const [
+          AiToolDefinition(
+            name: 'generate_so_hook',
+            description: '',
+            parameters: {},
+            isRisky: true,
+          ),
+        ],
+      ),
+    );
+    final store =
+        container.read(userRiskyToolsStoreProvider.notifier)
+            as _FakeUserRiskyToolsStore;
+
+    expect(notifier.state.toolDefinitions.single.isRisky, isTrue);
+    store.setChoice('generate_so_hook', false);
+    expect(notifier.state.toolDefinitions.single.isRisky, isFalse);
+    store.setChoice('generate_so_hook', true);
+    expect(notifier.state.toolDefinitions.single.isRisky, isTrue);
+  });
+
+  test('unconfigured tool falls back to system default', () {
+    final container = createContainer(
+      disabledTools: <String>{},
+      userRiskyTools: <String, bool>{'other_tool': true},
+    );
+
+    final notifier = container.read(
+      aiChatActionProvider(packageName: 'pkg').notifier,
+    );
+    notifier.applyEnvironmentSnapshot(
+      AiChatEnvironmentSnapshot.ready(
+        scopeId: 'pkg',
+        environmentVersion: '3',
+        systemPrompt: '',
+        toolDefinitions: [
+          AiToolDefinition(
+            name: 'generate_so_hook',
+            description: '',
+            parameters: const {},
+            isRisky: true,
+          ),
+        ],
+      ),
+    );
+
+    final generateHook = notifier.state.toolDefinitions.firstWhere(
+      (d) => d.name == 'generate_so_hook',
+    );
+    expect(
+      generateHook.isRisky,
+      isTrue,
+      reason:
+          'without user choice, system default applies — even when user configured other tools',
+    );
+  });
 }
 
 AiConfig _testConfig() {
@@ -177,10 +234,22 @@ class _FakeDisabledToolsStore extends DisabledToolsStore {
   }
 }
 
+class _TestLocaleNotifier extends LocaleNotifier {
+  @override
+  Locale build() => const Locale('en', 'US');
+}
+
 class _FakeUserRiskyToolsStore extends UserRiskyToolsStore {
   _FakeUserRiskyToolsStore(this._initial);
 
   final Map<String, bool> _initial;
+
+  void setChoice(String name, bool risky) {
+    state = {
+      ...state,
+      'test-config': {...?state['test-config'], name: risky},
+    };
+  }
 
   @override
   Map<String, Map<String, bool>> build() {

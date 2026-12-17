@@ -38,7 +38,7 @@ void main() {
 
   group('AiChatContextBuilder 连续类分析防重复回归', () {
     test('token 预算裁剪后每个已分析类仍在请求中可见且不重复', () {
-      // 无高水位（占比 0.71 < 0.75），由硬预算裁掉最早的 ~5 个类。
+      // 历史占用低于 95% 水位线，由硬预算裁剪早期历史。
       final result = const AiChatContextBuilder().buildWithStats(
         assistant: _assistant(),
         model: _model(contextTokens: 5376),
@@ -61,11 +61,13 @@ void main() {
       final memoryClasses = _classNames(memoryText!);
       expect(windowClasses.intersection(memoryClasses), isEmpty);
       expect(windowClasses.union(memoryClasses), containsAll(builderClasses));
-      expect(result.stats.estimatedTokens, lessThanOrEqualTo(result.stats.tokenBudget));
+      expect(
+        result.stats.estimatedTokens,
+        lessThanOrEqualTo(result.stats.tokenBudget),
+      );
     });
 
-    test('高水位触发预防性压缩且压缩后占用回到水位线以下', () {
-      // 历史全量占 0.93 ≥ 0.75：高水位收紧预算，提前裁剪 + 记忆补偿。
+    test('历史占用未达到 95% 时不标记为高水位', () {
       final result = const AiChatContextBuilder().buildWithStats(
         assistant: _assistant(),
         model: _model(contextTokens: 4096),
@@ -74,8 +76,23 @@ void main() {
         now: _epoch,
       );
 
+      expect(result.stats.highWatermarkReached, isFalse);
+      expect(result.stats.didCompact, isTrue);
+      expect(result.stats.compactReason, 'budget');
+    });
+
+    test('高水位触发预防性压缩且压缩后占用回到水位线以下', () {
+      // 缩小上下文，使完整历史达到当前 95% 水位线。
+      final result = const AiChatContextBuilder().buildWithStats(
+        assistant: _assistant(),
+        model: _model(contextTokens: 3840),
+        messages: _analysisHistory(),
+        idFactory: _counter(),
+        now: _epoch,
+      );
+
       expect(result.stats.highWatermarkReached, isTrue);
-      expect(result.stats.usageRatio, lessThan(0.75));
+      expect(result.stats.usageRatio, lessThan(0.95));
       expect(result.stats.memoryEntryCount, greaterThan(0));
       final memoryText = _memoryText(result.messages);
       expect(memoryText, isNotNull);
@@ -83,7 +100,10 @@ void main() {
       final memoryClasses = _classNames(memoryText!);
       expect(windowClasses.intersection(memoryClasses), isEmpty);
       expect(windowClasses.union(memoryClasses), containsAll(builderClasses));
-      expect(result.stats.estimatedTokens, lessThanOrEqualTo(result.stats.tokenBudget));
+      expect(
+        result.stats.estimatedTokens,
+        lessThanOrEqualTo(result.stats.tokenBudget),
+      );
     });
 
     test('条数策略下高水位压缩上报 watermark 原因', () {
@@ -94,7 +114,7 @@ void main() {
             recentMessageLimit: 15,
           ),
         ),
-        model: _model(contextTokens: 4096),
+        model: _model(contextTokens: 3840),
         messages: _analysisHistory(),
         idFactory: _counter(),
         now: _epoch,
@@ -121,8 +141,7 @@ void main() {
         now: _epoch,
       );
       final persistedClasses = {
-        for (final entry in first.memoryEntries)
-          ..._classNames(entry),
+        for (final entry in first.memoryEntries) ..._classNames(entry),
       };
       // 首轮记忆条目已覆盖被裁出窗口的早期类（预算 768 仅保留 ~2 个类）。
       expect(persistedClasses, hasLength(greaterThan(6)));
@@ -222,17 +241,21 @@ void main() {
       );
 
       await controller.initialize();
-      await controller.sendText('hook vip logic, analyze all vip related classes');
+      await controller.sendText(
+        'hook vip logic, analyze all vip related classes',
+      );
 
       // 26 轮工具调用全部执行，且类名按序推进（脚本模型不回溯）。
       expect(executor.calls, hasLength(classCount));
-      expect(
-        executor.calls.map((call) => call.arguments['className']),
-        [for (var index = 0; index < classCount; index++) _className(index)],
-      );
+      expect(executor.calls.map((call) => call.arguments['className']), [
+        for (var index = 0; index < classCount; index++) _className(index),
+      ]);
       expect(transport.requests, hasLength(classCount + 1));
       // 默认分页只取最新 50 条，显式放宽以核验全量落盘条数。
-      final stored = await conversations.getMessages('conversation', limit: 100);
+      final stored = await conversations.getMessages(
+        'conversation',
+        limit: 100,
+      );
       // 1 条用户消息 + 26 组（调用 + 结果）+ 1 条最终回答 = 54 条，
       // 超过 50 条分页阈值：重启后最早的 4 条（用户消息 + 类 0 往返 +
       // 类 1 的调用）落在分页窗口之外。
@@ -265,12 +288,18 @@ void main() {
           reason: 'request $requestIndex 丢失了已分析类',
         );
         // 同一请求内没有任何类被以工具调用形式回放两次。
-        expect(windowClasses.length, windowClasses.toSet().length,
-            reason: 'request $requestIndex 窗口内重复回放同类调用');
+        expect(
+          windowClasses.length,
+          windowClasses.toSet().length,
+          reason: 'request $requestIndex 窗口内重复回放同类调用',
+        );
         // 窗口开始裁剪后（预算 ~1024 约保留 3 个类），记忆消息必须出现。
         if (requestIndex >= 7) {
-          expect(memoryText, isNotNull,
-              reason: 'request $requestIndex 已发生裁剪但缺少记忆补偿');
+          expect(
+            memoryText,
+            isNotNull,
+            reason: 'request $requestIndex 已发生裁剪但缺少记忆补偿',
+          );
         }
       }
 
@@ -279,7 +308,10 @@ void main() {
       final lastStats = contexts.last.stats;
       expect(lastStats.highWatermarkReached, isTrue);
       expect(lastStats.usageRatio, lessThan(0.75));
-      expect(lastStats.estimatedTokens, lessThanOrEqualTo(lastStats.tokenBudget));
+      expect(
+        lastStats.estimatedTokens,
+        lessThanOrEqualTo(lastStats.tokenBudget),
+      );
       await controller.close();
 
       // 持久化快照保存了被裁出窗口的类分析记忆条目（含即将落在分页
@@ -325,8 +357,11 @@ void main() {
       final restartMessages =
           restartTransport.requests.single.body['messages'] as List;
       final restartMemoryText = _requestMemoryText(restartMessages);
-      expect(restartMemoryText, isNotNull,
-          reason: '重启后首个请求缺少 [context_memory] 记忆消息');
+      expect(
+        restartMemoryText,
+        isNotNull,
+        reason: '重启后首个请求缺少 [context_memory] 记忆消息',
+      );
       final restartMemoryClasses = _classNames(restartMemoryText!);
       // 分页窗口外的类 0 / 类 1 只能来自持久化记忆回流。
       expect(
@@ -337,8 +372,10 @@ void main() {
       // 窗口 ∪ 记忆 == 全部 26 个类：不丢、不重。
       final restartWindow = _requestWindowClasses(restartMessages).toSet();
       expect(restartWindow.union(restartMemoryClasses), allClasses);
-      expect(restartContexts.last.stats.memoryEntryCount,
-          greaterThanOrEqualTo(classCount - 6));
+      expect(
+        restartContexts.last.stats.memoryEntryCount,
+        greaterThanOrEqualTo(classCount - 6),
+      );
     });
   });
 }
@@ -357,8 +394,8 @@ String _className(int index) =>
     'com.vip.Class${index.toString().padLeft(2, '0')}';
 
 Set<String> _classSet(int count) => {
-      for (var index = 0; index < count; index++) _className(index),
-    };
+  for (var index = 0; index < count; index++) _className(index),
+};
 
 final RegExp _classPattern = RegExp(r'com\.vip\.Class\d{2}');
 
@@ -373,7 +410,9 @@ List<AiMessage> _analysisHistory() {
       id: 'user-goal',
       conversationId: 'conversation',
       role: AiMessageRole.user,
-      parts: [AiContentPart.text('hook vip logic, analyze all vip related classes')],
+      parts: [
+        AiContentPart.text('hook vip logic, analyze all vip related classes'),
+      ],
       createdAt: _epoch,
     ),
     for (var index = 0; index < 12; index++) ...[
@@ -415,7 +454,9 @@ List<AiMessage> _analysisHistory() {
         parts: [
           // 结论不含类名：类名只能来自工具调用参数与记忆条目，
           // 保证可见性断言互斥语义精确。
-          AiContentPart.text('hook point confirmed: isVip() returns constant true'),
+          AiContentPart.text(
+            'hook point confirmed: isVip() returns constant true',
+          ),
         ],
         createdAt: _epoch.add(Duration(seconds: index * 3 + 2)),
       ),
@@ -488,7 +529,8 @@ String? _requestMemoryText(List<Object?> messages) {
 
 int _counterValue = 0;
 
-String Function() _counter() => () => 'generated-${_counterValue++}';
+String Function() _counter() =>
+    () => 'generated-${_counterValue++}';
 
 // ---------------------------------------------------------------------------
 // Builder 场景桩

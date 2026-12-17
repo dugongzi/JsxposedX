@@ -148,6 +148,10 @@ class AiChatAction extends _$AiChatAction {
           before?.apiUrl == after.apiUrl) {
         return;
       }
+      if (_lastSnapshot != null) {
+        _environment = _standardEnvironment(_lastSnapshot!);
+        state = state.copyWith(toolDefinitions: _environment!.toolDefinitions);
+      }
       unawaited(_attachSession());
     });
 
@@ -215,6 +219,7 @@ class AiChatAction extends _$AiChatAction {
     _lastSnapshot = snapshot;
     final previous = _environment;
     _environment = _standardEnvironment(snapshot);
+    state = state.copyWith(toolDefinitions: _environment!.toolDefinitions);
     if (!_environmentsEquivalent(previous, _environment)) {
       unawaited(_attachSession());
     }
@@ -292,12 +297,13 @@ class AiChatAction extends _$AiChatAction {
     if (snapshot == null || _disposed) return;
     final previous = _environment;
     _environment = _standardEnvironment(snapshot);
+    state = state.copyWith(toolDefinitions: _environment!.toolDefinitions);
     if (!_environmentsEquivalent(previous, _environment)) {
       unawaited(_attachSession());
     }
   }
 
-  /// 判断两个环境是否等价（version/scopeId/tools 均相同）
+  /// 判断工具列表与风险设置是否都保持一致。
   bool _environmentsEquivalent(
     AiChatSessionEnvironment? left,
     AiChatSessionEnvironment? right,
@@ -306,6 +312,16 @@ class AiChatAction extends _$AiChatAction {
     if (left == null || right == null) return false;
     if (left.version != right.version || left.scopeId != right.scopeId) {
       return false;
+    }
+    if (left.toolDefinitions.length != right.toolDefinitions.length) {
+      return false;
+    }
+    for (var index = 0; index < left.toolDefinitions.length; index++) {
+      final before = left.toolDefinitions[index];
+      final after = right.toolDefinitions[index];
+      if (before.name != after.name || before.isRisky != after.isRisky) {
+        return false;
+      }
     }
     final leftNames = left.tools.map((t) => t.name).toSet();
     final rightNames = right.tools.map((t) => t.name).toSet();
