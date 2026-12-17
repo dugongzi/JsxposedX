@@ -47,3 +47,6 @@ ios/Flutter/flutter_export_environment.sh
 /android/app/src/main/cpp/.idea/modules.xml
 /android/app/src/main/cpp/.idea/vcs.xml
 /.idea/AICommit.xml
+# Python release tooling
+__pycache__/
+
