@@ -1,0 +1,38 @@
+name: Patched JADX Dependency Check
+
+on:
+  push:
+    branches:
+      - fix/jadx-android-package-null
+    paths:
+      - 'android/app/build.gradle.kts'
+      - 'android/settings.gradle.kts'
+      - '.github/workflows/patched-jadx-check.yml'
+  workflow_dispatch:
+
+jobs:
+  resolve-patched-jadx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: stable
+          cache: true
+
+      - name: Resolve Flutter packages
+        run: flutter pub get
+
+      - name: Resolve patched JADX dependencies
+        working-directory: android
+        run: ./gradlew :app:dependencies --configuration api100DebugRuntimeClasspath
